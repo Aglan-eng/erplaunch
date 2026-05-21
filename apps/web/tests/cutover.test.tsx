@@ -20,8 +20,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SettingsPage } from '../src/pages/SettingsPage';
 import { AuthContext } from '../src/contexts/AuthContext';
 
-// Settings tab bodies hit the heavy CustomAdaptorsPage / SlaTicketsPage
-// queries — short-circuit them so the SSR render doesn't blow up.
+// Settings tab bodies hit the heavy CustomAdaptorsPage queries —
+// short-circuit them so the SSR render doesn't blow up.
 vi.mock('../src/lib/api', async (orig) => {
   const actual = await orig<typeof import('../src/lib/api')>();
   return {
@@ -31,9 +31,6 @@ vi.mock('../src/lib/api', async (orig) => {
       list: vi.fn().mockResolvedValue([]),
       get: vi.fn(),
       create: vi.fn(),
-    },
-    ticketsApi: {
-      listFirmTickets: vi.fn().mockResolvedValue({ tickets: [] }),
     },
   };
 });
@@ -92,8 +89,8 @@ describe('Phase 52.8 — legacy URL redirects (App.tsx route table)', () => {
     { from: '/sales/reports', to: '/reports?tab=pipeline' },
     { from: '/sla', to: '/reports?tab=health' },
     { from: '/sla/dashboard', to: '/reports?tab=health' },
-    { from: '/tickets', to: '/settings?tab=tickets' },
-    { from: '/sla/tickets', to: '/settings?tab=tickets' },
+    // Phase 57 — /tickets is now a real page; old /sla/tickets still redirects.
+    { from: '/sla/tickets', to: '/tickets' },
     { from: '/adaptors', to: '/settings?tab=adaptors' },
     { from: '/custom-adaptors', to: '/settings?tab=adaptors' },
   ];
@@ -148,11 +145,13 @@ describe('Phase 52.8 — legacy files removed', () => {
 // ─── Settings tabbed shell ────────────────────────────────────────────────
 
 describe('Phase 52.8 — Settings tabbed shell', () => {
-  it('renders all five tab buttons', () => {
+  it('renders all four tab buttons (tickets removed in Phase 57)', () => {
     const html = renderSettings('/settings');
-    for (const key of ['firm', 'brand-pack', 'adaptors', 'tickets', 'email']) {
+    for (const key of ['firm', 'brand-pack', 'adaptors', 'email']) {
       expect(html).toContain(`data-testid="settings-tab-${key}"`);
     }
+    // Tickets is no longer a Settings tab.
+    expect(html).not.toContain('data-testid="settings-tab-tickets"');
   });
 
   it('Firm tab is active by default', () => {
@@ -170,9 +169,14 @@ describe('Phase 52.8 — Settings tabbed shell', () => {
     expect(html).toContain('data-testid="settings-tab-body-adaptors"');
   });
 
-  it('?tab=tickets activates the Tickets tab and renders its body', () => {
+  it('?tab=tickets redirects to /tickets (stale bookmark / in-flight email)', () => {
+    // Phase 57 — SettingsPage renders <Navigate to="/tickets" replace />
+    // when the URL has ?tab=tickets. renderToStaticMarkup won't follow the
+    // redirect at the DOM level, but the rendered output must be empty
+    // (no settings chrome) which proves the early-return Navigate fired.
     const html = renderSettings('/settings?tab=tickets');
-    expect(html).toContain('data-testid="settings-tab-body-tickets"');
+    expect(html).not.toContain('data-testid="settings-tab-body-tickets"');
+    expect(html).not.toContain('data-testid="settings-page"');
   });
 
   it('?tab=brand-pack renders the Brand Pack body with editor link', () => {

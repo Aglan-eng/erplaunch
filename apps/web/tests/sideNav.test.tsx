@@ -36,9 +36,19 @@ function render(initialEntry = '/dashboard', role = 'APP_ADMIN'): string {
 describe('SideNav — primary navigation', () => {
   it('renders every primary nav link with stable test ids', () => {
     const html = render();
-    for (const id of ['dashboard', 'inbox', 'customers', 'projects', 'reports', 'help']) {
+    // Phase 57 — tickets is now a top-level item alongside projects.
+    for (const id of ['dashboard', 'inbox', 'customers', 'projects', 'tickets', 'reports', 'help']) {
       expect(html).toContain(`data-testid="side-nav-link-${id}"`);
     }
+  });
+
+  it('Tickets link points at /tickets (top-level, not Settings)', () => {
+    const html = render('/tickets');
+    // The link exists and is active on the /tickets route.
+    expect(html).toMatch(
+      /<a[^>]*data-testid="side-nav-link-tickets"[^>]*aria-current="page"/,
+    );
+    expect(html).toContain('href="/tickets"');
   });
 
   it('renders the brand + search + user card + collapse toggle', () => {
@@ -60,12 +70,14 @@ describe('SideNav — primary navigation', () => {
 });
 
 describe('SideNav — Settings expandable group', () => {
-  it('expands to surface the 6 settings sub-tabs', () => {
+  it('expands to surface the 5 settings sub-tabs (tickets removed in Phase 57)', () => {
     const html = render('/settings');
     expect(html).toContain('data-testid="side-nav-settings-group"');
-    for (const sub of ['firm', 'brand-pack', 'adaptors', 'tickets', 'email-domain', 'team']) {
+    // Tickets is no longer in the Settings group.
+    for (const sub of ['firm', 'brand-pack', 'adaptors', 'email-domain', 'team']) {
       expect(html).toContain(`data-testid="side-nav-settings-${sub}"`);
     }
+    expect(html).not.toContain('data-testid="side-nav-settings-tickets"');
   });
 
   it('chevron-toggles the settings group (aria-expanded reflects state)', () => {

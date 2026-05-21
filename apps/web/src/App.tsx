@@ -37,6 +37,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ 
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
 const AccountsPage = lazy(() => import('./pages/AccountsPage').then((m) => ({ default: m.AccountsPage })));
 const AccountDetailPage = lazy(() => import('./pages/AccountDetailPage').then((m) => ({ default: m.AccountDetailPage })));
+const SlaTicketsPage = lazy(() => import('./pages/SlaTicketsPage').then((m) => ({ default: m.SlaTicketsPage })));
 
 function PageLoader() {
   return (
@@ -180,7 +181,17 @@ function AppRoutes() {
         {/* Phase 55.1 — /executive is folded into /dashboard. */}
         <Route path="/executive" element={<Navigate to="/dashboard" replace />} />
 
-        {/* ── Settings (tabbed in Phase 52.8: firm/brand-pack/adaptors/tickets/email) ─ */}
+        {/* Phase 57 — Tickets is now a top-level page (not under Settings). */}
+        <Route
+          path="/tickets"
+          element={
+            <RequireAuth>
+              <ErrorBoundary><SlaTicketsPage /></ErrorBoundary>
+            </RequireAuth>
+          }
+        />
+
+        {/* ── Settings (tabbed in Phase 52.8: firm/brand-pack/adaptors/email) ─ */}
         <Route
           path="/settings"
           element={
@@ -314,8 +325,7 @@ function AppRoutes() {
         <Route path="/sales/reports" element={<Navigate to="/reports?tab=pipeline" replace />} />
         <Route path="/sla" element={<Navigate to="/reports?tab=health" replace />} />
         <Route path="/sla/dashboard" element={<Navigate to="/reports?tab=health" replace />} />
-        <Route path="/tickets" element={<Navigate to="/settings?tab=tickets" replace />} />
-        <Route path="/sla/tickets" element={<Navigate to="/settings?tab=tickets" replace />} />
+        <Route path="/sla/tickets" element={<Navigate to="/tickets" replace />} />
         <Route path="/adaptors" element={<Navigate to="/settings?tab=adaptors" replace />} />
         <Route path="/custom-adaptors" element={<Navigate to="/settings?tab=adaptors" replace />} />
         <Route path="/wizard/:id" element={<Navigate to="/inbox" replace />} />

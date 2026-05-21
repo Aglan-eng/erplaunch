@@ -1,25 +1,27 @@
 /**
  * Phase 52.8 — Settings as a tabbed shell.
+ * Phase 57  — Tickets promoted to top-level nav; tab removed.
  *
- * Five tabs (URL-state via `?tab=`):
+ * Four tabs (URL-state via `?tab=`):
  *   - firm        — branding, sales templates, team, change password
  *   - brand-pack  — link to the Brand Pack template editor
  *   - adaptors    — custom-ERP-adaptor wizard (formerly /custom-adaptors)
- *   - tickets     — SLA ticket queue (formerly /sla/tickets)
  *   - email       — Email Domain DNS setup (formerly /settings/email-domain)
  *
  * Each tab body is a self-contained component. For the heavy
- * formerly-top-level pages (Adaptors, Tickets) we render their
- * existing components inline — they keep their own internal chrome
- * but the outer AppNav lives only here.
+ * formerly-top-level Adaptors page we render the existing component
+ * inline — it keeps its own internal chrome but the outer AppNav
+ * lives only here.
+ *
+ * Stale `?tab=tickets` links are redirected to /tickets so bookmarks
+ * and in-flight emails keep working.
  */
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import {
   Building2,
   Palette,
   Plug,
-  LifeBuoy,
   Mail,
 } from 'lucide-react';
 
@@ -27,17 +29,15 @@ import { AppShell } from '../components/SideNav';
 import { api, authApi } from '../lib/api';
 import { PortalPreviewPanel } from '../components/settings/PortalPreviewPanel';
 import { CustomAdaptorsPage } from './CustomAdaptorsPage';
-import { SlaTicketsPage } from './SlaTicketsPage';
 import { EmailDomainPage } from './EmailDomainPage';
 import { cn } from '@/lib/utils';
 
-type Tab = 'firm' | 'brand-pack' | 'adaptors' | 'tickets' | 'email';
+type Tab = 'firm' | 'brand-pack' | 'adaptors' | 'email';
 
-function readTab(params: URLSearchParams): Tab {
+function readTab(params: URLSearchParams): Tab | 'tickets' {
   const raw = params.get('tab');
-  if (raw === 'brand-pack' || raw === 'adaptors' || raw === 'tickets' || raw === 'email') {
-    return raw;
-  }
+  if (raw === 'tickets') return 'tickets';
+  if (raw === 'brand-pack' || raw === 'adaptors' || raw === 'email') return raw;
   return 'firm';
 }
 
@@ -45,13 +45,17 @@ const TABS: ReadonlyArray<{ key: Tab; label: string; icon: React.ComponentType<{
   { key: 'firm', label: 'Firm', icon: Building2 },
   { key: 'brand-pack', label: 'Brand Pack', icon: Palette },
   { key: 'adaptors', label: 'Adaptors', icon: Plug },
-  { key: 'tickets', label: 'Tickets', icon: LifeBuoy },
   { key: 'email', label: 'Email Domain', icon: Mail },
 ];
 
 export function SettingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readTab(searchParams);
+
+  // Phase 57 — stale ?tab=tickets bookmarks/emails redirect to the new page.
+  if (tab === 'tickets') {
+    return <Navigate to="/tickets" replace />;
+  }
 
   const setTab = (next: Tab): void => {
     const np = new URLSearchParams(searchParams);
@@ -66,7 +70,7 @@ export function SettingsPage() {
         <header className="mb-4">
           <h1 className="text-xl font-bold text-gray-900">Settings</h1>
           <p className="text-xs text-gray-500 mt-0.5">
-            Firm branding, ERP adaptors, support tickets, and email-domain configuration.
+            Firm branding, ERP adaptors, and email-domain configuration.
           </p>
         </header>
 
@@ -104,11 +108,6 @@ export function SettingsPage() {
         {tab === 'adaptors' && (
           <div data-testid="settings-tab-body-adaptors">
             <CustomAdaptorsPage />
-          </div>
-        )}
-        {tab === 'tickets' && (
-          <div data-testid="settings-tab-body-tickets">
-            <SlaTicketsPage />
           </div>
         )}
         {tab === 'email' && (

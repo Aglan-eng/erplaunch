@@ -63,6 +63,9 @@ const NAV_ITEMS: ReadonlyArray<NavItem> = [
   // company → project drill-down.
   { label: 'Customers', to: '/accounts', matchPrefix: '/accounts', icon: Users },
   { label: 'Projects', to: '/projects', matchPrefix: '/projects', icon: Briefcase },
+  // Phase 57 — Tickets is operational work, not configuration; promoted
+  // from Settings to a standalone top-level item.
+  { label: 'Tickets', to: '/tickets', matchPrefix: '/tickets', icon: LifeBuoy },
   { label: 'Reports', to: '/reports', matchPrefix: '/reports', icon: BarChart3 },
 ];
 
@@ -70,7 +73,6 @@ const SETTINGS_GROUP: ReadonlyArray<{ label: string; to: string; icon: React.Com
   { label: 'Firm', to: '/settings', icon: Building2 },
   { label: 'Brand Pack', to: '/settings?tab=brand-pack', icon: Palette },
   { label: 'Adaptors', to: '/settings?tab=adaptors', icon: Plug },
-  { label: 'Tickets', to: '/settings?tab=tickets', icon: LifeBuoy },
   { label: 'Email Domain', to: '/settings?tab=email', icon: Mail },
   { label: 'Team', to: '/settings/team', icon: UserPlus },
 ];
