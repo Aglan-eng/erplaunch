@@ -195,3 +195,35 @@ describe('Phase 52.8 — Settings tabbed shell', () => {
     expect(html).toContain('data-testid="side-nav"');
   });
 });
+
+// ─── Phase 57.1 — /tickets renders inside AppShell ───────────────────────
+
+import { SlaTicketsPage } from '../src/pages/SlaTicketsPage';
+
+vi.mock('../src/lib/slaTicketSort', () => ({
+  sortTicketsByBreachProximity: (t: unknown[]) => t,
+  filterBySeverity: (t: unknown[]) => t,
+}));
+
+describe('Phase 57.1 — /tickets page keeps the sidebar', () => {
+  function renderTickets(): string {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return renderToStaticMarkup(
+      <AuthContext.Provider value={fakeAuth()}>
+        <QueryClientProvider client={qc}>
+          <MemoryRouter initialEntries={['/tickets']}>
+            <Routes>
+              <Route path="/tickets" element={<SlaTicketsPage />} />
+            </Routes>
+          </MemoryRouter>
+        </QueryClientProvider>
+      </AuthContext.Provider>,
+    );
+  }
+
+  it('renders app-shell (SideNav frame) on the /tickets route', () => {
+    const html = renderTickets();
+    expect(html).toContain('data-testid="app-shell"');
+    expect(html).toContain('data-testid="side-nav"');
+  });
+});
