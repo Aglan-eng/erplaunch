@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('seventeen generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, and two build docs', () => {
+  it('eighteen generators are wired up: proposal, sow, kickoff-deck, two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, and two build docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -51,6 +51,7 @@ describe('DOCUMENT_CATALOG', () => {
         'hypercare-plan',
         'kickoff-deck',
         'proposal',
+        'requirements-document',
         'scope-document',
         'solution-design',
         'sow',
@@ -58,6 +59,17 @@ describe('DOCUMENT_CATALOG', () => {
         'uat-test-plan',
       ].sort(),
     );
+  });
+
+  it('DISCOVERY has both documents available: business-process-document and requirements-document', () => {
+    const docs = documentsForStage('DISCOVERY');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('business-process-document');
+    expect(ids).toContain('requirements-document');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('every non-terminal stage has at least one document defined', () => {

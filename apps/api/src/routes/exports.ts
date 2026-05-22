@@ -40,6 +40,7 @@ import { generateScopeDocument } from '../services/generators/scopeDocumentGener
 import { generateFitGapAnalysis } from '../services/generators/fitGapAnalysisGenerator.js';
 import { generateConfigurationWorkbook } from '../services/generators/configurationWorkbookGenerator.js';
 import { generateBuildProgressReport } from '../services/generators/buildProgressReportGenerator.js';
+import { generateRequirementsDocument } from '../services/generators/requirementsDocumentGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -710,6 +711,22 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
       return generateBuildProgressReport({
         clientName: ctx.clientName,
         adaptorName: ctx.adaptor?.name,
+        licenseModules: ctx.license.modules,
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'requirements-document',
+    'Requirements Document',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateRequirementsDocument({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        licenseEdition: ctx.license.edition,
         licenseModules: ctx.license.modules,
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
       }).markdown;

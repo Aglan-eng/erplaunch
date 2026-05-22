@@ -145,8 +145,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Functional + non-functional requirements gathered during Discovery.',
     stage: 'DISCOVERY',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'requirements-document',
   },
   {
     id: 'scope-document',
