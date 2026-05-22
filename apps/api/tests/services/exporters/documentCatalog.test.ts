@@ -35,15 +35,17 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('twenty generators are wired up: proposal, sow, kickoff-deck, two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, two build docs, and two SLA docs', () => {
+  it('twenty-four generators are wired up: proposal, sow, kickoff-deck, four sales docs (lead+qualified), two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, two build docs, and two SLA docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
         'build-progress-report',
         'business-process-document',
+        'capability-statement',
         'configuration-workbook',
         'cutover-plan',
         'data-migration-plan',
+        'discovery-call-summary',
         'fit-gap-analysis',
         'golive-checklist',
         'golive-runbook',
@@ -52,6 +54,8 @@ describe('DOCUMENT_CATALOG', () => {
         'kickoff-deck',
         'monthly-service-report',
         'proposal',
+        'qualified-capability-statement',
+        'qualified-discovery-call-summary',
         'requirements-document',
         'scope-document',
         'sla-agreement',
@@ -61,6 +65,28 @@ describe('DOCUMENT_CATALOG', () => {
         'uat-test-plan',
       ].sort(),
     );
+  });
+
+  it('LEAD has both sales documents — all available', () => {
+    const docs = documentsForStage('LEAD');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('capability-statement');
+    expect(ids).toContain('discovery-call-summary');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
+  });
+
+  it('QUALIFIED has both sales documents — all available', () => {
+    const docs = documentsForStage('QUALIFIED');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('qualified-capability-statement');
+    expect(ids).toContain('qualified-discovery-call-summary');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('LIVE_SLA has both documents — all available', () => {

@@ -53,8 +53,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'One-page summary of what your firm does, for cold introductions.',
     stage: 'LEAD',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'capability-statement',
   },
   {
     id: 'discovery-call-summary',
@@ -62,8 +62,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Notes + next steps captured after the first conversation.',
     stage: 'LEAD',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'discovery-call-summary',
   },
   {
     id: 'qualified-capability-statement',
@@ -71,8 +71,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'One-page summary of what your firm does, tailored to a qualified prospect.',
     stage: 'QUALIFIED',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'qualified-capability-statement',
   },
   {
     id: 'qualified-discovery-call-summary',
@@ -80,8 +80,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Updated notes after the qualifying conversation.',
     stage: 'QUALIFIED',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'qualified-discovery-call-summary',
   },
   {
     id: 'proposal',

@@ -43,6 +43,8 @@ import { generateBuildProgressReport } from '../services/generators/buildProgres
 import { generateRequirementsDocument } from '../services/generators/requirementsDocumentGenerator.js';
 import { generateSlaAgreement } from '../services/generators/slaAgreementGenerator.js';
 import { generateMonthlyServiceReport } from '../services/generators/monthlyServiceReportGenerator.js';
+import { generateCapabilityStatement } from '../services/generators/capabilityStatementGenerator.js';
+import { generateDiscoveryCallSummary } from '../services/generators/discoveryCallSummaryGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -762,6 +764,28 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
       }).markdown;
     },
   );
+
+  const capabilityStatementGenerate = (ctx: EngCtx): string => {
+    if (!ctx) throw new Error('Engagement context missing');
+    return generateCapabilityStatement({
+      clientName: ctx.clientName,
+      adaptorName: ctx.adaptor?.name,
+    }).markdown;
+  };
+
+  const discoveryCallSummaryGenerate = (ctx: EngCtx): string => {
+    if (!ctx) throw new Error('Engagement context missing');
+    return generateDiscoveryCallSummary({
+      clientName: ctx.clientName,
+      adaptorName: ctx.adaptor?.name,
+      attendees: ctx.members.map((m) => ({ name: m.name, role: m.role ?? '' })),
+    }).markdown;
+  };
+
+  registerGeneratorRoute(fastify, 'capability-statement', 'Capability Statement', capabilityStatementGenerate);
+  registerGeneratorRoute(fastify, 'qualified-capability-statement', 'Capability Statement', capabilityStatementGenerate);
+  registerGeneratorRoute(fastify, 'discovery-call-summary', 'Discovery Call Summary', discoveryCallSummaryGenerate);
+  registerGeneratorRoute(fastify, 'qualified-discovery-call-summary', 'Discovery Call Summary', discoveryCallSummaryGenerate);
 }
 
 function registerSowRoute(fastify: FastifyInstance): void {
