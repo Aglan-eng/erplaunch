@@ -35,6 +35,8 @@ import { generateHypercarePlan } from '../services/generators/hypercarePlanGener
 import { generateHypercareExitReport } from '../services/generators/hypercareExitReportGenerator.js';
 import { generateUATPlan } from '../services/generators/uatGenerator.js';
 import { generateSignOffMatrix } from '../services/generators/signOffMatrixGenerator.js';
+import { generateSolutionDoc } from '../services/generators/solutionDocGenerator.js';
+import { generateScopeDocument } from '../services/generators/scopeDocumentGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -624,6 +626,42 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
           role: m.role ?? '',
           team: m.team === 'CONSULTANT' ? 'CONSULTANT' : 'CLIENT',
         })),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'solution-design',
+    'Solution Design',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateSolutionDoc({
+        clientName: ctx.clientName,
+        adaptor: ctx.adaptor,
+        license: ctx.license,
+        answers: ctx.answers,
+        conflicts: [],
+      });
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'scope-document',
+    'Scope Document',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateScopeDocument({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        licenseEdition: ctx.license.edition,
+        licenseModules: ctx.license.modules,
+        changeRequestProcess: answerStr(ctx, 'stabilization.governance.changeRequestProcess'),
+        successCriteria:
+          answerStr(ctx, 'kickoff.mandate.successCriteria') ??
+          answerStr(ctx, 'kickoff.mandate.success'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
       }).markdown;
     },
   );

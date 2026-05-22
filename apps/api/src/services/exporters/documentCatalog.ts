@@ -154,8 +154,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'What will be built, what is explicitly out of scope, and the change-order process.',
     stage: 'SCOPING',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'scope-document',
   },
   {
     id: 'fit-gap-analysis',
@@ -172,8 +172,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Module-by-module configuration spec — the build team\'s reference.',
     stage: 'SCOPING',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'solution-design',
   },
   {
     id: 'configuration-workbook',

@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('twelve generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, and two UAT docs', () => {
+  it('fourteen generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, two UAT docs, and two scoping docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -48,6 +48,8 @@ describe('DOCUMENT_CATALOG', () => {
         'hypercare-plan',
         'kickoff-deck',
         'proposal',
+        'scope-document',
+        'solution-design',
         'sow',
         'uat-signoff',
         'uat-test-plan',
@@ -114,6 +116,17 @@ describe('DOCUMENT_CATALOG', () => {
       expect(doc.status, `${doc.id} should be available`).toBe('available');
       expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
     }
+  });
+
+  it('SCOPING has solution-design and scope-document available; fit-gap-analysis still coming-soon', () => {
+    const docs = documentsForStage('SCOPING');
+    const byId = Object.fromEntries(docs.map((d) => [d.id, d]));
+    expect(byId['solution-design']?.status).toBe('available');
+    expect(byId['solution-design']?.exportRoute).toBeTruthy();
+    expect(byId['scope-document']?.status).toBe('available');
+    expect(byId['scope-document']?.exportRoute).toBeTruthy();
+    expect(byId['fit-gap-analysis']?.status).toBe('coming-soon');
+    expect(byId['fit-gap-analysis']?.exportRoute).toBeNull();
   });
 
   it('findDocument returns the doc by id or undefined', () => {
