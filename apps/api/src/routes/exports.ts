@@ -31,6 +31,8 @@ import { generateCutoverRunbook } from '../services/generators/cutoverRunbookGen
 import { generateCutoverCommPlan } from '../services/generators/cutoverCommPlanGenerator.js';
 import { generateDailyReadinessChecklist } from '../services/generators/dailyReadinessChecklistGenerator.js';
 import { generateMigrationRunbook } from '../services/generators/migrationRunbookGenerator.js';
+import { generateHypercarePlan } from '../services/generators/hypercarePlanGenerator.js';
+import { generateHypercareExitReport } from '../services/generators/hypercareExitReportGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -537,6 +539,53 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
         historicalDataDepth: answerStr(ctx, 'migration.details.historicalDataDepth'),
         dryRunPassThreshold: answerStr(ctx, 'migration.readiness.dryRunPassThreshold'),
         migrationCutoffDate: answerStr(ctx, 'migration.readiness.migrationCutoffDate'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'hypercare-plan',
+    'Hypercare Plan',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateHypercarePlan({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        hypercareLeadName: answerStr(ctx, 'hypercare.team.hypercareLeadName'),
+        hypercareTeamRoster: answerStr(ctx, 'hypercare.team.hypercareTeamRoster'),
+        sustainmentOwner: answerStr(ctx, 'hypercare.team.sustainmentOwner'),
+        hypercareDurationDays:
+          answerNum(ctx, 'hypercare.sla.hypercareDurationDays') ??
+          answerNum(ctx, 'hypercare.duration.hypercareDurationDays'),
+        severityDefinitions: answerStr(ctx, 'hypercare.sla.severityDefinitions'),
+        responseTimeBySeverity: answerStr(ctx, 'hypercare.sla.responseTimeBySeverity'),
+        businessHoursDefinition: answerStr(ctx, 'hypercare.sla.businessHoursDefinition'),
+        dailyStandupTime: answerStr(ctx, 'hypercare.cadence.dailyStandupTime'),
+        weeklyReviewTime: answerStr(ctx, 'hypercare.cadence.weeklyReviewTime'),
+        warRoomHours: answerStr(ctx, 'hypercare.cadence.warRoomHours'),
+        hypercareExitCriteria: answerStr(ctx, 'hypercare.cadence.hypercareExitCriteria'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'hypercare-exit-report',
+    'Hypercare Exit Report',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateHypercareExitReport({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        hypercareLeadName: answerStr(ctx, 'hypercare.team.hypercareLeadName'),
+        sustainmentOwner: answerStr(ctx, 'hypercare.team.sustainmentOwner'),
+        hypercareDurationDays:
+          answerNum(ctx, 'hypercare.sla.hypercareDurationDays') ??
+          answerNum(ctx, 'hypercare.duration.hypercareDurationDays'),
+        hypercareExitCriteria: answerStr(ctx, 'hypercare.cadence.hypercareExitCriteria'),
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
       }).markdown;
     },

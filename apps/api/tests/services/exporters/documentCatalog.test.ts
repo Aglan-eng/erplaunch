@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('eight generators are wired up: proposal, sow, kickoff-deck, business-process-document, and four go-live docs', () => {
+  it('ten generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, and two hypercare docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -44,6 +44,8 @@ describe('DOCUMENT_CATALOG', () => {
         'data-migration-plan',
         'golive-checklist',
         'golive-runbook',
+        'hypercare-exit-report',
+        'hypercare-plan',
         'kickoff-deck',
         'proposal',
         'sow',
@@ -88,6 +90,17 @@ describe('DOCUMENT_CATALOG', () => {
     expect(sow?.status).toBe('available');
     expect(kickoff?.status).toBe('available');
     expect(kickoff?.exportRoute).toBe('kickoff-deck');
+  });
+
+  it('HYPERCARE has both hypercare documents — all available', () => {
+    const docs = documentsForStage('HYPERCARE');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('hypercare-plan');
+    expect(ids).toContain('hypercare-exit-report');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('findDocument returns the doc by id or undefined', () => {

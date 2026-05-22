@@ -255,8 +255,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'The 30-day post-go-live close-watch plan — response times, escalation paths, exit criteria.',
     stage: 'HYPERCARE',
     category: 'support',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'hypercare-plan',
   },
   {
     id: 'hypercare-exit-report',
@@ -264,8 +264,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Summary of incidents + resolutions during hypercare; confirms readiness for steady state.',
     stage: 'HYPERCARE',
     category: 'support',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'hypercare-exit-report',
   },
   {
     id: 'sla-agreement',
