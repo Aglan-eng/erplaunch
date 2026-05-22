@@ -199,8 +199,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Every scenario the customer will exercise during User Acceptance Testing.',
     stage: 'UAT',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'uat-test-plan',
   },
   {
     id: 'uat-signoff',
@@ -208,8 +208,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Customer sign-off that UAT passed and the system is ready for go-live.',
     stage: 'UAT',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'uat-signoff',
   },
   {
     id: 'cutover-plan',

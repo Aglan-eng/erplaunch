@@ -33,6 +33,8 @@ import { generateDailyReadinessChecklist } from '../services/generators/dailyRea
 import { generateMigrationRunbook } from '../services/generators/migrationRunbookGenerator.js';
 import { generateHypercarePlan } from '../services/generators/hypercarePlanGenerator.js';
 import { generateHypercareExitReport } from '../services/generators/hypercareExitReportGenerator.js';
+import { generateUATPlan } from '../services/generators/uatGenerator.js';
+import { generateSignOffMatrix } from '../services/generators/signOffMatrixGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -587,6 +589,41 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
           answerNum(ctx, 'hypercare.duration.hypercareDurationDays'),
         hypercareExitCriteria: answerStr(ctx, 'hypercare.cadence.hypercareExitCriteria'),
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'uat-test-plan',
+    'UAT Test Plan',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateUATPlan({
+        clientName: ctx.clientName,
+        adaptor: ctx.adaptor,
+        answers: ctx.answers,
+      });
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'uat-signoff',
+    'UAT Sign-Off Form',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateSignOffMatrix({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        scenariosPerWorkstream: answerStr(ctx, 'testing.scope.scenariosPerWorkstream'),
+        testRoles: answerStr(ctx, 'testing.scope.testRoles'),
+        standardRoleCustomization: answerStr(ctx, 'ns.design.standardRoleCustomization'),
+        members: ctx.members.map((m) => ({
+          name: m.name,
+          role: m.role ?? '',
+          team: m.team === 'CONSULTANT' ? 'CONSULTANT' : 'CLIENT',
+        })),
       }).markdown;
     },
   );

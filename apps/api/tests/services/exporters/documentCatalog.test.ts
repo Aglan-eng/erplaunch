@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('ten generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, and two hypercare docs', () => {
+  it('twelve generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, and two UAT docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -49,6 +49,8 @@ describe('DOCUMENT_CATALOG', () => {
         'kickoff-deck',
         'proposal',
         'sow',
+        'uat-signoff',
+        'uat-test-plan',
       ].sort(),
     );
   });
@@ -97,6 +99,17 @@ describe('DOCUMENT_CATALOG', () => {
     const ids = docs.map((d) => d.id);
     expect(ids).toContain('hypercare-plan');
     expect(ids).toContain('hypercare-exit-report');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
+  });
+
+  it('UAT has both uat documents — all available', () => {
+    const docs = documentsForStage('UAT');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('uat-test-plan');
+    expect(ids).toContain('uat-signoff');
     for (const doc of docs) {
       expect(doc.status, `${doc.id} should be available`).toBe('available');
       expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
