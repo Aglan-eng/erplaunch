@@ -163,8 +163,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Where the platform fits the requirements out-of-the-box vs where customisation is needed.',
     stage: 'SCOPING',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'fit-gap-analysis',
   },
   {
     id: 'solution-design',

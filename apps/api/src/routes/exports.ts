@@ -37,6 +37,7 @@ import { generateUATPlan } from '../services/generators/uatGenerator.js';
 import { generateSignOffMatrix } from '../services/generators/signOffMatrixGenerator.js';
 import { generateSolutionDoc } from '../services/generators/solutionDocGenerator.js';
 import { generateScopeDocument } from '../services/generators/scopeDocumentGenerator.js';
+import { generateFitGapAnalysis } from '../services/generators/fitGapAnalysisGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -661,6 +662,22 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
         successCriteria:
           answerStr(ctx, 'kickoff.mandate.successCriteria') ??
           answerStr(ctx, 'kickoff.mandate.success'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'fit-gap-analysis',
+    'Fit-Gap Analysis',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateFitGapAnalysis({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        licenseEdition: ctx.license.edition,
+        licenseModules: ctx.license.modules,
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
       }).markdown;
     },
