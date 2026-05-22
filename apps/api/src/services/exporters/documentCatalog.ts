@@ -273,8 +273,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Service-level agreement covering response times, uptime targets, and credits.',
     stage: 'LIVE_SLA',
     category: 'support',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'sla-agreement',
   },
   {
     id: 'monthly-service-report',
@@ -282,8 +282,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Tickets resolved, SLA performance, system uptime — sent to the customer monthly.',
     stage: 'LIVE_SLA',
     category: 'support',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'monthly-service-report',
   },
 
   // ─── Renewal docs ────────────────────────────────────────────────

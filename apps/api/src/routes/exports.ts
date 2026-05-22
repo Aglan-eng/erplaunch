@@ -41,6 +41,8 @@ import { generateFitGapAnalysis } from '../services/generators/fitGapAnalysisGen
 import { generateConfigurationWorkbook } from '../services/generators/configurationWorkbookGenerator.js';
 import { generateBuildProgressReport } from '../services/generators/buildProgressReportGenerator.js';
 import { generateRequirementsDocument } from '../services/generators/requirementsDocumentGenerator.js';
+import { generateSlaAgreement } from '../services/generators/slaAgreementGenerator.js';
+import { generateMonthlyServiceReport } from '../services/generators/monthlyServiceReportGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -729,6 +731,34 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
         licenseEdition: ctx.license.edition,
         licenseModules: ctx.license.modules,
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'sla-agreement',
+    'SLA Agreement',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateSlaAgreement({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        licenseEdition: ctx.license.edition,
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'monthly-service-report',
+    'Monthly Service Report',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateMonthlyServiceReport({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
       }).markdown;
     },
   );

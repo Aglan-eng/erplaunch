@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('eighteen generators are wired up: proposal, sow, kickoff-deck, two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, and two build docs', () => {
+  it('twenty generators are wired up: proposal, sow, kickoff-deck, two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, two build docs, and two SLA docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -50,15 +50,28 @@ describe('DOCUMENT_CATALOG', () => {
         'hypercare-exit-report',
         'hypercare-plan',
         'kickoff-deck',
+        'monthly-service-report',
         'proposal',
         'requirements-document',
         'scope-document',
+        'sla-agreement',
         'solution-design',
         'sow',
         'uat-signoff',
         'uat-test-plan',
       ].sort(),
     );
+  });
+
+  it('LIVE_SLA has both documents — all available', () => {
+    const docs = documentsForStage('LIVE_SLA');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('sla-agreement');
+    expect(ids).toContain('monthly-service-report');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('DISCOVERY has both documents available: business-process-document and requirements-document', () => {
