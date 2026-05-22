@@ -181,8 +181,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Per-module configuration choices, tracked + signed off as the build progresses.',
     stage: 'BUILD',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'configuration-workbook',
   },
   {
     id: 'build-progress-report',
@@ -190,8 +190,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Weekly progress + blockers + decisions, sent to the customer sponsor.',
     stage: 'BUILD',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'build-progress-report',
   },
   {
     id: 'uat-test-plan',

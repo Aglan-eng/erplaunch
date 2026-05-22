@@ -38,6 +38,8 @@ import { generateSignOffMatrix } from '../services/generators/signOffMatrixGener
 import { generateSolutionDoc } from '../services/generators/solutionDocGenerator.js';
 import { generateScopeDocument } from '../services/generators/scopeDocumentGenerator.js';
 import { generateFitGapAnalysis } from '../services/generators/fitGapAnalysisGenerator.js';
+import { generateConfigurationWorkbook } from '../services/generators/configurationWorkbookGenerator.js';
+import { generateBuildProgressReport } from '../services/generators/buildProgressReportGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -677,6 +679,37 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
         clientName: ctx.clientName,
         adaptorName: ctx.adaptor?.name,
         licenseEdition: ctx.license.edition,
+        licenseModules: ctx.license.modules,
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'configuration-workbook',
+    'Configuration Workbook',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateConfigurationWorkbook({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        licenseEdition: ctx.license.edition,
+        licenseModules: ctx.license.modules,
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'build-progress-report',
+    'Build Progress Report',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateBuildProgressReport({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
         licenseModules: ctx.license.modules,
         targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
       }).markdown;

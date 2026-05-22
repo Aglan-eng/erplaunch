@@ -35,11 +35,13 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('fifteen generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, two UAT docs, and three scoping docs', () => {
+  it('seventeen generators are wired up: proposal, sow, kickoff-deck, business-process-document, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, and two build docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
+        'build-progress-report',
         'business-process-document',
+        'configuration-workbook',
         'cutover-plan',
         'data-migration-plan',
         'fit-gap-analysis',
