@@ -35,10 +35,19 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('four generators are wired up today: proposal, sow, kickoff-deck, business-process-document', () => {
+  it('eight generators are wired up: proposal, sow, kickoff-deck, business-process-document, and four go-live docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
-      ['business-process-document', 'kickoff-deck', 'proposal', 'sow'].sort(),
+      [
+        'business-process-document',
+        'cutover-plan',
+        'data-migration-plan',
+        'golive-checklist',
+        'golive-runbook',
+        'kickoff-deck',
+        'proposal',
+        'sow',
+      ].sort(),
     );
   });
 
@@ -52,12 +61,17 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('GOLIVE has the four expected go-live documents', () => {
-    const docs = documentsForStage('GOLIVE').map((d) => d.id);
-    expect(docs).toContain('cutover-plan');
-    expect(docs).toContain('golive-checklist');
-    expect(docs).toContain('golive-runbook');
-    expect(docs).toContain('data-migration-plan');
+  it('GOLIVE has the four expected go-live documents — all available', () => {
+    const docs = documentsForStage('GOLIVE');
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('cutover-plan');
+    expect(ids).toContain('golive-checklist');
+    expect(ids).toContain('golive-runbook');
+    expect(ids).toContain('data-migration-plan');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('PROPOSAL has the available proposal generator', () => {

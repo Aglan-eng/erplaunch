@@ -27,6 +27,10 @@ import { getFirmBrandingForExport } from '../db/firmBranding.js';
 import { getFirmTemplate } from '../db/firmTemplate.js';
 import { generateBRD } from '../services/generators/brdGenerator.js';
 import { generateKickoff } from '../services/generators/kickoffGenerator.js';
+import { generateCutoverRunbook } from '../services/generators/cutoverRunbookGenerator.js';
+import { generateCutoverCommPlan } from '../services/generators/cutoverCommPlanGenerator.js';
+import { generateDailyReadinessChecklist } from '../services/generators/dailyReadinessChecklistGenerator.js';
+import { generateMigrationRunbook } from '../services/generators/migrationRunbookGenerator.js';
 
 /**
  * Phase-52.9.2 hotfix — hard timeout for any PDF render.
@@ -416,6 +420,22 @@ function registerGeneratorRoute(
   });
 }
 
+type EngCtx = Awaited<ReturnType<typeof loadEngagementContext>>;
+
+function answerStr(ctx: EngCtx, key: string): string | null {
+  if (!ctx) return null;
+  const v = ctx.answers[key];
+  if (v == null) return null;
+  return typeof v === 'string' ? v : String(v);
+}
+
+function answerNum(ctx: EngCtx, key: string): number | undefined {
+  if (!ctx) return undefined;
+  const v = ctx.answers[key];
+  const n = Number(v);
+  return isFinite(n) ? n : undefined;
+}
+
 function registerGeneratorRoutes(fastify: FastifyInstance): void {
   registerGeneratorRoute(
     fastify,
@@ -448,6 +468,77 @@ function registerGeneratorRoutes(fastify: FastifyInstance): void {
         license: ctx.license,
         answers: ctx.answers,
       });
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'golive-runbook',
+    'Go-Live Runbook',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateCutoverRunbook({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        cutoverStyle: answerStr(ctx, 'odoo.migration.cutoverStyle') ?? answerStr(ctx, 'migration.cutover.cutoverStyle'),
+        cutoverWindowHours: answerNum(ctx, 'odoo.migration.cutoverWindowHours') ?? answerNum(ctx, 'migration.cutover.cutoverWindowHours'),
+        preFreezeDays: answerNum(ctx, 'odoo.migration.preFreezeDays') ?? answerNum(ctx, 'migration.cutover.preFreezeDays'),
+        parallelRunDays: answerNum(ctx, 'odoo.migration.parallelRunDays') ?? answerNum(ctx, 'migration.cutover.parallelRunDays'),
+        cutoverTeamRoster: answerStr(ctx, 'cutover.team.cutoverTeamRoster'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+        dryRunDates: answerStr(ctx, 'cutover.team.dryRunDates'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'cutover-plan',
+    'Cutover Communication Plan',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateCutoverCommPlan({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        cutoverMilestones: answerStr(ctx, 'cutover.communication.cutoverMilestones'),
+        escalationContacts: answerStr(ctx, 'cutover.communication.escalationContacts'),
+        cutoverTeamRoster: answerStr(ctx, 'cutover.team.cutoverTeamRoster'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+        cutoverWindowHours: answerNum(ctx, 'odoo.migration.cutoverWindowHours') ?? answerNum(ctx, 'migration.cutover.cutoverWindowHours'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'golive-checklist',
+    'Go-Live Checklist',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateDailyReadinessChecklist({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name,
+        hypercareDurationDays: answerNum(ctx, 'hypercare.duration.hypercareDurationDays') ?? answerNum(ctx, 'golive.hypercare.hypercareDurationDays'),
+        integrationsList: answerStr(ctx, 'integration.scope.integrationsList') ?? answerStr(ctx, 'golive.integrations.integrationsList'),
+      }).markdown;
+    },
+  );
+
+  registerGeneratorRoute(
+    fastify,
+    'data-migration-plan',
+    'Data Migration Plan',
+    (ctx) => {
+      if (!ctx) throw new Error('Engagement context missing');
+      return generateMigrationRunbook({
+        clientName: ctx.clientName,
+        adaptorName: ctx.adaptor?.name ?? '',
+        answers: ctx.answers,
+        historicalDataDepth: answerStr(ctx, 'migration.details.historicalDataDepth'),
+        dryRunPassThreshold: answerStr(ctx, 'migration.readiness.dryRunPassThreshold'),
+        migrationCutoffDate: answerStr(ctx, 'migration.readiness.migrationCutoffDate'),
+        targetGoLiveDate: answerStr(ctx, 'kickoff.mandate.targetGoLiveDate'),
+      }).markdown;
     },
   );
 }

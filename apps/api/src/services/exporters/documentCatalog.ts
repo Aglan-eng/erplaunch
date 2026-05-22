@@ -217,8 +217,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'The week-by-week countdown to go-live — data, training, communications.',
     stage: 'GOLIVE',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'cutover-plan',
   },
   {
     id: 'golive-checklist',
@@ -226,8 +226,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Every item that must be done before the cutover weekend.',
     stage: 'GOLIVE',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'golive-checklist',
   },
   {
     id: 'golive-runbook',
@@ -235,8 +235,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Hour-by-hour cutover-weekend plan with owners + rollback triggers.',
     stage: 'GOLIVE',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'golive-runbook',
   },
   {
     id: 'data-migration-plan',
@@ -244,8 +244,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'How customer data gets from legacy systems into the new platform, with validation gates.',
     stage: 'GOLIVE',
     category: 'delivery',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'data-migration-plan',
   },
 
   // ─── Support-stage docs ──────────────────────────────────────────
