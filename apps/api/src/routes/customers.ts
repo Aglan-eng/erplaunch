@@ -43,7 +43,11 @@ import {
   getCustomerDetail,
   updateCustomerEditableFields,
 } from '../db/customerDetail.js';
-import { getDb } from '../db/index.js';
+import { getDb, listIssues } from '../db/index.js';
+import {
+  findGoLiveBlockers,
+  buildGoLiveBlockedResponse,
+} from '../services/goLiveReadiness.js';
 
 // ─── Query / body schemas ──────────────────────────────────────────────────
 
@@ -147,6 +151,40 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
     if (existing.currentStage === parsed.data.toStage) {
       const summary = await buildCustomerSummary(existing);
       return reply.send({ customer: summary });
+    }
+
+    // Phase 70.2 — go-live readiness gate. The customer.id IS the
+    // engagement id in this codebase (see CustomerDetailPage passing
+    // customer.id straight into /engagements/${id}/... routes; IssueItem
+    // rows are keyed by engagementId), so listIssues(id) returns this
+    // customer's issue log. Refuse UAT → GOLIVE while any CRITICAL
+    // issue is unresolved. Mirrors the engagements.ts gate exactly via
+    // the shared helper. The gate sits HERE — not inside advanceStage
+    // — because advanceStage is also called by backfills and other
+    // internal callers that must not be gated.
+    if (existing.currentStage === 'UAT' && parsed.data.toStage === 'GOLIVE') {
+      try {
+        const issues = (await listIssues(id)) as ReadonlyArray<{
+          title?: string | null;
+          priority?: string | null;
+          status?: string | null;
+        }>;
+        const blockers = findGoLiveBlockers(issues);
+        if (blockers.length > 0) {
+          return reply.code(409).send(buildGoLiveBlockedResponse(blockers));
+        }
+      } catch (err) {
+        request.log.error(
+          { err: String(err), customerId: id },
+          'go-live readiness check failed',
+        );
+        return reply.code(500).send({
+          error: {
+            code: 'GOLIVE_READINESS_CHECK_FAILED',
+            message: 'Could not verify go-live readiness.',
+          },
+        });
+      }
     }
 
     const updated = await advanceStage(id, firmId, parsed.data.toStage, {

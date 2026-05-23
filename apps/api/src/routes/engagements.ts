@@ -400,24 +400,17 @@ export async function engagementRoutes(fastify: FastifyInstance) {
     // a later sub-phase. There is no override path.
     if (toStage(currentStatus) === 'UAT' && next === 'GOLIVE') {
       try {
-        const issues = await db.listIssues(id);
-        const blockers = issues.filter(
-          (i) =>
-            (i as { priority?: string }).priority === 'CRITICAL' &&
-            (i as { status?: string }).status !== 'RESOLVED',
+        const { findGoLiveBlockers, buildGoLiveBlockedResponse } = await import(
+          '../services/goLiveReadiness.js'
         );
+        const issues = (await db.listIssues(id)) as ReadonlyArray<{
+          title?: string | null;
+          priority?: string | null;
+          status?: string | null;
+        }>;
+        const blockers = findGoLiveBlockers(issues);
         if (blockers.length > 0) {
-          const blocking = blockers.map((i) => ({
-            title: (i as { title?: string }).title ?? '',
-            priority: (i as { priority?: string }).priority ?? 'CRITICAL',
-          }));
-          return reply.code(409).send({
-            error: {
-              code: 'GOLIVE_READINESS_BLOCKED',
-              message: `Cannot move to Go-live — ${blockers.length} unresolved critical issue${blockers.length === 1 ? '' : 's'} must be resolved first.`,
-              blocking,
-            },
-          });
+          return reply.code(409).send(buildGoLiveBlockedResponse(blockers));
         }
       } catch (err) {
         // Same defensive posture as the closeout gate: if we can't

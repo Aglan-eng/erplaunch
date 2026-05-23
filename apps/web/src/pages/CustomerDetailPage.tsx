@@ -244,7 +244,15 @@ function CustomerHeader({ customer, onAdvanced, onSuccess, onError }: CustomerHe
       onAdvanced();
     },
     onError: (err) => {
-      onError(err instanceof Error ? err.message : 'Stage transition failed');
+      // Phase 70.2 — surface the server's message when present so the
+      // user sees "Cannot move to Go-live — N unresolved critical
+      // issue(s) must be resolved first." rather than axios's generic
+      // "Request failed with status code 409".
+      const axiosBody = (err as { response?: { data?: { error?: { message?: string } } } })
+        ?.response?.data?.error;
+      const serverMessage = axiosBody?.message;
+      const fallback = err instanceof Error ? err.message : 'Stage transition failed';
+      onError(serverMessage || fallback);
     },
   });
 
