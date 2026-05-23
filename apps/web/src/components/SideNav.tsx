@@ -1,21 +1,23 @@
 /**
- * Phase 55.1 — Sidebar-only navigation.
+ * Phase 68.1 — Always-visible, flex-based sidebar (Edarjy model).
  *
- * Replaces the Phase 52.2 horizontal `AppNav` with a single
- * persistent left rail. Layout is owned by `<AppShell>` which wraps
- * the sidebar + the content area on every authenticated page.
+ * Replaces the Phase 55.1 fixed-positioned rail. Goals:
  *
- * - Fixed left, full height. 256px expanded; 64px icon rail when
- *   collapsed. The collapse state persists in localStorage.
- * - Top: brand + integrated search field.
- * - Middle: nav items with a clear active state (soft accent
- *   background + left accent bar).
- * - Settings is a nested expandable group with its 6 sub-tabs.
- * - Pinned bottom: user card (avatar, name, role, sign-out).
+ *  - On `lg` and up the sidebar is an in-flow flex child (`sticky
+ *    top-0 h-screen`). Collapsing it just narrows the rail; the
+ *    content area reflows automatically because it lives in the
+ *    same flex row. No more `pl-64` / `pl-16` content-side mirror
+ *    that drifted out of sync on toggle.
+ *  - Below `lg` the in-flow aside is `hidden` so it can't overlap.
+ *    A slim top bar with a hamburger button replaces it. Tapping
+ *    the hamburger slides in a drawer (`fixed inset-y-0 left-0`)
+ *    with a translucent overlay behind it. Overlay click, Escape,
+ *    or tapping any nav link closes the drawer.
  *
- * No top bar exists in this design — every signed-in page is
- * `<AppShell>...children...</AppShell>` and the content area starts
- * immediately to the right of the sidebar.
+ * Drawer open/close state lives in `<AppShell>` so the trigger in
+ * the mobile top bar and the drawer body share a single source of
+ * truth. Persistence on localStorage stays for `collapsed`
+ * (desktop) and `settingsOpen`; it is *not* used for the drawer.
  */
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -38,6 +40,8 @@ import {
   Mail,
   Building2,
   UserPlus,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { OnboardingTour } from './guidance/OnboardingTour';
@@ -100,7 +104,18 @@ function isItemActive(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
-export function SideNav() {
+interface SideNavProps {
+  /** Drawer-mode? When true, the sidebar renders inside the off-canvas
+   *  drawer rather than as the desktop in-flow rail. Collapse is
+   *  disabled in drawer mode (the drawer is always full-width when
+   *  open). */
+  drawer?: boolean;
+  /** Drawer-mode close handler — invoked when a nav link is clicked
+   *  so the drawer auto-dismisses on navigation. */
+  onNavigate?: () => void;
+}
+
+export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
   const location = useLocation();
   const { user, logout } = useAuth();
   const [collapsed, setCollapsed] = useState(() => readBool(COLLAPSE_KEY, false));
@@ -111,16 +126,27 @@ export function SideNav() {
   useEffect(() => writeBool(COLLAPSE_KEY, collapsed), [collapsed]);
   useEffect(() => writeBool(SETTINGS_OPEN_KEY, settingsOpen), [settingsOpen]);
 
+  // In drawer mode we ignore the persisted "collapsed" preference —
+  // the drawer is always full-width when shown.
+  const effectiveCollapsed = drawer ? false : collapsed;
+
   const isSettingsActive = location.pathname.startsWith('/settings');
   const isHelpActive = location.pathname.startsWith('/help');
+
+  const handleNavigate = (): void => {
+    if (drawer && onNavigate) onNavigate();
+  };
 
   return (
     <aside
       data-testid="side-nav"
-      data-collapsed={collapsed}
+      data-collapsed={effectiveCollapsed}
+      data-drawer={drawer ? 'true' : 'false'}
       className={cn(
-        'fixed top-0 left-0 z-30 h-screen border-r border-gray-200 bg-white flex flex-col transition-all duration-150',
-        collapsed ? 'w-16' : 'w-64',
+        'h-screen border-r border-gray-200 bg-white flex flex-col transition-[width] duration-150',
+        // Desktop in-flow: sticky inside the AppShell flex row.
+        !drawer && 'sticky top-0 flex-shrink-0',
+        effectiveCollapsed ? 'w-16' : 'w-64',
       )}
     >
       {/* ── Brand + collapse ─────────────────────────────────────── */}
@@ -128,33 +154,47 @@ export function SideNav() {
         <Link
           to="/dashboard"
           data-testid="side-nav-brand"
+          onClick={handleNavigate}
           className="flex items-center gap-2 min-w-0"
         >
           <div className="h-7 w-7 rounded-md bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center flex-shrink-0">
             <span className="text-white text-sm font-bold">E</span>
           </div>
-          {!collapsed && (
+          {!effectiveCollapsed && (
             <span className="text-sm font-semibold text-gray-900 truncate">ERPLaunch</span>
           )}
         </Link>
-        <button
-          type="button"
-          onClick={() => setCollapsed((v) => !v)}
-          data-testid="side-nav-collapse-toggle"
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
-        >
-          <ChevronLeft
-            className={cn(
-              'h-3.5 w-3.5 transition-transform',
-              collapsed ? 'rotate-180' : 'rotate-0',
-            )}
-          />
-        </button>
+        {!drawer && (
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            data-testid="side-nav-collapse-toggle"
+            aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
+          >
+            <ChevronLeft
+              className={cn(
+                'h-3.5 w-3.5 transition-transform',
+                effectiveCollapsed ? 'rotate-180' : 'rotate-0',
+              )}
+            />
+          </button>
+        )}
+        {drawer && onNavigate && (
+          <button
+            type="button"
+            onClick={onNavigate}
+            data-testid="side-nav-drawer-close"
+            aria-label="Close menu"
+            className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {/* ── Search ───────────────────────────────────────────────── */}
-      {!collapsed && (
+      {!effectiveCollapsed && (
         <div className="px-3 py-3 border-b border-gray-100">
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
@@ -183,8 +223,9 @@ export function SideNav() {
             label={item.label}
             icon={item.icon}
             active={isItemActive(location.pathname, item.matchPrefix)}
-            collapsed={collapsed}
+            collapsed={effectiveCollapsed}
             testid={`side-nav-link-${item.label.toLowerCase()}`}
+            onNavigate={handleNavigate}
           />
         ))}
 
@@ -204,13 +245,13 @@ export function SideNav() {
                 ? 'bg-brand-50 text-brand-700'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
             )}
-            title={collapsed ? 'Settings' : undefined}
+            title={effectiveCollapsed ? 'Settings' : undefined}
           >
             {isSettingsActive && (
               <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-brand-600" />
             )}
             <SettingsIcon className="h-4 w-4 flex-shrink-0" />
-            {!collapsed && (
+            {!effectiveCollapsed && (
               <>
                 <span className="flex-1 text-left">Settings</span>
                 {settingsOpen ? (
@@ -221,7 +262,7 @@ export function SideNav() {
               </>
             )}
           </button>
-          {!collapsed && settingsOpen && (
+          {!effectiveCollapsed && settingsOpen && (
             <div className="mt-1 ml-2 pl-3 border-l border-gray-100 space-y-0.5" data-testid="side-nav-settings-group">
               {SETTINGS_GROUP.map((g) => {
                 const active = location.pathname + location.search === g.to;
@@ -230,6 +271,7 @@ export function SideNav() {
                   <Link
                     key={g.to}
                     to={g.to}
+                    onClick={handleNavigate}
                     data-testid={`side-nav-settings-${g.label.toLowerCase().replace(/\s+/g, '-')}`}
                     className={cn(
                       'flex items-center gap-2 px-2 py-1 rounded-md text-xs font-medium transition-colors',
@@ -253,12 +295,13 @@ export function SideNav() {
           label="Help"
           icon={HelpCircle}
           active={isHelpActive}
-          collapsed={collapsed}
+          collapsed={effectiveCollapsed}
           testid="side-nav-link-help"
+          onNavigate={handleNavigate}
         />
 
         {/* Phase 55.2 — AI assistant trigger. */}
-        <AssistantTrigger collapsed={collapsed} />
+        <AssistantTrigger collapsed={effectiveCollapsed} />
       </nav>
 
       {/* ── User card ────────────────────────────────────────────── */}
@@ -267,7 +310,7 @@ export function SideNav() {
           <div className="flex-shrink-0 h-8 w-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-xs font-bold">
             {(user?.name ?? '?').slice(0, 1).toUpperCase()}
           </div>
-          {!collapsed && (
+          {!effectiveCollapsed && (
             <>
               <div className="flex-1 min-w-0" data-testid="side-nav-user">
                 <p className="text-xs font-semibold text-gray-900 truncate">{user?.name ?? ''}</p>
@@ -297,15 +340,17 @@ interface SideNavLinkProps {
   active: boolean;
   collapsed: boolean;
   testid: string;
+  onNavigate?: () => void;
 }
 
-function SideNavLink({ to, label, icon: Icon, active, collapsed, testid }: SideNavLinkProps) {
+function SideNavLink({ to, label, icon: Icon, active, collapsed, testid, onNavigate }: SideNavLinkProps) {
   return (
     <Link
       to={to}
       data-testid={testid}
       aria-current={active ? 'page' : undefined}
       title={collapsed ? label : undefined}
+      onClick={onNavigate}
       className={cn(
         'group relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors',
         active
@@ -323,35 +368,89 @@ function SideNavLink({ to, label, icon: Icon, active, collapsed, testid }: SideN
 }
 
 /**
- * Page wrapper — every signed-in page lives inside this. The sidebar
- * is fixed, so the content offset matches the sidebar width. The
- * outer wrapper itself is responsive: the sidebar collapse just
- * narrows the rail; the content area's left padding is uniform via
- * `lg:pl-64 pl-16` because the sidebar's own width is collapse-aware
- * (always-rendered at 256/64).
+ * Page wrapper — every signed-in page lives inside this. The shell is
+ * a flex row: the sidebar is an in-flow flex child on desktop (sticky,
+ * full-height), and the content area is `flex-1 min-w-0` so it grows
+ * naturally into whatever space the sidebar leaves behind. On narrow
+ * viewports the in-flow sidebar collapses to `hidden lg:flex` and a
+ * mobile top bar with a hamburger swaps in; the hamburger toggles a
+ * drawer that re-renders the same `<SideNav drawer />` content.
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
-  // Phase 55.2 hotfix — read `collapsed` via useState so the value is
-  // pinned per-render (rather than re-reading localStorage every render,
-  // which gave the AppShell and the SideNav two different sources of
-  // truth and contributed to the /dashboard render storm).
   const [forceTour] = useState(() =>
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('welcome') === '1'
       : false,
   );
-  const [collapsed] = useState(() => readBool(COLLAPSE_KEY, false));
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // Close the drawer on Escape — single source of truth for the
+  // off-canvas open state.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
+
   return (
-    <div className="min-h-screen bg-gray-50" data-testid="app-shell">
+    <div className="min-h-screen bg-gray-50 flex" data-testid="app-shell">
       <OnboardingTour forceShow={forceTour} />
-      <SideNav />
-      <div
-        className={cn(
-          'transition-[padding] duration-150',
-          collapsed ? 'pl-16' : 'pl-64',
-        )}
-        data-testid="app-shell-content"
-      >
+
+      {/* ── Desktop in-flow sidebar (lg and up) ──────────────────── */}
+      <div className="hidden lg:flex" data-testid="side-nav-desktop">
+        <SideNav />
+      </div>
+
+      {/* ── Mobile drawer + overlay (below lg) ───────────────────── */}
+      {drawerOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+            data-testid="side-nav-overlay"
+            onClick={() => setDrawerOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            className="fixed inset-y-0 left-0 z-50 w-64 lg:hidden shadow-xl"
+            data-testid="side-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation"
+          >
+            <SideNav drawer onNavigate={() => setDrawerOpen(false)} />
+          </div>
+        </>
+      )}
+
+      {/* ── Content column ───────────────────────────────────────── */}
+      <div className="flex-1 min-w-0 flex flex-col" data-testid="app-shell-content">
+        {/* Mobile top bar — only renders below lg, so it never
+            competes with the desktop sidebar. */}
+        <div
+          className="lg:hidden flex items-center gap-2 h-12 px-3 border-b border-gray-200 bg-white sticky top-0 z-30"
+          data-testid="side-nav-mobile-topbar"
+        >
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            data-testid="side-nav-mobile-toggle"
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded p-1.5 transition-colors"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+          <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
+            <div className="h-6 w-6 rounded-md bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center flex-shrink-0">
+              <span className="text-white text-xs font-bold">E</span>
+            </div>
+            <span className="text-sm font-semibold text-gray-900 truncate">ERPLaunch</span>
+          </Link>
+        </div>
+
         {children}
       </div>
     </div>
