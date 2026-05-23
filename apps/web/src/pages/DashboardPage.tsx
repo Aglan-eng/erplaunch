@@ -12,7 +12,7 @@
  *   - Two-column lower section: "Needs your attention" + "Recent activity"
  */
 import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Bar,
@@ -131,12 +131,16 @@ export function DashboardPage() {
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6"
           data-testid="dashboard-kpi-row"
         >
+          {/* Phase 73 — every KPI now deep-links to the surface that
+              owns the underlying data, so the dashboard becomes a
+              real navigation board rather than a glance-only display. */}
           <KpiCard
             testid="dash-kpi-pipeline"
             label="Pipeline Value"
             value={fmtArr(totalPipelineArr)}
             icon={DollarSign}
             tone="brand"
+            link="/reports?tab=pipeline"
           />
           <KpiCard
             testid="dash-kpi-active"
@@ -144,6 +148,7 @@ export function DashboardPage() {
             value={activeImpls}
             icon={Briefcase}
             tone="brand"
+            link="/projects"
           />
           <KpiCard
             testid="dash-kpi-at-risk"
@@ -151,6 +156,7 @@ export function DashboardPage() {
             value={atRisk}
             icon={AlertTriangle}
             tone={atRisk > 0 ? 'red' : 'green'}
+            link="/reports?tab=health"
           />
           <KpiCard
             testid="dash-kpi-renewal-exposure"
@@ -158,6 +164,7 @@ export function DashboardPage() {
             value={fmtArr(renewalExposure)}
             icon={RefreshCcw}
             tone={renewalExposure > 0 ? 'yellow' : 'green'}
+            link="/customers?stage=RENEWAL_DUE"
           />
           <KpiCard
             testid="dash-kpi-total-arr"
@@ -165,6 +172,7 @@ export function DashboardPage() {
             value={fmtArr(totalArr)}
             icon={TrendingUp}
             tone="brand"
+            link="/reports?tab=pipeline"
           />
           <KpiCard
             testid="dash-kpi-for-you"
@@ -172,6 +180,7 @@ export function DashboardPage() {
             value={forYouCount}
             icon={InboxIcon}
             tone={forYouCount > 0 ? 'yellow' : 'green'}
+            link="/inbox"
           />
         </section>
 
@@ -347,10 +356,41 @@ interface DashboardCardProps {
 }
 
 function DashboardCard({ title, children, link, testid }: DashboardCardProps) {
+  // Phase 73 — when `link` is set, the whole card surface navigates.
+  // We use a click handler instead of wrapping in a <Link> so nested
+  // per-row customer links (e.g. inside "Needs your attention") keep
+  // their own navigation targets without nested-anchor warnings. A
+  // click on a nested <a>/<button>/<Link> stops propagation up to
+  // this handler.
+  const navigate = useNavigate();
+  const clickable = Boolean(link);
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>): void => {
+    if (!link) return;
+    // Walk up from the click target — if any ancestor inside this
+    // card is an <a>, <button>, or has role=link, let the native
+    // handler take it. Otherwise navigate to the card's link.
+    const el = e.target as HTMLElement;
+    if (el.closest('a, button, [role="link"]')) return;
+    navigate(link);
+  };
   return (
     <div
-      className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"
+      className={cn(
+        'bg-white border border-gray-200 rounded-xl p-5 shadow-sm transition-shadow',
+        clickable && 'cursor-pointer hover:shadow-md hover:border-brand-200',
+      )}
       data-testid={testid}
+      data-clickable={clickable ? 'true' : undefined}
+      onClick={handleCardClick}
+      role={clickable ? 'link' : undefined}
+      tabIndex={clickable ? 0 : undefined}
+      onKeyDown={(e) => {
+        if (!link) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          navigate(link);
+        }
+      }}
     >
       <header className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
@@ -358,6 +398,7 @@ function DashboardCard({ title, children, link, testid }: DashboardCardProps) {
           <Link
             to={link}
             className="text-[11px] text-brand-700 hover:underline inline-flex items-center gap-0.5"
+            onClick={(e) => e.stopPropagation()}
           >
             View
             <ArrowRight className="h-3 w-3" />
@@ -375,9 +416,15 @@ interface KpiCardProps {
   icon: React.ComponentType<{ className?: string }>;
   tone: 'brand' | 'green' | 'yellow' | 'red';
   testid: string;
+  /**
+   * Phase 73 — when set, the entire card renders as a <Link> to this
+   * route so a glance at the KPI is one click from the underlying
+   * data. Omitting it keeps the card as a plain display tile.
+   */
+  link?: string;
 }
 
-function KpiCard({ label, value, icon: Icon, tone, testid }: KpiCardProps) {
+function KpiCard({ label, value, icon: Icon, tone, testid, link }: KpiCardProps) {
   const ring = {
     brand: 'border-gray-200',
     green: 'border-emerald-200',
@@ -390,14 +437,15 @@ function KpiCard({ label, value, icon: Icon, tone, testid }: KpiCardProps) {
     yellow: 'text-amber-700',
     red: 'text-rose-700',
   }[tone];
-  return (
-    <div
-      data-testid={testid}
-      className={cn(
-        'bg-white border rounded-xl p-4 shadow-sm transition-shadow hover:shadow',
-        ring,
-      )}
-    >
+  const baseClass = cn(
+    'block bg-white border rounded-xl p-4 shadow-sm transition-all',
+    ring,
+    link
+      ? 'cursor-pointer hover:shadow-md hover:border-brand-200 hover:-translate-y-0.5'
+      : 'hover:shadow',
+  );
+  const body = (
+    <>
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
           {label}
@@ -405,6 +453,18 @@ function KpiCard({ label, value, icon: Icon, tone, testid }: KpiCardProps) {
         <Icon className="h-3.5 w-3.5 text-gray-400" />
       </div>
       <div className={cn('text-2xl font-bold tabular-nums', valTone)}>{value}</div>
+    </>
+  );
+  if (link) {
+    return (
+      <Link to={link} data-testid={testid} className={baseClass}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <div data-testid={testid} className={baseClass}>
+      {body}
     </div>
   );
 }

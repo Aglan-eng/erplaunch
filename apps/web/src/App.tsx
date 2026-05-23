@@ -317,7 +317,10 @@ function AppRoutes() {
         />
 
         {/* ── Phase 52.8 cutover: legacy URL redirects ───────────────── */}
-        <Route path="/dashboard" element={<Navigate to="/inbox" replace />} />
+        {/* Phase 73 — the /dashboard → /inbox redirect was a Phase 52.8
+            leftover that shadowed the real DashboardPage route above
+            (line 166). Removed so /dashboard resolves to the real
+            page. The /dashboard/archived redirect stays. */}
         <Route path="/dashboard/archived" element={<Navigate to="/customers?archived=true" replace />} />
         <Route path="/archived" element={<Navigate to="/customers?archived=true" replace />} />
         <Route path="/sales" element={<Navigate to="/reports?tab=pipeline" replace />} />

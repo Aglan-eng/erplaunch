@@ -79,9 +79,10 @@ describe('Phase 52.8 — legacy URL redirects (App.tsx route table)', () => {
   const cases: ReadonlyArray<{ from: string; to: string }> = [
     // Phase 53.3 — `/` now resolves via <RoleAwareHome /> so it can
     // route CEO users to /executive; the role-aware redirect is
-    // covered in executiveDashboard.test.tsx. The redirect contract
-    // for non-CEO users still lands on /inbox at runtime.
-    { from: '/dashboard', to: '/inbox' },
+    // covered in executiveDashboard.test.tsx.
+    // Phase 73 — the /dashboard → /inbox legacy redirect has been
+    // removed so non-CEO users now land on the real DashboardPage
+    // after login; the entry below was deleted with the redirect.
     { from: '/dashboard/archived', to: '/customers?archived=true' },
     { from: '/archived', to: '/customers?archived=true' },
     { from: '/sales', to: '/reports?tab=pipeline' },
