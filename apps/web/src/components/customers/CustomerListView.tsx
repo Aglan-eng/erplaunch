@@ -28,6 +28,12 @@ interface CustomerListViewProps {
   sortField: ListSortField;
   sortOrder: ListSortOrder;
   onSortChange: (field: ListSortField) => void;
+  /**
+   * Phase 71.1 — suffix appended to each row's customer link. The
+   * default Customers page omits this and lands on the customer
+   * overview tab; the Projects board passes '?tab=implementation'.
+   */
+  linkSuffix?: string;
 }
 
 interface Column {
@@ -52,6 +58,7 @@ export function CustomerListView({
   sortField,
   sortOrder,
   onSortChange,
+  linkSuffix = '',
 }: CustomerListViewProps) {
   return (
     <div
@@ -107,7 +114,7 @@ export function CustomerListView({
             >
               <td className="px-3 py-2.5">
                 <Link
-                  to={`/customers/${c.id}`}
+                  to={`/customers/${c.id}${linkSuffix}`}
                   className="font-medium text-gray-900 hover:text-brand-700"
                 >
                   {c.name}

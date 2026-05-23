@@ -29,19 +29,49 @@ interface CustomerKanbanViewProps {
   /** Called when a card is dropped onto a different stage column.
    *  The parent owns the network round-trip and optimistic state. */
   onMove: (customerId: string, toStage: CustomerStage) => void;
+  /**
+   * Phase 71.1 — when provided, only render columns for these stages
+   * (and only the groups that contain at least one of them). The
+   * full Customers page omits this prop so all 14 stages render; the
+   * Projects page passes the 6 delivery stages so a project board
+   * never shows a Lead/Won/Renewed column.
+   */
+  stages?: ReadonlyArray<CustomerStage>;
+  /**
+   * Phase 71.1 — appended to each card's link target. The Projects
+   * board passes '?tab=implementation' so a card click lands on the
+   * implementation workspace.
+   */
+  linkSuffix?: string;
 }
 
 const DRAG_MIME = 'application/x-customer-id';
 
-export function CustomerKanbanView({ customers, onMove }: CustomerKanbanViewProps) {
+export function CustomerKanbanView({
+  customers,
+  onMove,
+  stages,
+  linkSuffix = '',
+}: CustomerKanbanViewProps) {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [hoverStage, setHoverStage] = useState<CustomerStage | null>(null);
 
+  // Phase 71.1 — when `stages` is set, narrow both the column list
+  // and the group list to that subset. The Projects page uses this
+  // to render only the six delivery stages; CustomersPage omits the
+  // prop and keeps the full 14-stage view.
+  const stageFilter = stages ? new Set<CustomerStage>(stages) : null;
+  const visibleStages: ReadonlyArray<StageDetail> = stageFilter
+    ? STAGE_DETAILS_ORDERED.filter((s) => stageFilter.has(s.key))
+    : STAGE_DETAILS_ORDERED;
+  const visibleGroupIds = new Set(visibleStages.map((s) => s.group));
+  const visibleGroups = STAGE_GROUPS_ORDERED.filter((g) => visibleGroupIds.has(g.id));
+
   // Bucket customers by stage. Stages that have no customers still
   // render a column (empty drop target) so the user can drag into
-  // every lifecycle stage.
+  // every visible lifecycle stage.
   const byStage = new Map<CustomerStage, CustomerSummary[]>();
-  for (const detail of STAGE_DETAILS_ORDERED) {
+  for (const detail of visibleStages) {
     byStage.set(detail.key, []);
   }
   for (const c of customers) {
@@ -93,8 +123,8 @@ export function CustomerKanbanView({ customers, onMove }: CustomerKanbanViewProp
       data-testid="customers-kanban-view"
     >
       <div className="flex gap-3 min-w-max">
-        {STAGE_GROUPS_ORDERED.map((group) => {
-          const groupStages: StageDetail[] = STAGE_DETAILS_ORDERED.filter(
+        {visibleGroups.map((group) => {
+          const groupStages: StageDetail[] = visibleStages.filter(
             (s) => s.group === group.id,
           );
           const groupCount = groupStages.reduce(
@@ -151,6 +181,7 @@ export function CustomerKanbanView({ customers, onMove }: CustomerKanbanViewProp
                             draggable
                             onDragStart={handleDragStart(c.id)}
                             onDragEnd={handleDragEnd}
+                            linkSuffix={linkSuffix}
                           />
                         ))}
                         {cards.length === 0 && !isHover && (

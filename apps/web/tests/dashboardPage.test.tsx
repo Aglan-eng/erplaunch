@@ -75,7 +75,12 @@ function seedQc(): QueryClient {
     watching: [],
     firmWide: null,
   });
-  qc.setQueryData(['customers-projects'], {
+  // Phase 71.1 — projects page now keys its query off the active
+  // filter / sort / search bundle. Seed every combination this test
+  // file actually renders against so the SSR pass doesn't fall into
+  // the loading state. The default landing on /projects uses the
+  // full delivery-stage set, no search, sort=name asc.
+  const projectsList = {
     customers: [
       {
         id: 'c-1',
@@ -90,7 +95,19 @@ function seedQc(): QueryClient {
         arr: null,
       },
     ],
-  });
+  };
+  qc.setQueryData(
+    [
+      'projects',
+      {
+        effectiveStages: ['DISCOVERY', 'SCOPING', 'BUILD', 'UAT', 'GOLIVE', 'HYPERCARE'],
+        sortField: 'name',
+        sortOrder: 'asc',
+        debouncedSearch: '',
+      },
+    ],
+    projectsList,
+  );
   return qc;
 }
 
@@ -144,12 +161,14 @@ describe('DashboardPage', () => {
 });
 
 describe('ProjectsPage', () => {
-  it('renders the AppShell + projects table for delivery-stage customers', () => {
+  it('renders the AppShell + projects list view for delivery-stage customers', () => {
     const html = render(<ProjectsPage />, '/projects');
     expect(html).toContain('data-testid="app-shell"');
     expect(html).toContain('data-testid="projects-page"');
-    expect(html).toContain('data-testid="projects-table"');
-    expect(html).toContain('data-testid="projects-row-c-1"');
+    // Default view = list. CustomerListView mounts with its own
+    // hardcoded testid; the row carries the customer id.
+    expect(html).toContain('data-testid="customers-list-view"');
+    expect(html).toContain('data-testid="customers-list-row-c-1"');
   });
 
   it('row links to the customer\'s Implementation tab', () => {

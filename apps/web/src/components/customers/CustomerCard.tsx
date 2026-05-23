@@ -18,6 +18,13 @@ interface CustomerCardProps {
   draggable?: boolean;
   onDragStart?: (event: React.DragEvent<HTMLDivElement>) => void;
   onDragEnd?: (event: React.DragEvent<HTMLDivElement>) => void;
+  /**
+   * Phase 71.1 — appended to the card's link target. CustomersPage
+   * lands on the overview tab (default empty); the Projects board
+   * passes '?tab=implementation' so a card click opens directly to
+   * the project workspace.
+   */
+  linkSuffix?: string;
 }
 
 export function CustomerCard({
@@ -25,6 +32,7 @@ export function CustomerCard({
   draggable = false,
   onDragStart,
   onDragEnd,
+  linkSuffix = '',
 }: CustomerCardProps) {
   return (
     <div
@@ -40,7 +48,7 @@ export function CustomerCard({
       onDragEnd={onDragEnd}
     >
       <Link
-        to={`/customers/${customer.id}`}
+        to={`/customers/${customer.id}${linkSuffix}`}
         className="block group"
         data-testid={`customer-card-link-${customer.id}`}
       >
