@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { engagementsApi } from '@/lib/api';
+import { AppShell } from '../components/SideNav';
 
 const STATUS_LABELS: Record<string, string> = {
   DISCOVERY: 'Discovery', SCOPING: 'Scoping', BUILD: 'Build', UAT: 'UAT', GO_LIVE: 'Go-Live',
@@ -69,9 +70,11 @@ export function StatusReportPage() {
 
   if (!allLoaded) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', fontFamily: 'sans-serif' }}>
-        <p style={{ color: '#6b7280' }}>Preparing status report…</p>
-      </div>
+      <AppShell>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '96px 0', fontFamily: 'sans-serif' }}>
+          <p style={{ color: '#6b7280' }}>Preparing status report…</p>
+        </div>
+      </AppShell>
     );
   }
 
@@ -89,7 +92,8 @@ export function StatusReportPage() {
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", margin: 0, padding: 0, background: '#fff', color: '#111' }}>
+    <AppShell>
+    <div className="status-report-root" style={{ fontFamily: "'Segoe UI', system-ui, sans-serif", margin: 0, padding: 0, background: '#fff', color: '#111' }}>
       <div
         className="no-print"
         style={{ padding: '12px 18mm', borderBottom: '1px solid #e5e7eb', background: '#fff' }}
@@ -339,5 +343,6 @@ export function StatusReportPage() {
 
       </div>
     </div>
+    </AppShell>
   );
 }

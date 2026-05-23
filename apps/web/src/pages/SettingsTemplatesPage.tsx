@@ -26,6 +26,7 @@ import {
   stripNonThemeHexLiterals,
 } from '@/lib/templateThemeLock';
 import { cn } from '@/lib/utils';
+import { AppShell } from '../components/SideNav';
 // Phase 50.5 — variable palette so authors don't have to memorise
 // the {{token}} vocabulary while writing templates.
 import { TemplateVariablePalette } from '@/components/TemplateVariablePalette';
@@ -132,30 +133,34 @@ export function SettingsTemplatesPage() {
 
   if (tplQuery.isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <p className="text-sm text-slate-400">Loading templates…</p>
-      </div>
+      <AppShell>
+        <div className="flex items-center justify-center py-24">
+          <p className="text-sm text-slate-400">Loading templates…</p>
+        </div>
+      </AppShell>
     );
   }
   if (tplQuery.error) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
-        <div className="max-w-md text-center">
-          <CircleAlert className="h-7 w-7 text-slate-400 mx-auto mb-3" />
-          <p className="text-sm font-semibold text-slate-700">
-            Couldn't load firm templates.
-          </p>
-          <p className="text-xs text-slate-500 mt-1">
-            Editing firm-wide templates is restricted to firm admins.
-          </p>
+      <AppShell>
+        <div className="flex items-center justify-center px-6 py-24">
+          <div className="max-w-md text-center">
+            <CircleAlert className="h-7 w-7 text-slate-400 mx-auto mb-3" />
+            <p className="text-sm font-semibold text-slate-700">
+              Couldn't load firm templates.
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              Editing firm-wide templates is restricted to firm admins.
+            </p>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50" data-testid="settings-templates-page">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <AppShell>
+      <div data-testid="settings-templates-page" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to="/settings"
           className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 mb-3"
@@ -245,7 +250,7 @@ export function SettingsTemplatesPage() {
         <h2 className="mt-8 mb-3 text-base font-bold text-slate-900">Custom templates</h2>
         <CustomTemplateList templates={customs} />
       </div>
-    </div>
+    </AppShell>
   );
 }
 

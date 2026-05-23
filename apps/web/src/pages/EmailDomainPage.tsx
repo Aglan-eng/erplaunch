@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ExternalLink, Check, Copy, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 41.4 — Settings → Email Domain.
@@ -92,7 +93,7 @@ function CopyButton({ value }: { value: string }) {
 
 export function EmailDomainPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <AppShell>
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-6 py-4">
           <Link to="/settings" className="text-sm text-slate-500 hover:text-slate-700">
@@ -223,6 +224,6 @@ export function EmailDomainPage() {
           </ul>
         </section>
       </main>
-    </div>
+    </AppShell>
   );
 }

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 46.8.6 — Firm sales templates + pricing editor.
@@ -103,31 +104,35 @@ export function SalesTemplatesPage() {
 
   if (permissionDenied) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
-        <div className="max-w-md text-center">
-          <div className="mx-auto w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-            <Sparkles className="h-7 w-7 text-slate-400" />
+      <AppShell>
+        <div className="flex items-center justify-center px-6 py-24">
+          <div className="max-w-md text-center">
+            <div className="mx-auto w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+              <Sparkles className="h-7 w-7 text-slate-400" />
+            </div>
+            <h1 className="text-lg font-semibold text-slate-900 mb-1">Sales templates</h1>
+            <p className="text-sm text-slate-500">
+              Editing firm-wide sales templates is restricted to APP_ADMIN. Ask your firm admin if
+              you need to update pricing or boilerplate.
+            </p>
           </div>
-          <h1 className="text-lg font-semibold text-slate-900 mb-1">Sales templates</h1>
-          <p className="text-sm text-slate-500">
-            Editing firm-wide sales templates is restricted to APP_ADMIN. Ask your firm admin if
-            you need to update pricing or boilerplate.
-          </p>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (query.isLoading || !form) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
-      </div>
+      <AppShell>
+        <div className="flex items-center justify-center py-24">
+          <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+        </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <AppShell>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to="/settings"
@@ -227,7 +232,7 @@ export function SalesTemplatesPage() {
           </div>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }
 

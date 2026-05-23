@@ -7,6 +7,7 @@ import {
 import { teamApi, engagementsApi, type TeamMember, type RoleAuditEntry } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
+import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 43.4 — Settings → Team page (App Admin only).
@@ -96,31 +97,35 @@ export function TeamPage() {
 
   if (guardLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full" />
-      </div>
+      <AppShell>
+        <div className="flex items-center justify-center py-24">
+          <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full" />
+        </div>
+      </AppShell>
     );
   }
 
   if (!isAppAdmin) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-md text-center">
-          <AlertCircle className="h-10 w-10 text-amber-500 mx-auto mb-3" />
-          <h1 className="text-lg font-bold text-slate-900">Admins only</h1>
-          <p className="text-sm text-slate-500 mt-2">
-            Team management is restricted to App Admins. Talk to your firm admin if you need access.
-          </p>
-          <Link to="/settings" className="inline-block mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700">
-            ← Back to Settings
-          </Link>
+      <AppShell>
+        <div className="flex items-center justify-center py-24">
+          <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-md text-center">
+            <AlertCircle className="h-10 w-10 text-amber-500 mx-auto mb-3" />
+            <h1 className="text-lg font-bold text-slate-900">Admins only</h1>
+            <p className="text-sm text-slate-500 mt-2">
+              Team management is restricted to App Admins. Talk to your firm admin if you need access.
+            </p>
+            <Link to="/settings" className="inline-block mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+              ← Back to Settings
+            </Link>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <AppShell>
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-6 py-4">
           <Link to="/settings" className="text-sm text-slate-500 hover:text-slate-700">← Settings</Link>
@@ -226,7 +231,7 @@ export function TeamPage() {
           </ul>
         </section>
       </main>
-    </div>
+    </AppShell>
   );
 }
 

@@ -14,17 +14,39 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SettingsTemplatesPage } from '../src/pages/SettingsTemplatesPage';
+import { AuthContext } from '../src/contexts/AuthContext';
+
+// Phase 68.2 — SettingsTemplatesPage now wraps in <AppShell>, which
+// reads from AuthContext for the user-card; the test provides a
+// minimal stub so the static render doesn't blow up.
+function fakeAuth() {
+  return {
+    user: {
+      id: 'u-1',
+      firmId: 'f-1',
+      email: 't@x.io',
+      name: 'Demo',
+      role: 'APP_ADMIN' as const,
+    },
+    loading: false,
+    login: async () => {},
+    register: async () => {},
+    logout: async () => {},
+  };
+}
 
 function renderPage(): string {
   const qc = new QueryClient({
     defaultOptions: { queries: { retry: false, enabled: false } },
   });
   return renderToStaticMarkup(
-    <QueryClientProvider client={qc}>
-      <MemoryRouter>
-        <SettingsTemplatesPage />
-      </MemoryRouter>
-    </QueryClientProvider>,
+    <AuthContext.Provider value={fakeAuth()}>
+      <QueryClientProvider client={qc}>
+        <MemoryRouter>
+          <SettingsTemplatesPage />
+        </MemoryRouter>
+      </QueryClientProvider>
+    </AuthContext.Provider>,
   );
 }
 

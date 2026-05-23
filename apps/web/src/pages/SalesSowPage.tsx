@@ -16,6 +16,7 @@ import {
   PermissionDeniedState,
   extractPermissionDenied,
 } from '@/components/rbac/PermissionDeniedState';
+import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 46.8.4 — SOW management + signature center.
@@ -123,15 +124,21 @@ export function SalesSowPage() {
   const denied = extractPermissionDenied(jobsQuery.error);
   if (denied) {
     return (
-      <PermissionDeniedState
-        requiredRole={denied.requiredRole}
-        verb="edit"
-        resourceLabel="this engagement's SOW"
-      />
+      <AppShell>
+        <PermissionDeniedState
+          requiredRole={denied.requiredRole}
+          verb="edit"
+          resourceLabel="this engagement's SOW"
+        />
+      </AppShell>
     );
   }
   if (!engagementId) {
-    return <p className="p-8 text-sm text-slate-500">Missing prospect id.</p>;
+    return (
+      <AppShell>
+        <p className="p-8 text-sm text-slate-500">Missing prospect id.</p>
+      </AppShell>
+    );
   }
 
   const signatures = sigsQuery.data?.signatures ?? [];
@@ -148,7 +155,7 @@ export function SalesSowPage() {
       : null;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <AppShell>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-5">
@@ -354,7 +361,7 @@ export function SalesSowPage() {
           }}
         />
       )}
-    </div>
+    </AppShell>
   );
 }
 
