@@ -391,6 +391,47 @@ export async function engagementRoutes(fastify: FastifyInstance) {
         });
       }
     }
+
+    // Phase 70.1 — refuse UAT → GOLIVE while any CRITICAL issue is
+    // still open. A go-live with unresolved critical defects is the
+    // single biggest implementation-quality failure mode; the gate
+    // mirrors the closeout structure exactly. Only CRITICAL hard-blocks
+    // for now — aging and an explicit "blocks go-live" flag arrive in
+    // a later sub-phase. There is no override path.
+    if (toStage(currentStatus) === 'UAT' && next === 'GOLIVE') {
+      try {
+        const issues = await db.listIssues(id);
+        const blockers = issues.filter(
+          (i) =>
+            (i as { priority?: string }).priority === 'CRITICAL' &&
+            (i as { status?: string }).status !== 'RESOLVED',
+        );
+        if (blockers.length > 0) {
+          const blocking = blockers.map((i) => ({
+            title: (i as { title?: string }).title ?? '',
+            priority: (i as { priority?: string }).priority ?? 'CRITICAL',
+          }));
+          return reply.code(409).send({
+            error: {
+              code: 'GOLIVE_READINESS_BLOCKED',
+              message: `Cannot move to Go-live — ${blockers.length} unresolved critical issue${blockers.length === 1 ? '' : 's'} must be resolved first.`,
+              blocking,
+            },
+          });
+        }
+      } catch (err) {
+        // Same defensive posture as the closeout gate: if we can't
+        // read the issue log, refuse to advance rather than letting
+        // a possibly-blocked engagement slip through.
+        request.log.error({ err: String(err), engagementId: id }, 'go-live readiness check failed');
+        return reply.code(500).send({
+          error: {
+            code: 'GOLIVE_READINESS_CHECK_FAILED',
+            message: 'Could not verify go-live readiness.',
+          },
+        });
+      }
+    }
     const updated = await db.updateEngagement(id, { status: next });
     const fromStage = toStage(currentStatus);
     const event = handoffEventFor(fromStage, next);
