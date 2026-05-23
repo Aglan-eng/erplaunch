@@ -144,3 +144,55 @@ export function canTransitionToSlaActive(items: ReadonlyArray<ChecklistItemSumma
   }
   return true;
 }
+
+/**
+ * The raw blocker keys (CLIENT_SIGNOFF, SLA_TEAM_ACCEPT) that are
+ * currently not DONE/NA. Returned shape — a string[] of ChecklistKey
+ * values — matches what the existing /advance closeout gate has
+ * always returned via its inline computation; the tests in
+ * tests/routes/dualSignoff.test.ts pin this exact shape.
+ */
+export function findCloseoutBlockerKeys(
+  items: ReadonlyArray<ChecklistItemSummary>,
+): ChecklistKey[] {
+  return TRANSITION_BLOCKERS.filter((k) => {
+    const item = items.find((i) => i.key === k);
+    return !item || (item.status !== 'DONE' && item.status !== 'NA');
+  });
+}
+
+/**
+ * Phase 70.4 — canonical 409 envelope for the dual-signoff gate.
+ *
+ * Both routes that block Hypercare/CLOSEOUT → SLA call this so the
+ * envelope wording stays in lockstep. Shape preserved from the
+ * pre-helper inline computation that lived in routes/engagements.ts:
+ *
+ *   - error.code = 'DUAL_SIGNOFF_REQUIRED'
+ *   - error.blocking = string[] of ChecklistKey values (e.g.
+ *     ['CLIENT_SIGNOFF']). Tests in tests/routes/dualSignoff.test.ts
+ *     pin this with .toContain('CLIENT_SIGNOFF') and
+ *     .toEqual(['CLIENT_SIGNOFF']) — DO NOT change the shape.
+ *   - error.message uses the human-readable KEY_LABELS so end users
+ *     see 'Client closeout sign-off, SLA team accepts handover'
+ *     rather than the raw enum.
+ */
+export function buildCloseoutBlockedResponse(
+  items: ReadonlyArray<ChecklistItemSummary>,
+): {
+  error: {
+    code: 'DUAL_SIGNOFF_REQUIRED';
+    message: string;
+    blocking: ChecklistKey[];
+  };
+} {
+  const blocking = findCloseoutBlockerKeys(items);
+  const labelled = blocking.map((k) => KEY_LABELS[k]).join(', ');
+  return {
+    error: {
+      code: 'DUAL_SIGNOFF_REQUIRED',
+      message: `Cannot move to SLA_ACTIVE — both client sign-off and SLA team acceptance must be complete. Pending: ${labelled}.`,
+      blocking,
+    },
+  };
+}

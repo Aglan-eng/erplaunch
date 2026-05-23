@@ -269,6 +269,26 @@ describe('lifecycle E2E — LEAD walks all the way to RENEWED', () => {
             ? owners.projectLead
             : owners.csm;
 
+      // Phase 70.4 — HYPERCARE → LIVE_SLA is gated on the closeout
+      // dual sign-off. The Phase 70.3 auto-create has already created
+      // the checklist when the customer entered HYPERCARE; satisfy
+      // both blockers before driving the transition.
+      if (previousStage === 'HYPERCARE' && toStage === 'LIVE_SLA') {
+        const { updateCloseoutChecklistItem } = await import('../../src/db/index.js');
+        await updateCloseoutChecklistItem({
+          engagementId: customerId,
+          key: 'CLIENT_SIGNOFF',
+          status: 'NA',
+          byUserId: actor.userId,
+        });
+        await updateCloseoutChecklistItem({
+          engagementId: customerId,
+          key: 'SLA_TEAM_ACCEPT',
+          status: 'NA',
+          byUserId: actor.userId,
+        });
+      }
+
       const { status, body } = await patchStage(customerId, toStage, actor.token);
       expect(status, `transition to ${toStage} returned ${status}`).toBe(200);
 
@@ -491,6 +511,23 @@ describe('lifecycle E2E — persona coherence', () => {
             : role === 'projectLead'
               ? owners.projectLead
               : owners.csm;
+        // Phase 70.4 — satisfy the closeout dual sign-off before
+        // walking HYPERCARE → LIVE_SLA so the gate doesn't 409.
+        if (stage === 'LIVE_SLA') {
+          const { updateCloseoutChecklistItem } = await import('../../src/db/index.js');
+          await updateCloseoutChecklistItem({
+            engagementId: customerId,
+            key: 'CLIENT_SIGNOFF',
+            status: 'NA',
+            byUserId: actor.userId,
+          });
+          await updateCloseoutChecklistItem({
+            engagementId: customerId,
+            key: 'SLA_TEAM_ACCEPT',
+            status: 'NA',
+            byUserId: actor.userId,
+          });
+        }
         const r = await patchStage(customerId, stage, actor.token);
         expect(r.status).toBe(200);
       }

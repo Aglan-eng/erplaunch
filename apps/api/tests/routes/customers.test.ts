@@ -414,6 +414,36 @@ describe('PATCH /api/v1/customers/:id/stage', () => {
   it('does NOT bump renewalCount when LIVE_SLA arrives from a different stage', async () => {
     const u = await seedUser();
     const cid = await seedCustomer({ firmId: u.firmId, stage: 'HYPERCARE', renewalCount: 0 });
+    // Phase 70.4 — Hypercare → LIVE_SLA is now gated by the closeout
+    // dual sign-off. Mark both blockers NA via the DB helpers so the
+    // transition can proceed; this test pins the renewalCount logic,
+    // not the gate (the gate has its own coverage in
+    // customers.handoverGate.test.ts). CloseoutChecklistItem FKs to
+    // Engagement(id) — seedCustomer doesn't create one, so we insert
+    // a matching engagement row here.
+    const db = getDb();
+    const now = new Date().toISOString();
+    await db.execute({
+      sql: `INSERT INTO Engagement (id, firmId, clientName, status, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+      args: [cid, u.firmId, 'Test', 'CLOSEOUT', now, now],
+    });
+    const { createCloseoutChecklist, updateCloseoutChecklistItem } = await import(
+      '../../src/db/index.js'
+    );
+    await createCloseoutChecklist(cid);
+    await updateCloseoutChecklistItem({
+      engagementId: cid,
+      key: 'CLIENT_SIGNOFF',
+      status: 'NA',
+      byUserId: u.userId,
+    });
+    await updateCloseoutChecklistItem({
+      engagementId: cid,
+      key: 'SLA_TEAM_ACCEPT',
+      status: 'NA',
+      byUserId: u.userId,
+    });
     const r = await app.inject({
       method: 'PATCH',
       url: `/api/v1/customers/${cid}/stage`,

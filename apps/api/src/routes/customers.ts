@@ -43,11 +43,20 @@ import {
   getCustomerDetail,
   updateCustomerEditableFields,
 } from '../db/customerDetail.js';
-import { getDb, listIssues, createCloseoutChecklist } from '../db/index.js';
+import {
+  getDb,
+  listIssues,
+  createCloseoutChecklist,
+  listCloseoutChecklist,
+} from '../db/index.js';
 import {
   findGoLiveBlockers,
   buildGoLiveBlockedResponse,
 } from '../services/goLiveReadiness.js';
+import {
+  canTransitionToSlaActive,
+  buildCloseoutBlockedResponse,
+} from '../services/closeoutChecklist.js';
 
 // ─── Query / body schemas ──────────────────────────────────────────────────
 
@@ -182,6 +191,36 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
           error: {
             code: 'GOLIVE_READINESS_CHECK_FAILED',
             message: 'Could not verify go-live readiness.',
+          },
+        });
+      }
+    }
+
+    // Phase 70.4 — handover gate. The customer HYPERCARE → LIVE_SLA
+    // transition is the equivalent of the engagement CLOSEOUT →
+    // SLA_ACTIVE; refuse it until both CLIENT_SIGNOFF and
+    // SLA_TEAM_ACCEPT are DONE or NA. Gate sits at the route layer
+    // (not inside advanceStage) so backfills and other internal
+    // callers stay ungated. The Phase 70.3 auto-create normally
+    // populates the checklist when the customer enters HYPERCARE,
+    // but we re-run it here idempotently to cover the rare race
+    // where a customer is in HYPERCARE without persisted rows.
+    if (existing.currentStage === 'HYPERCARE' && parsed.data.toStage === 'LIVE_SLA') {
+      try {
+        await createCloseoutChecklist(id);
+        const items = await listCloseoutChecklist(id);
+        if (!canTransitionToSlaActive(items)) {
+          return reply.code(409).send(buildCloseoutBlockedResponse(items));
+        }
+      } catch (err) {
+        request.log.error(
+          { err: String(err), customerId: id },
+          'closeout dual sign-off check failed',
+        );
+        return reply.code(500).send({
+          error: {
+            code: 'CLOSEOUT_SIGNOFF_CHECK_FAILED',
+            message: 'Could not verify dual sign-off status.',
           },
         });
       }

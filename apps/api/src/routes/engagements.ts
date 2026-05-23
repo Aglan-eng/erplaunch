@@ -364,22 +364,11 @@ export async function engagementRoutes(fastify: FastifyInstance) {
     if (toStage(currentStatus) === 'CLOSEOUT' && next === 'SLA_ACTIVE') {
       try {
         const items = await db.listCloseoutChecklist(id);
-        const { canTransitionToSlaActive, TRANSITION_BLOCKERS } = await import(
+        const { canTransitionToSlaActive, buildCloseoutBlockedResponse } = await import(
           '../services/closeoutChecklist.js'
         );
         if (!canTransitionToSlaActive(items)) {
-          const blocking = TRANSITION_BLOCKERS.filter((k) => {
-            const item = items.find((i) => i.key === k);
-            return !item || (item.status !== 'DONE' && item.status !== 'NA');
-          });
-          return reply.code(409).send({
-            error: {
-              code: 'DUAL_SIGNOFF_REQUIRED',
-              message:
-                `Cannot move to SLA_ACTIVE — both client sign-off and SLA team acceptance must be complete. Pending: ${blocking.join(', ')}.`,
-              blocking,
-            },
-          });
+          return reply.code(409).send(buildCloseoutBlockedResponse(items));
         }
       } catch (err) {
         // If we can't read the checklist (shouldn't happen for a row in
