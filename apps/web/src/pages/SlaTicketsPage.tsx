@@ -8,9 +8,13 @@ import {
   ChevronRight,
   Send,
   RefreshCw,
+  Plus,
+  AlertTriangle,
+  X,
 } from 'lucide-react';
 import {
   ticketsApi,
+  engagementsApi,
   type FirmTicketRow,
   type TicketStatus,
   type TicketSeverity,
@@ -72,11 +76,25 @@ const SEVERITY_FILTER_OPTIONS: ReadonlyArray<TicketSeverity | 'ALL'> = [
   'LOW',
 ];
 
+/**
+ * Phase 67 — "Open ticket" severity options. Mirrors PortalOpenTicket so the
+ * consultant-facing modal and the client-facing portal speak in the same
+ * P1–P4 vocabulary, while persisting the canonical CRITICAL/HIGH/MEDIUM/LOW
+ * enum the back end expects.
+ */
+const OPEN_TICKET_SEVERITY_OPTIONS = [
+  { value: 'CRITICAL' as const, label: 'P1 — Critical', help: 'System down, urgent business impact' },
+  { value: 'HIGH' as const, label: 'P2 — High', help: 'Major feature broken, no workaround' },
+  { value: 'MEDIUM' as const, label: 'P3 — Medium', help: 'Workaround exists, non-blocking' },
+  { value: 'LOW' as const, label: 'P4 — Low', help: 'Minor issue, cosmetic, or question' },
+];
+
 export function SlaTicketsPage() {
   const [statusFilter, setStatusFilter] = useState<TicketStatus | 'ALL'>('ALL');
   const [severityFilter, setSeverityFilter] = useState<TicketSeverity | 'ALL'>('ALL');
   const [assigneeFilter, setAssigneeFilter] = useState<'ALL' | 'UNASSIGNED'>('ALL');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [openTicketModalOpen, setOpenTicketModalOpen] = useState(false);
 
   const ticketsQuery = useQuery({
     queryKey: ['sla-tickets', statusFilter, assigneeFilter],
@@ -108,15 +126,33 @@ export function SlaTicketsPage() {
     <AppShell>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <header className="mb-5">
-          <div className="flex items-center gap-2 mb-1">
-            <Inbox className="h-5 w-5 text-emerald-600" />
-            <h1 className="text-2xl font-bold text-slate-900">Ticket queue</h1>
+          <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
+            <div className="flex items-center gap-2">
+              <Inbox className="h-5 w-5 text-emerald-600" />
+              <h1 className="text-2xl font-bold text-slate-900">Ticket queue</h1>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpenTicketModalOpen(true)}
+              data-testid="open-ticket-button"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              <Plus className="h-4 w-4" />
+              Open ticket
+            </button>
           </div>
           <p className="text-sm text-slate-500">
             Every ticket across every engagement in your firm. Breached + closest-to-breach
             tickets appear first.
           </p>
         </header>
+
+        {openTicketModalOpen && (
+          <OpenTicketModal
+            onClose={() => setOpenTicketModalOpen(false)}
+            onCreated={(ticketId) => setSelectedId(ticketId)}
+          />
+        )}
 
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <FilterDropdown
@@ -491,6 +527,219 @@ function SlaTimer({ row }: { row: FirmTicketRow }) {
           SLA breached
         </span>
       )}
+    </div>
+  );
+}
+
+/**
+ * Phase 67 — "Open ticket" modal launched from the firm-wide queue header.
+ *
+ * Lets an SLA engineer / consultant open a ticket on behalf of any
+ * customer in the firm. Posts directly through the existing consultant
+ * route (POST /engagements/:id/tickets) — no PendingSubmission detour.
+ * On success the new ticket id is selected so the detail pane opens
+ * to it after the list refetches.
+ */
+function OpenTicketModal({
+  onClose,
+  onCreated,
+}: {
+  onClose: () => void;
+  onCreated: (ticketId: string) => void;
+}) {
+  const queryClient = useQueryClient();
+  const [engagementId, setEngagementId] = useState('');
+  const [title, setTitle] = useState('');
+  const [severity, setSeverity] = useState<TicketSeverity>('MEDIUM');
+  const [description, setDescription] = useState('');
+
+  const engagementsQuery = useQuery({
+    queryKey: ['open-ticket-modal', 'engagements'],
+    queryFn: () => engagementsApi.list(),
+  });
+
+  const engagementOptions = useMemo(() => {
+    const rows = (engagementsQuery.data ?? []) as Array<{ id: string; clientName: string }>;
+    return [...rows].sort((a, b) =>
+      (a.clientName ?? '').localeCompare(b.clientName ?? ''),
+    );
+  }, [engagementsQuery.data]);
+
+  const createMutation = useMutation({
+    mutationFn: () =>
+      ticketsApi.create(engagementId, {
+        title: title.trim(),
+        severity,
+        description: description.trim() || undefined,
+      }),
+    onSuccess: (ticket) => {
+      queryClient.invalidateQueries({ queryKey: ['sla-tickets'] });
+      onCreated(ticket.id);
+      setEngagementId('');
+      setTitle('');
+      setSeverity('MEDIUM');
+      setDescription('');
+      onClose();
+    },
+  });
+
+  const disabled =
+    title.trim().length === 0 ||
+    engagementId.length === 0 ||
+    createMutation.isPending;
+
+  return (
+    <div
+      className="fixed inset-0 z-40 flex items-start justify-center bg-slate-900/40 px-4 py-10 overflow-y-auto"
+      data-testid="open-ticket-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Open ticket"
+    >
+      <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
+          <h2 className="text-base font-bold text-slate-900">Open ticket</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            aria-label="Close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (disabled) return;
+            createMutation.mutate();
+          }}
+          className="space-y-4 p-5"
+        >
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Customer *
+            </label>
+            <select
+              value={engagementId}
+              onChange={(e) => setEngagementId(e.target.value)}
+              required
+              data-testid="open-ticket-customer"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="">
+                {engagementsQuery.isLoading ? 'Loading customers…' : 'Select a customer'}
+              </option>
+              {engagementOptions.map((eng) => (
+                <option key={eng.id} value={eng.id}>
+                  {eng.clientName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Title *
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              maxLength={200}
+              data-testid="open-ticket-title"
+              placeholder="Brief description of the issue"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Severity *
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {OPEN_TICKET_SEVERITY_OPTIONS.map((o) => (
+                <label
+                  key={o.value}
+                  className={cn(
+                    'flex items-start gap-2 rounded-lg border px-3 py-2 cursor-pointer transition-colors',
+                    severity === o.value
+                      ? 'border-emerald-300 bg-emerald-50'
+                      : 'border-slate-200 hover:bg-slate-50',
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="open-ticket-severity"
+                    value={o.value}
+                    checked={severity === o.value}
+                    onChange={() => setSeverity(o.value)}
+                    className="mt-0.5"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">
+                      <span
+                        className={cn(
+                          'inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider mr-1.5',
+                          SEVERITY_STYLES[o.value].chip,
+                        )}
+                      >
+                        {SEVERITY_STYLES[o.value].label}
+                      </span>
+                      {o.label}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">{o.help}</p>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Description (optional)
+            </label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={4}
+              maxLength={5000}
+              data-testid="open-ticket-description"
+              placeholder="What happened? When did it start? Any error messages?"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+            />
+          </div>
+
+          {createMutation.isError && (
+            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-red-600 flex-shrink-0" />
+              <p className="text-sm text-red-700">
+                Couldn't open the ticket. Check your permissions and try again.
+              </p>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2 pt-1">
+            <button
+              type="submit"
+              disabled={disabled}
+              data-testid="open-ticket-submit"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+            >
+              {createMutation.isPending ? 'Opening…' : 'Open ticket'}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-sm font-semibold text-slate-500 hover:text-slate-700 px-2 py-2"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
