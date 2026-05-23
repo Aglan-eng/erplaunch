@@ -127,6 +127,36 @@ export function AssistantTrigger({ collapsed = false }: { collapsed?: boolean })
   );
 }
 
+/**
+ * Phase 72 — Floating Assistant button.
+ *
+ * A persistent bottom-right entry point so the assistant is reachable
+ * from every signed-in screen without having to find the sidebar
+ * trigger (especially useful on mobile where the sidebar is a
+ * drawer). Mounted by `AppShell`; renders inside `AssistantProvider`
+ * so `useAssistantPanel()` resolves.
+ *
+ * Hidden while the panel is already open so the FAB doesn't sit on
+ * top of the panel content. The keyboard shortcut (Cmd/Ctrl+J) and
+ * the sidebar `AssistantTrigger` remain untouched.
+ */
+export function AssistantFab() {
+  const { open, setOpen } = useAssistantPanel();
+  if (open) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      data-testid="assistant-fab"
+      aria-label="Open AI assistant"
+      title="Open AI assistant (Ctrl+J)"
+      className="fixed bottom-6 right-6 z-30 inline-flex items-center justify-center h-12 w-12 rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/40 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-brand-200 focus:ring-offset-2"
+    >
+      <Bot className="h-5 w-5" />
+    </button>
+  );
+}
+
 function AssistantPanel() {
   const { open, setOpen } = useAssistantPanel();
   const location = useLocation();

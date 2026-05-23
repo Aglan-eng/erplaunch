@@ -45,7 +45,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { OnboardingTour } from './guidance/OnboardingTour';
-import { AssistantTrigger } from './assistant/AssistantPanel';
+import { AssistantTrigger, AssistantFab } from './assistant/AssistantPanel';
 import { cn } from '../lib/utils';
 
 const COLLAPSE_KEY = 'erplaunch.sidenav.collapsed';
@@ -453,6 +453,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {children}
       </div>
+
+      {/* Phase 72 — Floating Assistant button, bottom-right on every
+          signed-in screen. Hides itself when the panel is open. */}
+      <AssistantFab />
     </div>
   );
 }
