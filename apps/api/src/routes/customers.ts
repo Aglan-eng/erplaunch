@@ -43,7 +43,7 @@ import {
   getCustomerDetail,
   updateCustomerEditableFields,
 } from '../db/customerDetail.js';
-import { getDb, listIssues } from '../db/index.js';
+import { getDb, listIssues, createCloseoutChecklist } from '../db/index.js';
 import {
   findGoLiveBlockers,
   buildGoLiveBlockedResponse,
@@ -191,6 +191,25 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
       actorUserId: userId,
       reason: parsed.data.reason,
     });
+
+    // Phase 70.3 — when a customer enters HYPERCARE, auto-create the
+    // 9-item closeout checklist so the panel on the customer page has
+    // rows to render. Idempotent; failure is non-fatal — the GET on
+    // /engagements/:id/closeout-checklist will lazily create on first
+    // read if this somehow doesn't land. Mirrors the engagement-side
+    // pattern at routes/engagements.ts where the same auto-create runs
+    // on engagement entry into CLOSEOUT (the engagement stage that maps
+    // to the customer HYPERCARE stage).
+    if (parsed.data.toStage === 'HYPERCARE') {
+      try {
+        await createCloseoutChecklist(id);
+      } catch (err) {
+        request.log.warn(
+          { err: String(err), customerId: id },
+          'closeout checklist auto-create failed',
+        );
+      }
+    }
 
     const summary = await buildCustomerSummary(updated);
     return reply.send({ customer: summary });

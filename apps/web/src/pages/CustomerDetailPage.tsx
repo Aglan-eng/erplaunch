@@ -66,6 +66,7 @@ import {
   stageDetail,
 } from '@/components/customers/stageMetadata';
 import { cn } from '@/lib/utils';
+import { CloseoutStep } from '@/components/wizard/steps/CloseoutStep';
 
 type Tab = 'overview' | 'documents' | 'implementation' | 'activity' | 'settings';
 
@@ -621,6 +622,30 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
           </div>
         </header>
       </section>
+
+      {/* Phase 70.3 — closeout checklist surfaces on the customer page
+          while the project is in Hypercare (the active sign-off stage)
+          and stays viewable in Live SLA so the completed handover
+          record remains accessible. The panel reuses the wizard's
+          CloseoutStep — self-contained, takes engagementId, and in
+          this codebase customer.id IS engagementId. */}
+      {(customer.currentStage === 'HYPERCARE' || customer.currentStage === 'LIVE_SLA') && (
+        <section
+          data-testid="implementation-closeout-checklist"
+          data-stage={customer.currentStage}
+          className="border border-gray-200 rounded-xl p-5 bg-white"
+        >
+          <header className="mb-3">
+            <h2 className="text-base font-bold text-gray-900">Closeout checklist</h2>
+            <p className="text-sm text-gray-600 mt-1">
+              {customer.currentStage === 'HYPERCARE'
+                ? 'Complete the 9-item checklist to hand over from Hypercare into Live SLA. Both sign-offs must be done before Hypercare can close.'
+                : 'Completed handover record. Sign-offs are locked once Live SLA is active.'}
+            </p>
+          </header>
+          <CloseoutStep engagementId={customer.id} />
+        </section>
+      )}
 
       {isPreWon && (
         <div

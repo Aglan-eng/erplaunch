@@ -60,7 +60,27 @@ export async function closeoutRoutes(fastify: FastifyInstance) {
       const { id } = request.params as { id: string };
       const eng = await db.findEngagementByIdAndFirmId(id, request.jwtUser.firmId);
       if (!eng) return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
-      const items = await db.listCloseoutChecklist(id);
+      // Phase 70.3 — lazy create-if-empty. Customers already sitting
+      // in HYPERCARE from before the auto-create on Hypercare entry
+      // landed wouldn't have a checklist; ensure the panel is never
+      // empty. NB: listCloseoutChecklist always returns 9 synthetic
+      // rows even when nothing is persisted (so the UI renders a
+      // stable table), so we can't gate on items.length — instead
+      // check whether ANY row has a real id (synthetic rows have
+      // id === ''). createCloseoutChecklist is idempotent.
+      let items = await db.listCloseoutChecklist(id);
+      const anyPersisted = items.some((row) => Boolean(row.id));
+      if (!anyPersisted) {
+        try {
+          await db.createCloseoutChecklist(id);
+          items = await db.listCloseoutChecklist(id);
+        } catch (err) {
+          request.log.warn(
+            { err: String(err), engagementId: id },
+            'closeout checklist lazy create failed',
+          );
+        }
+      }
       return reply.send({ data: items });
     },
   );
