@@ -25,15 +25,15 @@ export function SectionIntroCard({
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-bold text-gray-900">{title}</h2>
-          <p className="mt-1 text-sm text-gray-600 leading-relaxed">{description}</p>
+          <h2 className="text-base font-bold text-slate-900">{title}</h2>
+          <p className="mt-1 text-sm text-slate-600 leading-relaxed">{description}</p>
           {(progress !== undefined || questionCount !== undefined) && (
             <div className="mt-3 flex items-center gap-3">
               {progress !== undefined && (
                 <ProgressBar value={progress} size="sm" className="flex-1 max-w-xs" />
               )}
               {questionCount !== undefined && (
-                <span className="text-xs text-gray-400">{questionCount} question{questionCount !== 1 ? 's' : ''}</span>
+                <span className="text-xs text-slate-400">{questionCount} question{questionCount !== 1 ? 's' : ''}</span>
               )}
               {progress !== undefined && (
                 <span className="text-xs font-medium text-brand-600">{progress}%</span>

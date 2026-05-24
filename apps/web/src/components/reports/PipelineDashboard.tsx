@@ -93,16 +93,16 @@ export function PipelineDashboard() {
             <EmptyState message="No transitions in the last 180 days." />
           ) : (
             <table className="w-full text-sm" data-testid="pipeline-conversion-table">
-              <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+              <thead className="text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
                   <th className="text-left py-1 font-semibold">From → To</th>
                   <th className="text-right py-1 font-semibold">Rate</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {data.conversionRates.map((c) => (
                   <tr key={`${c.from}-${c.to}`} data-testid={`pipeline-conversion-row-${c.from}-${c.to}`}>
-                    <td className="py-1.5 text-gray-700">
+                    <td className="py-1.5 text-slate-700">
                       {stageLabel(c.from)} → {stageLabel(c.to)}
                     </td>
                     <td className="py-1.5 text-right font-semibold tabular-nums">{c.ratePct}%</td>

@@ -67,19 +67,19 @@ const SEVERITY_META: Record<
   critical: {
     dot: 'bg-rose-500',
     row: 'border-l-rose-400',
-    chip: 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+    chip: 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
     chipActive: 'bg-rose-50 text-rose-700 border-transparent',
   },
   warning: {
     dot: 'bg-amber-500',
     row: 'border-l-amber-400',
-    chip: 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+    chip: 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
     chipActive: 'bg-amber-50 text-amber-700 border-transparent',
   },
   info: {
     dot: 'bg-blue-500',
     row: 'border-l-blue-400',
-    chip: 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+    chip: 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
     chipActive: 'bg-blue-50 text-blue-700 border-transparent',
   },
 };
@@ -152,8 +152,8 @@ export function InboxPage() {
   return (
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="inbox-page">
         <header className="mb-4">
-          <h1 className="text-xl font-bold text-gray-900">Inbox</h1>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <h1 className="text-xl font-bold text-slate-900">Inbox</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
             What needs your attention across all your customers.
           </p>
         </header>
@@ -172,7 +172,7 @@ export function InboxPage() {
               label="Watching"
               count={data.watching.length}
               icon={Eye}
-              accent="bg-gray-100 text-gray-700"
+              accent="bg-slate-100 text-slate-700"
               testid="inbox-counter-watching"
             />
             {data.firmWide !== null && (
@@ -184,7 +184,7 @@ export function InboxPage() {
                 testid="inbox-counter-firmwide"
               />
             )}
-            <span className="mx-1 h-4 w-px bg-gray-200" />
+            <span className="mx-1 h-4 w-px bg-slate-200" />
             <FilterChips active={filter} onChange={setFilter} />
           </div>
         ) : null}
@@ -192,10 +192,10 @@ export function InboxPage() {
         {/* Body */}
         {inboxQuery.isLoading ? (
           <div
-            className="bg-white border border-gray-200 rounded-xl px-4 py-8 text-center"
+            className="bg-white border border-slate-200 rounded-xl px-4 py-8 text-center"
             data-testid="inbox-loading"
           >
-            <p className="text-sm text-gray-500">Loading inbox…</p>
+            <p className="text-sm text-slate-500">Loading inbox…</p>
           </div>
         ) : inboxQuery.isError ? (
           <div
@@ -260,7 +260,7 @@ interface CounterCardProps {
 function CounterCard({ label, count, icon: Icon, accent, testid }: CounterCardProps) {
   return (
     <div
-      className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5"
+      className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5"
       data-testid={testid}
     >
       <span
@@ -271,10 +271,10 @@ function CounterCard({ label, count, icon: Icon, accent, testid }: CounterCardPr
       >
         <Icon className="h-3 w-3" />
       </span>
-      <span className="text-xs uppercase tracking-wider font-semibold text-gray-500">
+      <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">
         {label}
       </span>
-      <span className="text-sm font-bold tabular-nums text-gray-900">{count}</span>
+      <span className="text-sm font-bold tabular-nums text-slate-900">{count}</span>
     </div>
   );
 }
@@ -298,8 +298,8 @@ function FilterChips({ active, onChange }: FilterChipsProps) {
         const classes =
           opt.key === 'all'
             ? isActive
-              ? 'bg-gray-900 text-white border-transparent'
-              : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'
+              ? 'bg-slate-900 text-white border-transparent'
+              : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300'
             : isActive
               ? SEVERITY_META[opt.key].chipActive
               : SEVERITY_META[opt.key].chip;
@@ -347,8 +347,8 @@ function InboxBucket({
   return (
     <section data-testid={testid}>
       <header className="mb-2 flex items-center gap-2">
-        <Icon className="h-4 w-4 text-gray-500" />
-        <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
+        <Icon className="h-4 w-4 text-slate-500" />
+        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
         {helpLabel && helpBody && (
           <HelpTip
             testid={`${testid}-help`}
@@ -356,25 +356,25 @@ function InboxBucket({
             body={helpBody}
           />
         )}
-        <span className="text-xs text-gray-400 tabular-nums">{items.length}</span>
+        <span className="text-xs text-slate-400 tabular-nums">{items.length}</span>
       </header>
-      <p className="text-xs text-gray-500 mb-2">{subtitle}</p>
+      <p className="text-xs text-slate-500 mb-2">{subtitle}</p>
       {items.length === 0 ? (
         <div
-          className="bg-white border border-gray-200 rounded-xl py-10 px-6 text-center"
+          className="bg-white border border-slate-200 rounded-xl py-10 px-6 text-center"
           data-testid={`${testid}-empty`}
         >
-          <p className="text-sm font-medium text-gray-900">
+          <p className="text-sm font-medium text-slate-900">
             Nothing here right now — 🎉
           </p>
-          <p className="mt-1 text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
+          <p className="mt-1 text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
             Items appear when a customer needs your attention — an overdue
             stage, an open blocker, a pending decision, an incoming handoff,
             or a renewal coming due in the next 90 days.
           </p>
         </div>
       ) : (
-        <ul className="bg-white border border-gray-200 rounded-xl divide-y divide-gray-100">
+        <ul className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
           {items.map((item) => (
             <InboxRow key={item.id} item={item} onDismiss={onDismiss} />
           ))}
@@ -420,13 +420,13 @@ function InboxRow({ item, onDismiss }: InboxRowProps) {
       <div className="min-w-0 flex-1">
         <Link
           to={`/customers/${item.customerId}`}
-          className="text-sm font-medium text-gray-900 hover:text-brand-700 truncate block"
+          className="text-sm font-medium text-slate-900 hover:text-brand-700 truncate block"
           data-testid={`inbox-row-link-${item.id}`}
         >
           {item.customerName}
         </Link>
-        <p className="text-xs text-gray-600 mt-0.5">{item.summary}</p>
-        <p className="text-[10px] text-gray-400 mt-0.5 flex items-center gap-2">
+        <p className="text-xs text-slate-600 mt-0.5">{item.summary}</p>
+        <p className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-2">
           <span className="uppercase tracking-wider font-semibold">{typeMeta.label}</span>
           <span>·</span>
           <span>{formatRelativeTime(item.createdAt)}</span>
@@ -435,7 +435,7 @@ function InboxRow({ item, onDismiss }: InboxRowProps) {
       <button
         type="button"
         onClick={() => onDismiss(item.id)}
-        className="text-gray-300 hover:text-gray-700 p-1 rounded hover:bg-gray-100 flex-shrink-0"
+        className="text-slate-300 hover:text-slate-700 p-1 rounded hover:bg-slate-100 flex-shrink-0"
         title="Dismiss for 7 days"
         data-testid={`inbox-row-dismiss-${item.id}`}
         aria-label={`Dismiss ${typeMeta.label} for ${item.customerName}`}

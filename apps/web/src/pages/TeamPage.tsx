@@ -49,7 +49,7 @@ const ROLE_BADGE_COLOR: Record<string, string> = {
   CLIENT_SPONSOR: 'bg-orange-100 text-orange-700',
   CLIENT_LEAD: 'bg-orange-50 text-orange-700',
   CLIENT_SME: 'bg-orange-50 text-orange-700',
-  CLIENT_REVIEWER: 'bg-gray-100 text-gray-600',
+  CLIENT_REVIEWER: 'bg-slate-100 text-slate-600',
 };
 
 function RoleBadge({ role }: { role: string }) {
@@ -57,7 +57,7 @@ function RoleBadge({ role }: { role: string }) {
     <span
       className={cn(
         'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide',
-        ROLE_BADGE_COLOR[role] ?? 'bg-gray-100 text-gray-600',
+        ROLE_BADGE_COLOR[role] ?? 'bg-slate-100 text-slate-600',
       )}
     >
       {role}

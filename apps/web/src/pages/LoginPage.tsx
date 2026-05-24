@@ -97,7 +97,7 @@ export function LoginPage() {
             </div>
           </form>
 
-          <p className="mt-4 text-center text-sm text-gray-500">
+          <p className="mt-4 text-center text-sm text-slate-500">
             New to ERPLaunch?{' '}
             <Link to="/signup" className="text-brand-600 hover:text-brand-700 font-medium">
               Create a firm
@@ -105,7 +105,7 @@ export function LoginPage() {
           </p>
 
           {import.meta.env.DEV && (
-            <p className="mt-2 text-center text-xs text-gray-400">
+            <p className="mt-2 text-center text-xs text-slate-400">
               Demo: consultant@test.erplaunch.app / password123
             </p>
           )}

@@ -65,13 +65,13 @@ export function StageWidget({ detail }: StageWidgetProps) {
 
   return (
     <section
-      className="bg-white border border-gray-200 rounded-xl p-5"
+      className="bg-white border border-slate-200 rounded-xl p-5"
       data-testid="stage-widget"
       data-stage-widget-kind={w.kind}
     >
       <header className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-gray-900">Stage focus</h2>
-        <span className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">
+        <h2 className="text-sm font-semibold text-slate-900">Stage focus</h2>
+        <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
           {w.kind.replace('_', ' ')}
         </span>
       </header>

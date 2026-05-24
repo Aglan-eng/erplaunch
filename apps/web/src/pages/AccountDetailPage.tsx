@@ -48,8 +48,8 @@ const STAGE_BG: Record<string, string> = {
   LIVE_SLA: 'bg-emerald-50 text-emerald-700',
   RENEWAL_DUE: 'bg-amber-50 text-amber-800',
   RENEWED: 'bg-emerald-50 text-emerald-700',
-  LOST: 'bg-gray-100 text-gray-600',
-  CHURNED: 'bg-gray-100 text-gray-600',
+  LOST: 'bg-slate-100 text-slate-600',
+  CHURNED: 'bg-slate-100 text-slate-600',
 };
 
 const BAND_BG: Record<'red' | 'yellow' | 'green', string> = {
@@ -87,7 +87,7 @@ export function AccountDetailPage() {
       <main className="px-6 lg:px-8 py-8" data-testid="account-detail-page">
         <Link
           to="/accounts"
-          className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-900 mb-3"
+          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 mb-3"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           All customers
@@ -95,10 +95,10 @@ export function AccountDetailPage() {
 
         {detail.isLoading && (
           <div
-            className="bg-white border border-gray-200 rounded-xl px-5 py-8 text-center"
+            className="bg-white border border-slate-200 rounded-xl px-5 py-8 text-center"
             data-testid="account-detail-loading"
           >
-            <p className="text-sm text-gray-500">Loading customer…</p>
+            <p className="text-sm text-slate-500">Loading customer…</p>
           </div>
         )}
 
@@ -113,7 +113,7 @@ export function AccountDetailPage() {
 
         {detail.data && (
           <>
-            <header className="bg-white border border-gray-200 rounded-xl p-5 mb-4">
+            <header className="bg-white border border-slate-200 rounded-xl p-5 mb-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="h-10 w-10 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center flex-shrink-0">
@@ -121,12 +121,12 @@ export function AccountDetailPage() {
                   </div>
                   <div className="min-w-0">
                     <h1
-                      className="text-xl font-bold text-gray-900 truncate"
+                      className="text-xl font-bold text-slate-900 truncate"
                       data-testid="account-detail-name"
                     >
                       {detail.data.account.name}
                     </h1>
-                    <p className="text-xs text-gray-500 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5">
                       {detail.data.projects.length}{' '}
                       {detail.data.projects.length === 1 ? 'project' : 'projects'}
                     </p>
@@ -167,25 +167,25 @@ export function AccountDetailPage() {
             </header>
 
             <section
-              className="bg-white border border-gray-200 rounded-xl p-5"
+              className="bg-white border border-slate-200 rounded-xl p-5"
               data-testid="account-detail-projects"
             >
               <header className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+                <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
                   <Briefcase className="h-4 w-4 text-brand-600" />
                   Projects
                 </h2>
               </header>
               {detail.data.projects.length === 0 ? (
                 <p
-                  className="text-sm text-gray-500 py-4"
+                  className="text-sm text-slate-500 py-4"
                   data-testid="account-detail-projects-empty"
                 >
                   No projects yet. Use the <span className="font-semibold">+ New</span> menu
                   above to create the first one.
                 </p>
               ) : (
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-slate-100">
                   {detail.data.projects.map((p) => (
                     <ProjectRow key={p.id} project={p} />
                   ))}
@@ -211,12 +211,12 @@ function ContactRow({
 }) {
   return (
     <div className="flex items-start gap-2" data-testid={testid}>
-      <Icon className="h-3.5 w-3.5 mt-0.5 text-gray-400 flex-shrink-0" />
+      <Icon className="h-3.5 w-3.5 mt-0.5 text-slate-400 flex-shrink-0" />
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+        <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
           {label}
         </div>
-        <div className="text-gray-900 truncate">{value ?? '—'}</div>
+        <div className="text-slate-900 truncate">{value ?? '—'}</div>
       </div>
     </div>
   );
@@ -231,18 +231,18 @@ function ProjectRow({ project }: { project: ProjectInAccount }) {
       <div className="min-w-0 flex-1">
         <Link
           to={`/customers/${project.id}`}
-          className="text-sm font-semibold text-gray-900 hover:text-brand-700"
+          className="text-sm font-semibold text-slate-900 hover:text-brand-700"
         >
           {project.projectName}
         </Link>
-        <div className="text-[11px] text-gray-500 mt-0.5">
+        <div className="text-[11px] text-slate-500 mt-0.5">
           {KIND_LABEL[project.projectKind] ?? project.projectKind}
         </div>
       </div>
       <span
         className={cn(
           'inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold capitalize',
-          STAGE_BG[project.currentStage] ?? 'bg-gray-100 text-gray-600',
+          STAGE_BG[project.currentStage] ?? 'bg-slate-100 text-slate-600',
         )}
       >
         {STAGE_LABEL[project.currentStage] ?? project.currentStage}

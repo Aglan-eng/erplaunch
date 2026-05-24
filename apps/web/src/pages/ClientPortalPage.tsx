@@ -53,17 +53,17 @@ const RISK_COLORS: Record<string, { badge: string; dot: string }> = {
   CRITICAL: { badge: 'bg-red-100 text-red-700 border-red-200',         dot: 'bg-red-400'    },
   HIGH:     { badge: 'bg-orange-100 text-orange-700 border-orange-200', dot: 'bg-orange-400' },
   MEDIUM:   { badge: 'bg-amber-100 text-amber-700 border-amber-200',    dot: 'bg-amber-400'  },
-  LOW:      { badge: 'bg-gray-100 text-gray-600 border-gray-200',       dot: 'bg-gray-300'   },
+  LOW:      { badge: 'bg-slate-100 text-slate-600 border-slate-200',       dot: 'bg-slate-300'   },
 };
 
 const TODO_PRIORITY_STYLES: Record<string, string> = {
   HIGH:   'bg-red-100 text-red-700 border-red-200',
   MEDIUM: 'bg-amber-100 text-amber-700 border-amber-200',
-  LOW:    'bg-gray-100 text-gray-500 border-gray-200',
+  LOW:    'bg-slate-100 text-slate-500 border-slate-200',
 };
 
 const DATA_STATUS_STYLES: Record<string, { label: string; style: string }> = {
-  PENDING:    { label: 'Pending',    style: 'bg-gray-100 text-gray-500 border-gray-200' },
+  PENDING:    { label: 'Pending',    style: 'bg-slate-100 text-slate-500 border-slate-200' },
   IN_REVIEW:  { label: 'In Review',  style: 'bg-amber-100 text-amber-700 border-amber-200' },
   APPROVED:   { label: 'Approved',   style: 'bg-green-100 text-green-700 border-green-200' },
   REJECTED:   { label: 'Rejected',   style: 'bg-red-100 text-red-700 border-red-200' },
@@ -156,17 +156,17 @@ function Section({ title, icon, badge, children, collapsible = false }: {
 }) {
   const [open, setOpen] = useState(true);
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
       <div
-        className={cn('px-6 py-4 border-b border-gray-50 flex items-center gap-3', collapsible && 'cursor-pointer')}
+        className={cn('px-6 py-4 border-b border-slate-50 flex items-center gap-3', collapsible && 'cursor-pointer')}
         onClick={collapsible ? () => setOpen((v) => !v) : undefined}
       >
         <div className="h-8 w-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 flex-shrink-0">
           {icon}
         </div>
-        <h2 className="text-sm font-bold text-gray-900 flex-1">{title}</h2>
+        <h2 className="text-sm font-bold text-slate-900 flex-1">{title}</h2>
         {badge}
-        {collapsible && (open ? <ChevronUp className="h-4 w-4 text-gray-400" /> : <ChevronDown className="h-4 w-4 text-gray-400" />)}
+        {collapsible && (open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />)}
       </div>
       {(!collapsible || open) && <div className="px-6 py-5">{children}</div>}
     </div>
@@ -177,16 +177,16 @@ function Section({ title, icon, badge, children, collapsible = false }: {
 
 function PortalSkeleton() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50">
       <div className="h-1 w-full bg-gradient-to-r from-brand-500 via-blue-400 to-brand-600" />
-      <div className="h-[108px] bg-white border-b border-gray-100 animate-pulse" />
+      <div className="h-[108px] bg-white border-b border-slate-100 animate-pulse" />
       <div className="max-w-3xl mx-auto px-6 py-8 space-y-4">
         {[1,2,3,4].map((i) => (
-          <div key={i} className="bg-white rounded-2xl border border-gray-100 overflow-hidden animate-pulse">
-            <div className="h-14 bg-gray-50 border-b border-gray-100" />
+          <div key={i} className="bg-white rounded-2xl border border-slate-100 overflow-hidden animate-pulse">
+            <div className="h-14 bg-slate-50 border-b border-slate-100" />
             <div className="p-6 space-y-3">
-              <div className="h-3 bg-gray-100 rounded w-3/4" />
-              <div className="h-3 bg-gray-100 rounded w-1/2" />
+              <div className="h-3 bg-slate-100 rounded w-3/4" />
+              <div className="h-3 bg-slate-100 rounded w-1/2" />
             </div>
           </div>
         ))}
@@ -242,28 +242,28 @@ function DataCollectionItem({ item, token, memberToken }: { item: PortalDataItem
   const canUpload = item.status !== 'APPROVED';
 
   return (
-    <div className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+    <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
       <div className="mt-1 flex-shrink-0">
         {item.status === 'APPROVED' ? (
           <FileCheck className="h-4 w-4 text-green-500" />
         ) : (
-          <FolderOpen className="h-4 w-4 text-gray-400" />
+          <FolderOpen className="h-4 w-4 text-slate-400" />
         )}
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2 flex-wrap">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-900">{item.name}</p>
-            {item.description && <p className="text-xs text-gray-500 mt-0.5">{item.description}</p>}
+            <p className="text-sm font-semibold text-slate-900">{item.name}</p>
+            {item.description && <p className="text-xs text-slate-500 mt-0.5">{item.description}</p>}
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <span className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border', statusInfo.style)}>
                 {statusInfo.label}
               </span>
               {(item.fileCount ?? 0) > 0 && (
-                <span className="text-[10px] text-gray-400">{item.fileCount} file{item.fileCount !== 1 ? 's' : ''} uploaded</span>
+                <span className="text-[10px] text-slate-400">{item.fileCount} file{item.fileCount !== 1 ? 's' : ''} uploaded</span>
               )}
               {item.dueDate && (
-                <span className="text-[10px] text-gray-400">
+                <span className="text-[10px] text-slate-400">
                   Due {new Date(item.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
                 </span>
               )}
@@ -314,7 +314,7 @@ function TodoItem({ todo, token, memberToken }: { todo: PortalTodo; token: strin
   const priorityStyle = TODO_PRIORITY_STYLES[todo.priority ?? 'MEDIUM'] ?? TODO_PRIORITY_STYLES.MEDIUM;
 
   return (
-    <div className={cn('flex items-start gap-3 p-3 rounded-xl border transition-all', isDone ? 'bg-gray-50 border-gray-100 opacity-70' : 'bg-white border-gray-200')}>
+    <div className={cn('flex items-start gap-3 p-3 rounded-xl border transition-all', isDone ? 'bg-slate-50 border-slate-100 opacity-70' : 'bg-white border-slate-200')}>
       <button
         onClick={() => isDone ? reopenMutation.mutate() : completeMutation.mutate()}
         disabled={completeMutation.isPending || reopenMutation.isPending || !memberToken}
@@ -323,20 +323,20 @@ function TodoItem({ todo, token, memberToken }: { todo: PortalTodo; token: strin
       >
         {isDone
           ? <CheckSquare className="h-5 w-5 text-green-500" />
-          : <Square className={cn('h-5 w-5', memberToken ? 'text-gray-300 hover:text-brand-400' : 'text-gray-200')} />
+          : <Square className={cn('h-5 w-5', memberToken ? 'text-slate-300 hover:text-brand-400' : 'text-slate-200')} />
         }
       </button>
       <div className="flex-1 min-w-0">
-        <p className={cn('text-sm font-semibold', isDone ? 'line-through text-gray-400' : 'text-gray-900')}>
+        <p className={cn('text-sm font-semibold', isDone ? 'line-through text-slate-400' : 'text-slate-900')}>
           {todo.title}
         </p>
-        {todo.description && <p className="text-xs text-gray-500 mt-0.5">{todo.description}</p>}
+        {todo.description && <p className="text-xs text-slate-500 mt-0.5">{todo.description}</p>}
         <div className="flex items-center gap-2 mt-1 flex-wrap">
           <span className={cn('text-[10px] font-bold px-1.5 py-0.5 rounded border', priorityStyle)}>{todo.priority}</span>
-          {todo.assignedTo && <span className="text-[10px] text-gray-400">→ {todo.assignedTo}</span>}
+          {todo.assignedTo && <span className="text-[10px] text-slate-400">→ {todo.assignedTo}</span>}
           {todo.dueDate && (
             <span className={cn('text-[10px] font-medium',
-              new Date(todo.dueDate) < new Date() && !isDone ? 'text-red-500' : 'text-gray-400')}>
+              new Date(todo.dueDate) < new Date() && !isDone ? 'text-red-500' : 'text-slate-400')}>
               Due {new Date(todo.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
             </span>
           )}
@@ -382,13 +382,13 @@ export function ClientPortalPage() {
 
   if (isError || !data) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center max-w-sm px-4">
           <div className="h-20 w-20 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-5 shadow-sm">
             <TriangleAlert className="h-9 w-9 text-red-300" />
           </div>
-          <h1 className="text-lg font-bold text-gray-900">Portal link not found</h1>
-          <p className="text-sm text-gray-400 mt-2 leading-relaxed">
+          <h1 className="text-lg font-bold text-slate-900">Portal link not found</h1>
+          <p className="text-sm text-slate-400 mt-2 leading-relaxed">
             This link may have expired or been revoked. Please contact your implementation team.
           </p>
         </div>
@@ -429,13 +429,13 @@ export function ClientPortalPage() {
   const pendingTodos   = openTodos.length;
 
   return (
-    <div className="min-h-screen bg-gray-50" style={portalStyle}>
+    <div className="min-h-screen bg-slate-50" style={portalStyle}>
 
       {/* Phase 27 — gradient accent strip uses firm primary→secondary colours */}
       <div className="h-1 w-full bg-gradient-to-r from-[var(--portal-primary)] to-[var(--portal-secondary)]" />
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 shadow-sm">
+      <header className="bg-white border-b border-slate-100 shadow-sm">
         <div className="max-w-3xl mx-auto px-6 py-5">
           {/* Phase 27 — branded header tile + displayName prefix surfaced via
               the shared PortalBrandedHeader component. The right-slot keeps
@@ -446,7 +446,7 @@ export function ClientPortalPage() {
             clientName={engagement?.clientName}
             rightSlot={
               <div className="flex flex-col items-end gap-1.5">
-                <span className={cn('text-xs font-bold px-3 py-1 rounded-full border', STATUS_COLORS[engagement?.status] ?? 'bg-gray-100 text-gray-600 border-gray-200')}>
+                <span className={cn('text-xs font-bold px-3 py-1 rounded-full border', STATUS_COLORS[engagement?.status] ?? 'bg-slate-100 text-slate-600 border-slate-200')}>
                   {STATUS_LABELS[engagement?.status] ?? engagement?.status}
                 </span>
                 {allClear ? (
@@ -462,7 +462,7 @@ export function ClientPortalPage() {
                     <Clock className="h-3 w-3" /> Active items
                   </span>
                 )}
-                <p className="text-[10px] text-gray-400">{today}</p>
+                <p className="text-[10px] text-slate-400">{today}</p>
               </div>
             }
           />
@@ -529,10 +529,10 @@ export function ClientPortalPage() {
                   <div key={stage} className="flex flex-col items-center gap-2 flex-1">
                     <div className={cn(
                       'h-2 w-full rounded-full transition-all duration-500',
-                      done ? (active ? 'bg-brand-500' : 'bg-brand-300') : 'bg-gray-100'
+                      done ? (active ? 'bg-brand-500' : 'bg-brand-300') : 'bg-slate-100'
                     )} />
                     <span className={cn('text-[10px] font-semibold whitespace-nowrap',
-                      active ? 'text-brand-600' : done ? 'text-gray-500' : 'text-gray-300'
+                      active ? 'text-brand-600' : done ? 'text-slate-500' : 'text-slate-300'
                     )}>
                       {STATUS_LABELS[stage]}
                     </span>
@@ -549,16 +549,16 @@ export function ClientPortalPage() {
             <div className="flex items-start gap-10 flex-wrap">
               {engagement?.startDate && (
                 <div>
-                  <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-1">Start Date</p>
-                  <p className="text-base font-bold text-gray-900">
+                  <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide mb-1">Start Date</p>
+                  <p className="text-base font-bold text-slate-900">
                     {new Date(engagement.startDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
                 </div>
               )}
               {engagement?.contractEndDate && (
                 <div>
-                  <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wide mb-1">Contract End</p>
-                  <p className="text-base font-bold text-gray-900">
+                  <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide mb-1">Contract End</p>
+                  <p className="text-base font-bold text-slate-900">
                     {new Date(engagement.contractEndDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
                   {daysLeft !== null && (
@@ -593,7 +593,7 @@ export function ClientPortalPage() {
             collapsible
           >
             {!memberToken && (
-              <p className="text-xs text-gray-400 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
+              <p className="text-xs text-slate-400 mb-3 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
                 Use your personalised portal link to check off completed items.
               </p>
             )}
@@ -603,7 +603,7 @@ export function ClientPortalPage() {
               ))}
               {doneTodos.length > 0 && (
                 <details className="mt-1">
-                  <summary className="text-xs font-semibold text-gray-400 cursor-pointer hover:text-gray-600 transition-colors list-none flex items-center gap-1">
+                  <summary className="text-xs font-semibold text-slate-400 cursor-pointer hover:text-slate-600 transition-colors list-none flex items-center gap-1">
                     <ChevronDown className="h-3 w-3" />{doneTodos.length} completed item{doneTodos.length !== 1 ? 's' : ''}
                   </summary>
                   <div className="mt-2 space-y-2">
@@ -670,7 +670,7 @@ export function ClientPortalPage() {
             collapsible
           >
             {!memberToken && (
-              <p className="text-xs text-gray-400 mb-3 bg-gray-50 rounded-lg px-3 py-2 border border-gray-100">
+              <p className="text-xs text-slate-400 mb-3 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
                 Use your personalised portal link to upload files.
               </p>
             )}
@@ -696,8 +696,8 @@ export function ClientPortalPage() {
                           {m.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-gray-900 truncate">{m.name}</p>
-                          {m.role && <p className="text-xs text-gray-400">{m.role}</p>}
+                          <p className="text-sm font-semibold text-slate-900 truncate">{m.name}</p>
+                          {m.role && <p className="text-xs text-slate-400">{m.role}</p>}
                           {m.email && <a href={`mailto:${m.email}`} className="text-xs text-blue-500 hover:underline">{m.email}</a>}
                         </div>
                       </div>
@@ -715,8 +715,8 @@ export function ClientPortalPage() {
                           {m.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-gray-900 truncate">{m.name}</p>
-                          {m.role && <p className="text-xs text-gray-400">{m.role}</p>}
+                          <p className="text-sm font-semibold text-slate-900 truncate">{m.name}</p>
+                          {m.role && <p className="text-xs text-slate-400">{m.role}</p>}
                           {m.email && <a href={`mailto:${m.email}`} className="text-xs text-violet-500 hover:underline">{m.email}</a>}
                         </div>
                       </div>
@@ -736,15 +736,15 @@ export function ClientPortalPage() {
                 const level = r.riskScore ?? r.impact ?? 'LOW';
                 const style = RISK_COLORS[level] ?? RISK_COLORS.LOW;
                 return (
-                  <div key={r.id} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <div key={r.id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <div className={cn('mt-1.5 h-2 w-2 rounded-full flex-shrink-0', style.dot)} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                        <p className="text-sm font-semibold text-gray-900">{r.title}</p>
+                        <p className="text-sm font-semibold text-slate-900">{r.title}</p>
                         <span className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border', style.badge)}>{level}</span>
                       </div>
-                      {r.description && <p className="text-xs text-gray-500">{r.description}</p>}
-                      {r.mitigation && <p className="text-xs text-gray-400 mt-1 italic">Mitigation: {r.mitigation}</p>}
+                      {r.description && <p className="text-xs text-slate-500">{r.description}</p>}
+                      {r.mitigation && <p className="text-xs text-slate-400 mt-1 italic">Mitigation: {r.mitigation}</p>}
                     </div>
                   </div>
                 );
@@ -760,15 +760,15 @@ export function ClientPortalPage() {
               {openIssues.map((i) => {
                 const style = RISK_COLORS[i.priority ?? ''] ?? RISK_COLORS.LOW;
                 return (
-                  <div key={i.id} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <div key={i.id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <div className={cn('mt-1.5 h-2 w-2 rounded-full flex-shrink-0', style.dot)} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                        <p className="text-sm font-semibold text-gray-900">{i.title}</p>
+                        <p className="text-sm font-semibold text-slate-900">{i.title}</p>
                         <span className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border', style.badge)}>{i.priority}</span>
                       </div>
-                      {i.description && <p className="text-xs text-gray-500">{i.description}</p>}
-                      {i.assignedTo && <p className="text-xs text-gray-400 mt-1">Assigned: <span className="font-semibold">{i.assignedTo}</span></p>}
+                      {i.description && <p className="text-xs text-slate-500">{i.description}</p>}
+                      {i.assignedTo && <p className="text-xs text-slate-400 mt-1">Assigned: <span className="font-semibold">{i.assignedTo}</span></p>}
                     </div>
                   </div>
                 );
@@ -784,16 +784,16 @@ export function ClientPortalPage() {
               {meetingList.map((m) => {
                 const meetingDate = m.date ?? m.scheduledAt;
                 return (
-                  <div key={m.id} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                  <div key={m.id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <div className="h-2 w-2 rounded-full bg-brand-300 mt-2 flex-shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-gray-900">{m.title}</p>
+                      <p className="text-sm font-semibold text-slate-900">{m.title}</p>
                       {meetingDate && (
-                        <p className="text-xs text-gray-400 mt-0.5">
+                        <p className="text-xs text-slate-400 mt-0.5">
                           {new Date(meetingDate).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
                         </p>
                       )}
-                      {m.notes && <p className="text-xs text-gray-500 mt-1 line-clamp-2">{m.notes}</p>}
+                      {m.notes && <p className="text-xs text-slate-500 mt-1 line-clamp-2">{m.notes}</p>}
                     </div>
                   </div>
                 );
@@ -807,12 +807,12 @@ export function ClientPortalPage() {
           <Section title="Recent Decisions" icon={<BookOpen className="h-4 w-4" />} collapsible>
             <div className="space-y-2.5">
               {recentDecs.map((d) => (
-                <div key={d.id} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div key={d.id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
                   <div className="h-1.5 w-1.5 rounded-full bg-brand-400 mt-2 flex-shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-900">{d.title}</p>
-                    {d.rationale && <p className="text-xs text-gray-500 mt-0.5">{d.rationale}</p>}
-                    <p className="text-[10px] text-gray-400 mt-1">
+                    <p className="text-sm font-semibold text-slate-900">{d.title}</p>
+                    {d.rationale && <p className="text-xs text-slate-500 mt-0.5">{d.rationale}</p>}
+                    <p className="text-[10px] text-slate-400 mt-1">
                       {d.decidedBy && `${d.decidedBy} · `}
                       {d.decidedAt ? new Date(d.decidedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
                     </p>
@@ -825,19 +825,19 @@ export function ClientPortalPage() {
 
         {/* All-clear state */}
         {ps.showRisks !== false && ps.showIssues !== false && openRisks.length === 0 && openIssues.length === 0 && (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-10 text-center">
+          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-10 text-center">
             <div className="h-14 w-14 rounded-full bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center mx-auto mb-4 shadow-sm">
               <CircleCheck className="h-7 w-7 text-green-500" />
             </div>
-            <p className="text-sm font-bold text-gray-800">No open risks or issues</p>
-            <p className="text-xs text-gray-400 mt-1">Your project is on track — great work!</p>
+            <p className="text-sm font-bold text-slate-800">No open risks or issues</p>
+            <p className="text-xs text-slate-400 mt-1">Your project is on track — great work!</p>
           </div>
         )}
 
         <PortalSupportFooter branding={branding} className="mt-8 text-center" />
 
         <div className="text-center py-4">
-          <p className="text-[10px] text-gray-300 font-medium">Powered by ERPLaunch</p>
+          <p className="text-[10px] text-slate-300 font-medium">Powered by ERPLaunch</p>
         </div>
       </main>
     </div>

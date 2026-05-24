@@ -62,11 +62,11 @@ export function CustomerListView({
 }: CustomerListViewProps) {
   return (
     <div
-      className="overflow-x-auto rounded-lg border border-gray-200 bg-white"
+      className="overflow-x-auto rounded-lg border border-slate-200 bg-white"
       data-testid="customers-list-view"
     >
       <table className="min-w-full text-sm">
-        <thead className="border-b border-gray-200 bg-gray-50">
+        <thead className="border-b border-slate-200 bg-slate-50">
           <tr>
             {COLUMNS.map((col) => {
               const isActive = col.sortable && col.key === sortField;
@@ -75,7 +75,7 @@ export function CustomerListView({
                   key={col.key}
                   scope="col"
                   className={cn(
-                    'px-3 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wider',
+                    'px-3 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider',
                     col.align === 'right' ? 'text-right' : 'text-left',
                   )}
                 >
@@ -84,8 +84,8 @@ export function CustomerListView({
                       type="button"
                       onClick={() => onSortChange(col.key as ListSortField)}
                       className={cn(
-                        'inline-flex items-center gap-1 hover:text-gray-900',
-                        isActive ? 'text-gray-900' : '',
+                        'inline-flex items-center gap-1 hover:text-slate-900',
+                        isActive ? 'text-slate-900' : '',
                       )}
                       data-testid={`customers-list-sort-${col.key}`}
                     >
@@ -105,17 +105,17 @@ export function CustomerListView({
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-slate-100">
           {customers.map((c) => (
             <tr
               key={c.id}
-              className="hover:bg-gray-50 cursor-pointer"
+              className="hover:bg-slate-50 cursor-pointer"
               data-testid={`customers-list-row-${c.id}`}
             >
               <td className="px-3 py-2.5">
                 <Link
                   to={`/customers/${c.id}${linkSuffix}`}
-                  className="font-medium text-gray-900 hover:text-brand-700"
+                  className="font-medium text-slate-900 hover:text-brand-700"
                 >
                   {c.name}
                 </Link>
@@ -131,15 +131,15 @@ export function CustomerListView({
                 </span>
               </td>
               <td className="px-3 py-2.5">
-                <div className="flex items-center gap-2 text-gray-700">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-[11px] font-semibold text-gray-600">
+                <div className="flex items-center gap-2 text-slate-700">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600">
                     {ownerInitials(c.primaryOwnerName)}
                   </span>
                   <span className="truncate">{c.primaryOwnerName || '—'}</span>
                 </div>
               </td>
               <td className="px-3 py-2.5">
-                <div className="flex items-center gap-2 text-gray-700">
+                <div className="flex items-center gap-2 text-slate-700">
                   <span className={cn('h-2 w-2 rounded-full', healthDotClass(c.healthBand))} />
                   <span className="tabular-nums">{c.healthScore}</span>
                 </div>
@@ -150,11 +150,11 @@ export function CustomerListView({
                     ↻ {c.renewalCount}
                   </span>
                 ) : (
-                  <span className="text-gray-300">—</span>
+                  <span className="text-slate-300">—</span>
                 )}
               </td>
-              <td className="px-3 py-2.5 text-gray-600">{formatRelativeTime(c.lastActivityAt)}</td>
-              <td className="px-3 py-2.5 text-right tabular-nums text-gray-700">
+              <td className="px-3 py-2.5 text-slate-600">{formatRelativeTime(c.lastActivityAt)}</td>
+              <td className="px-3 py-2.5 text-right tabular-nums text-slate-700">
                 {formatArr(c.arr)}
               </td>
             </tr>

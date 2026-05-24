@@ -38,14 +38,14 @@ export function CustomAdaptorsPage() {
   }, [activeRow?.status, qc]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-20">
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
         <div className="px-6 py-3.5 flex items-center justify-between">
-          <Link to="/settings" className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+          <Link to="/settings" className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" />
             Back to Settings
           </Link>
-          <h1 className="text-sm font-bold text-gray-900">Custom Platform Adaptors</h1>
+          <h1 className="text-sm font-bold text-slate-900">Custom Platform Adaptors</h1>
           <Button size="sm" onClick={() => setCreating(true)}>
             <Plus className="h-4 w-4" />
             New adaptor
@@ -55,8 +55,8 @@ export function CustomAdaptorsPage() {
 
       <main className="px-6 py-8">
         <div className="mb-7 max-w-2xl">
-          <h2 className="text-2xl font-bold text-gray-900">Bring your own ERP</h2>
-          <p className="text-sm text-gray-500 mt-1.5 leading-relaxed">
+          <h2 className="text-2xl font-bold text-slate-900">Bring your own ERP</h2>
+          <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
             Upload your system's implementation guide, vendor docs, or in-house playbook.
             Claude reads them and drafts a scoping questionnaire, license model, and phase
             plan. Review, edit, publish — and it shows up in your ERP picker like any
@@ -65,7 +65,7 @@ export function CustomAdaptorsPage() {
         </div>
 
         {listQuery.isLoading && (
-          <div className="text-sm text-gray-400">Loading adaptors…</div>
+          <div className="text-sm text-slate-400">Loading adaptors…</div>
         )}
 
         {!listQuery.isLoading && (listQuery.data ?? []).length === 0 && (
@@ -110,12 +110,12 @@ export function CustomAdaptorsPage() {
 
 function EmptyState({ onCreate }: { onCreate: () => void }) {
   return (
-    <div className="bg-white rounded-2xl border border-dashed border-gray-200 p-14 text-center">
+    <div className="bg-white rounded-2xl border border-dashed border-slate-200 p-14 text-center">
       <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 mb-5">
         <Sparkles className="h-7 w-7 text-brand-500" />
       </div>
-      <h3 className="text-lg font-bold text-gray-900">No custom adaptors yet</h3>
-      <p className="text-sm text-gray-500 mt-1.5 mb-6 max-w-sm mx-auto">
+      <h3 className="text-lg font-bold text-slate-900">No custom adaptors yet</h3>
+      <p className="text-sm text-slate-500 mt-1.5 mb-6 max-w-sm mx-auto">
         Create your first adaptor by giving it a name and uploading a few source
         documents — Claude handles the rest.
       </p>
@@ -135,17 +135,17 @@ function AdaptorCard({ row, onOpen, selected }: { row: CustomAdaptor; onOpen: ()
       onClick={onOpen}
       className={[
         'text-left bg-white rounded-xl border p-5 transition-all hover:shadow-md',
-        selected ? 'border-brand-500 ring-1 ring-brand-500' : 'border-gray-100',
+        selected ? 'border-brand-500 ring-1 ring-brand-500' : 'border-slate-100',
       ].join(' ')}
     >
       <div className="flex items-start justify-between gap-2 mb-3">
         <div className="min-w-0">
-          <p className="text-base font-semibold text-gray-900 truncate">{row.name}</p>
-          <p className="text-xs text-gray-400 font-mono truncate">custom:{row.slug}</p>
+          <p className="text-base font-semibold text-slate-900 truncate">{row.name}</p>
+          <p className="text-xs text-slate-400 font-mono truncate">custom:{row.slug}</p>
         </div>
         <StatusBadge status={row.status} />
       </div>
-      <div className="text-xs text-gray-500 flex items-center gap-4">
+      <div className="text-xs text-slate-500 flex items-center gap-4">
         <span className="inline-flex items-center gap-1">
           <FileText className="h-3 w-3" />
           {row.sourceDocuments.length} source doc{row.sourceDocuments.length === 1 ? '' : 's'}
@@ -157,12 +157,12 @@ function AdaptorCard({ row, onOpen, selected }: { row: CustomAdaptor; onOpen: ()
 
 function StatusBadge({ status }: { status: CustomAdaptorStatus }) {
   const config: Record<CustomAdaptorStatus, { label: string; cls: string; icon?: React.ReactNode }> = {
-    DRAFT:     { label: 'Draft',     cls: 'bg-gray-100 text-gray-700' },
+    DRAFT:     { label: 'Draft',     cls: 'bg-slate-100 text-slate-700' },
     PARSING:   { label: 'Parsing',   cls: 'bg-blue-100 text-blue-700', icon: <Loader2 className="h-3 w-3 animate-spin" /> },
     READY:     { label: 'Ready',     cls: 'bg-amber-100 text-amber-700' },
     PUBLISHED: { label: 'Published', cls: 'bg-green-100 text-green-700', icon: <CheckCircle2 className="h-3 w-3" /> },
     FAILED:    { label: 'Failed',    cls: 'bg-red-100 text-red-700', icon: <AlertCircle className="h-3 w-3" /> },
-    ARCHIVED:  { label: 'Archived',  cls: 'bg-gray-100 text-gray-400' },
+    ARCHIVED:  { label: 'Archived',  cls: 'bg-slate-100 text-slate-400' },
   };
   const c = config[status];
   return (
@@ -223,14 +223,14 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
         className="relative ml-auto h-full w-full max-w-xl bg-white shadow-xl overflow-y-auto"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between z-10">
+        <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
           <div>
-            <p className="text-xs text-gray-400 font-mono">custom:{row.slug}</p>
-            <h2 className="text-lg font-bold text-gray-900">{row.name}</h2>
+            <p className="text-xs text-slate-400 font-mono">custom:{row.slug}</p>
+            <h2 className="text-lg font-bold text-slate-900">{row.name}</h2>
           </div>
           <div className="flex items-center gap-2">
             <StatusBadge status={row.status} />
-            <button onClick={onClose} className="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+            <button onClick={onClose} className="p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -240,24 +240,24 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
           {/* Source documents */}
           <section>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-gray-900">Source documents</h3>
-              <span className="text-[10px] text-gray-400 uppercase tracking-wider">PDF / DOCX / TXT / MD, 5 MB each</span>
+              <h3 className="text-sm font-semibold text-slate-900">Source documents</h3>
+              <span className="text-[10px] text-slate-400 uppercase tracking-wider">PDF / DOCX / TXT / MD, 5 MB each</span>
             </div>
 
             {row.sourceDocuments.length === 0 ? (
-              <div className="border border-dashed border-gray-200 rounded-xl p-6 text-center">
-                <Upload className="h-5 w-5 text-gray-300 mx-auto mb-2" />
-                <p className="text-xs text-gray-500">No documents uploaded yet.</p>
+              <div className="border border-dashed border-slate-200 rounded-xl p-6 text-center">
+                <Upload className="h-5 w-5 text-slate-300 mx-auto mb-2" />
+                <p className="text-xs text-slate-500">No documents uploaded yet.</p>
               </div>
             ) : (
               <ul className="space-y-2 mb-3">
                 {row.sourceDocuments.map((doc, idx) => (
-                  <li key={idx} className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
+                  <li key={idx} className="flex items-center justify-between bg-slate-50 rounded-lg px-3 py-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <FileText className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                      <FileText className="h-4 w-4 text-slate-400 flex-shrink-0" />
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-gray-900 truncate">{doc.originalName}</p>
-                        <p className="text-[10px] text-gray-400">{prettyBytes(doc.size)}</p>
+                        <p className="text-xs font-medium text-slate-900 truncate">{doc.originalName}</p>
+                        <p className="text-[10px] text-slate-400">{prettyBytes(doc.size)}</p>
                       </div>
                     </div>
                   </li>
@@ -289,7 +289,7 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
 
           {/* Parse controls */}
           <section>
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">AI parse</h3>
+            <h3 className="text-sm font-semibold text-slate-900 mb-3">AI parse</h3>
             {row.status === 'FAILED' && row.parseError && (
               <div className="mb-3 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
                 <p className="text-xs text-red-700"><strong>Parse failed:</strong> {row.parseError}</p>
@@ -314,7 +314,7 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
           {/* Parsed preview */}
           {parsedStats && (
             <section>
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">Parsed adaptor</h3>
+              <h3 className="text-sm font-semibold text-slate-900 mb-3">Parsed adaptor</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <Stat label="Flows" value={parsedStats.flowCount} />
                 <Stat label="Questions" value={parsedStats.questionCount} />
@@ -322,7 +322,7 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
                 <Stat label="Modules" value={parsedStats.moduleCount} />
               </div>
               {row.parsedManifest && typeof row.parsedManifest === 'object' && 'tagline' in row.parsedManifest ? (
-                <p className="mt-3 text-xs text-gray-500 italic">
+                <p className="mt-3 text-xs text-slate-500 italic">
                   "{String((row.parsedManifest as { tagline: unknown }).tagline)}"
                 </p>
               ) : null}
@@ -335,7 +335,7 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
           )}
 
           {/* Publish + archive */}
-          <section className="border-t border-gray-100 pt-5 flex items-center justify-between">
+          <section className="border-t border-slate-100 pt-5 flex items-center justify-between">
             <Button
               variant="ghost"
               size="sm"
@@ -372,9 +372,9 @@ function AdaptorDrawer({ row, onClose }: { row: CustomAdaptor; onClose: () => vo
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-gray-50 rounded-lg px-3 py-2.5">
-      <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{label}</p>
-      <p className="text-lg font-bold text-gray-900 tabular-nums">{value}</p>
+    <div className="bg-slate-50 rounded-lg px-3 py-2.5">
+      <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">{label}</p>
+      <p className="text-lg font-bold text-slate-900 tabular-nums">{value}</p>
     </div>
   );
 }
@@ -436,16 +436,16 @@ function DraftEditor({ row }: { row: CustomAdaptor }) {
   return (
     <section>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-          <Code2 className="h-4 w-4 text-gray-400" />
+        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+          <Code2 className="h-4 w-4 text-slate-400" />
           Edit draft
         </h3>
-        <span className="text-[10px] text-gray-400 uppercase tracking-wider">
+        <span className="text-[10px] text-slate-400 uppercase tracking-wider">
           Raw JSON · PATCH /draft
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-1 mb-3 border-b border-gray-100">
+      <div className="flex flex-wrap gap-1 mb-3 border-b border-slate-100">
         {tabs.map((t) => {
           const active = field === t.field;
           return (
@@ -456,7 +456,7 @@ function DraftEditor({ row }: { row: CustomAdaptor }) {
                 'text-xs font-semibold px-2.5 py-1.5 rounded-t border-b-2 transition-colors',
                 active
                   ? 'text-brand-700 border-brand-500 bg-brand-50'
-                  : 'text-gray-500 border-transparent hover:text-gray-800',
+                  : 'text-slate-500 border-transparent hover:text-slate-800',
               ].join(' ')}
             >
               {t.label}
@@ -469,7 +469,7 @@ function DraftEditor({ row }: { row: CustomAdaptor }) {
         value={text}
         onChange={(e) => { setText(e.target.value); setDirty(true); setError(null); }}
         spellCheck={false}
-        className="w-full h-64 font-mono text-[11px] leading-5 p-3 border border-gray-200 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
+        className="w-full h-64 font-mono text-[11px] leading-5 p-3 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
       />
 
       {error && (
@@ -482,7 +482,7 @@ function DraftEditor({ row }: { row: CustomAdaptor }) {
       )}
 
       <div className="mt-3 flex items-center justify-between">
-        <div className="text-[11px] text-gray-400">
+        <div className="text-[11px] text-slate-400">
           {dirty ? <span className="text-amber-600 font-semibold">Unsaved changes</span> : <span className="inline-flex items-center gap-1"><Eye className="h-3 w-3" /> Up to date</span>}
         </div>
         <div className="flex gap-2">
@@ -565,8 +565,8 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-gray-900">New custom adaptor</h3>
-          <button onClick={onClose} className="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+          <h3 className="text-base font-semibold text-slate-900">New custom adaptor</h3>
+          <button onClick={onClose} className="p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -604,7 +604,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
               onChange={(e) => { setSlugDirty(true); setSlug(e.target.value.toLowerCase()); }}
               placeholder="e.g. myfactory"
             />
-            <p className="text-[11px] text-gray-400 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               Used as the adaptor id <span className="font-mono">custom:{displaySlug || '…'}</span>.
             </p>
           </div>
@@ -615,7 +615,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
             </div>
           )}
 
-          <div className="flex gap-2 justify-end pt-2 border-t border-gray-100">
+          <div className="flex gap-2 justify-end pt-2 border-t border-slate-100">
             <Button type="button" variant="secondary" onClick={onClose}>
               <Trash2 className="h-4 w-4" />
               Cancel

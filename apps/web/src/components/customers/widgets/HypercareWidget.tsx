@@ -15,7 +15,7 @@ export function HypercareWidget({ data }: { data: HypercareData }) {
           testid="widget-hypercare-incidents"
         />
         <div data-testid="widget-hypercare-p1">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             P1 count
           </div>
           <Chip tone={data.p1Count > 0 ? 'red' : 'green'}>

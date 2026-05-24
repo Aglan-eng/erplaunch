@@ -123,7 +123,7 @@ export function HealthDashboard() {
           <EmptyState message="No red customers — your portfolio is healthy." testid="health-redlist-empty" />
         ) : (
           <table className="w-full text-sm" data-testid="health-redlist-table">
-            <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="text-left py-1.5 font-semibold">Customer</th>
                 <th className="text-left py-1.5 font-semibold">CSM</th>
@@ -131,11 +131,11 @@ export function HealthDashboard() {
                 <th className="text-right py-1.5 font-semibold">Last activity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {data.redCustomers.map((row) => (
                 <tr
                   key={row.customerId}
-                  className="hover:bg-gray-50"
+                  className="hover:bg-slate-50"
                   data-testid={`health-redlist-row-${row.customerId}`}
                 >
                   <td className="py-1.5">
@@ -143,7 +143,7 @@ export function HealthDashboard() {
                       {row.customerName}
                     </Link>
                   </td>
-                  <td className="py-1.5 text-gray-700">{row.csmName ?? '—'}</td>
+                  <td className="py-1.5 text-slate-700">{row.csmName ?? '—'}</td>
                   <td
                     className={cn(
                       'py-1.5 text-right font-semibold tabular-nums',
@@ -152,7 +152,7 @@ export function HealthDashboard() {
                   >
                     {row.healthScore}
                   </td>
-                  <td className="py-1.5 text-right text-gray-600 tabular-nums">
+                  <td className="py-1.5 text-right text-slate-600 tabular-nums">
                     {row.lastActivityDaysAgo}d ago
                   </td>
                 </tr>

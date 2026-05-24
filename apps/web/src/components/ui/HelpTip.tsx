@@ -41,7 +41,7 @@ export function HelpTip({ title, body, bullets, note, size = 'sm', className }: 
         onMouseLeave={() => setOpen(false)}
         className={cn(
           'rounded-full transition-colors',
-          size === 'sm' ? 'p-0.5 text-gray-350 hover:text-brand-500' : 'p-1 text-gray-400 hover:text-brand-600',
+          size === 'sm' ? 'p-0.5 text-slate-350 hover:text-brand-500' : 'p-1 text-slate-400 hover:text-brand-600',
         )}
         aria-label="Help"
       >
@@ -52,14 +52,14 @@ export function HelpTip({ title, body, bullets, note, size = 'sm', className }: 
         <div
           onMouseEnter={() => setOpen(true)}
           onMouseLeave={() => setOpen(false)}
-          className="absolute left-6 top-0 z-50 w-72 rounded-xl bg-white border border-gray-200 shadow-xl p-4 space-y-2 animate-in fade-in slide-in-from-left-1 duration-150"
+          className="absolute left-6 top-0 z-50 w-72 rounded-xl bg-white border border-slate-200 shadow-xl p-4 space-y-2 animate-in fade-in slide-in-from-left-1 duration-150"
         >
-          <p className="text-xs font-bold text-gray-900">{title}</p>
-          <p className="text-xs text-gray-600 leading-relaxed">{body}</p>
+          <p className="text-xs font-bold text-slate-900">{title}</p>
+          <p className="text-xs text-slate-600 leading-relaxed">{body}</p>
           {bullets && bullets.length > 0 && (
             <ul className="space-y-1">
               {bullets.map((b, i) => (
-                <li key={i} className="flex items-start gap-1.5 text-xs text-gray-600">
+                <li key={i} className="flex items-start gap-1.5 text-xs text-slate-600">
                   <span className="text-brand-400 font-bold mt-px">·</span>
                   <span>{b}</span>
                 </li>

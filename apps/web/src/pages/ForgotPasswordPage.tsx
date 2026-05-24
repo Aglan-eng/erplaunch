@@ -60,12 +60,12 @@ export function ForgotPasswordPage() {
                 <Mail className="h-5 w-5 text-green-600" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-gray-900">Check your inbox</h2>
-                <p className="mt-1 text-sm text-gray-500 leading-relaxed">
-                  If <span className="font-medium text-gray-700">{email}</span> is on file, a password reset link is on its way. The link expires in 60 minutes.
+                <h2 className="text-base font-semibold text-slate-900">Check your inbox</h2>
+                <p className="mt-1 text-sm text-slate-500 leading-relaxed">
+                  If <span className="font-medium text-slate-700">{email}</span> is on file, a password reset link is on its way. The link expires in 60 minutes.
                 </p>
               </div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-slate-400">
                 Didn't receive it? Check your spam folder, or try again in a minute.
               </p>
               <Link to="/login" className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 font-medium">
@@ -91,7 +91,7 @@ export function ForgotPasswordPage() {
                 Send reset link
               </Button>
               <div className="text-center">
-                <Link to="/login" className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700">
+                <Link to="/login" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-700">
                   <ArrowLeft className="h-3 w-3" />
                   Back to sign in
                 </Link>

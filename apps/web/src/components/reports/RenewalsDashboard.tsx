@@ -126,7 +126,7 @@ export function RenewalsDashboard() {
           <EmptyState message="No upcoming renewals." testid="renewals-list-empty" />
         ) : (
           <table className="w-full text-sm" data-testid="renewals-list-table">
-            <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="text-left py-1.5 font-semibold">Customer</th>
                 <th className="text-left py-1.5 font-semibold">CSM</th>
@@ -136,11 +136,11 @@ export function RenewalsDashboard() {
                 <th className="text-right py-1.5 font-semibold">ARR</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {data.next90Days.map((row) => (
                 <tr
                   key={row.customerId}
-                  className="hover:bg-gray-50"
+                  className="hover:bg-slate-50"
                   data-testid={`renewals-list-row-${row.customerId}`}
                 >
                   <td className="py-1.5">
@@ -148,7 +148,7 @@ export function RenewalsDashboard() {
                       {row.customerName}
                     </Link>
                   </td>
-                  <td className="py-1.5 text-gray-700">{row.csmName ?? '—'}</td>
+                  <td className="py-1.5 text-slate-700">{row.csmName ?? '—'}</td>
                   <td className="py-1.5">
                     <span
                       className={cn(
@@ -161,7 +161,7 @@ export function RenewalsDashboard() {
                     </span>
                   </td>
                   <td className="py-1.5 text-right tabular-nums">{formatDate(row.renewalDueDate)}</td>
-                  <td className="py-1.5 text-right text-gray-700 tabular-nums">{row.daysUntilDue}</td>
+                  <td className="py-1.5 text-right text-slate-700 tabular-nums">{row.daysUntilDue}</td>
                   <td className="py-1.5 text-right font-semibold tabular-nums">
                     {formatArr(row.arr)}
                   </td>

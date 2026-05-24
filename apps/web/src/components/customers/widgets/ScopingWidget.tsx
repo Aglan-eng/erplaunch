@@ -15,7 +15,7 @@ export function ScopingWidget({ data }: { data: ScopingData }) {
           testid="widget-scoping-decisions"
         />
         <div>
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Scope sign-off
           </div>
           {data.pendingScopeSignoff ? (

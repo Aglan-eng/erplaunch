@@ -9,7 +9,7 @@ export function WonWidget({ data }: { data: WonData }) {
     <div className="space-y-3" data-testid="widget-won">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             SOW
           </div>
           {data.sowGeneratedAt ? (
@@ -23,7 +23,7 @@ export function WonWidget({ data }: { data: WonData }) {
           )}
         </div>
         <div>
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Kickoff
           </div>
           {data.kickoffScheduled ? (
@@ -37,7 +37,7 @@ export function WonWidget({ data }: { data: WonData }) {
           )}
         </div>
       </div>
-      <p className="text-[11px] text-gray-500">
+      <p className="text-[11px] text-slate-500">
         Tip: lock in a kickoff meeting to move into Discovery.
       </p>
     </div>

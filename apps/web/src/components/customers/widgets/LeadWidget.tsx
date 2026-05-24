@@ -24,7 +24,7 @@ export function LeadWidget({ data }: { data: LeadData }) {
         />
       </div>
       <ProgressBar pct={pct} tone={overdue ? 'red' : 'brand'} testid="widget-lead-progress" />
-      <p className="text-[11px] text-gray-500">
+      <p className="text-[11px] text-slate-500">
         Tip: qualify or disqualify so this customer doesn't stall in the pipeline.
       </p>
     </div>

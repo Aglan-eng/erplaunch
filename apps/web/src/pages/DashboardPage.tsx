@@ -118,8 +118,8 @@ export function DashboardPage() {
   return (
       <main className="px-6 lg:px-8 py-8" data-testid="dashboard-page">
         <header className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Dashboard</h1>
+          <p className="text-sm text-slate-500 mt-0.5">
             Firm-wide health and the work that needs you today.
           </p>
         </header>
@@ -259,7 +259,7 @@ export function DashboardPage() {
                     </Pie>
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="flex items-center gap-3 text-[10px] text-gray-600">
+                <div className="flex items-center gap-3 text-[10px] text-slate-600">
                   <span className="inline-flex items-center gap-1">
                     <span className="h-2 w-2 rounded-full" style={{ background: CHART_COLORS.red }} />
                     Red {health.data.distribution.red}
@@ -286,7 +286,7 @@ export function DashboardPage() {
             ) : forYouCount === 0 ? (
               <EmptyChart label="Nothing for you right now — 🎉" />
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-slate-100">
                 {attentionItems.map((it) => (
                   <li
                     key={it.id}
@@ -294,8 +294,8 @@ export function DashboardPage() {
                     data-testid={`dash-attention-row-${it.id}`}
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">{it.customerName}</p>
-                      <p className="text-[11px] text-gray-500 truncate">{it.summary}</p>
+                      <p className="text-sm font-medium text-slate-900 truncate">{it.customerName}</p>
+                      <p className="text-[11px] text-slate-500 truncate">{it.summary}</p>
                     </div>
                     <Link
                       to={`/customers/${it.customerId}`}
@@ -315,14 +315,14 @@ export function DashboardPage() {
             ) : (util.data?.byUser ?? []).length === 0 ? (
               <EmptyChart label="No owners assigned yet." />
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-slate-100">
                 {utilRows.map((u) => (
                   <li
                     key={u.userId}
                     className="py-2 flex items-center justify-between gap-2"
                     data-testid={`dash-util-row-${u.userId}`}
                   >
-                    <span className="text-sm text-gray-900 truncate">{u.userName}</span>
+                    <span className="text-sm text-slate-900 truncate">{u.userName}</span>
                     <span
                       className={cn(
                         'text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full',
@@ -373,7 +373,7 @@ function DashboardCard({ title, children, link, testid }: DashboardCardProps) {
   return (
     <div
       className={cn(
-        'bg-white border border-gray-200 rounded-xl p-5 shadow-sm transition-shadow',
+        'bg-white border border-slate-200 rounded-xl p-5 shadow-sm transition-shadow',
         clickable && 'cursor-pointer hover:shadow-md hover:border-brand-200',
       )}
       data-testid={testid}
@@ -390,7 +390,7 @@ function DashboardCard({ title, children, link, testid }: DashboardCardProps) {
       }}
     >
       <header className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
         {link && (
           <Link
             to={link}
@@ -423,13 +423,13 @@ interface KpiCardProps {
 
 function KpiCard({ label, value, icon: Icon, tone, testid, link }: KpiCardProps) {
   const ring = {
-    brand: 'border-gray-200',
+    brand: 'border-slate-200',
     green: 'border-emerald-200',
     yellow: 'border-amber-200',
     red: 'border-rose-200',
   }[tone];
   const valTone = {
-    brand: 'text-gray-900',
+    brand: 'text-slate-900',
     green: 'text-emerald-700',
     yellow: 'text-amber-700',
     red: 'text-rose-700',
@@ -444,10 +444,10 @@ function KpiCard({ label, value, icon: Icon, tone, testid, link }: KpiCardProps)
   const body = (
     <>
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
           {label}
         </span>
-        <Icon className="h-3.5 w-3.5 text-gray-400" />
+        <Icon className="h-3.5 w-3.5 text-slate-400" />
       </div>
       <div className={cn('text-2xl font-bold tabular-nums', valTone)}>{value}</div>
     </>
@@ -469,7 +469,7 @@ function KpiCard({ label, value, icon: Icon, tone, testid, link }: KpiCardProps)
 function SkeletonChart() {
   return (
     <div
-      className="h-44 rounded-md bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100 animate-pulse"
+      className="h-44 rounded-md bg-gradient-to-r from-slate-100 via-gray-50 to-slate-100 animate-pulse"
       data-testid="dash-skeleton-chart"
     />
   );
@@ -479,7 +479,7 @@ function SkeletonRows() {
   return (
     <div className="space-y-2" data-testid="dash-skeleton-rows">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-8 rounded-md bg-gray-100 animate-pulse" />
+        <div key={i} className="h-8 rounded-md bg-slate-100 animate-pulse" />
       ))}
     </div>
   );
@@ -488,10 +488,10 @@ function SkeletonRows() {
 function EmptyChart({ label }: { label: string }) {
   return (
     <div
-      className="h-44 flex items-center justify-center text-xs text-gray-500"
+      className="h-44 flex items-center justify-center text-xs text-slate-500"
       data-testid="dash-empty-chart"
     >
-      <ActivityIcon className="h-4 w-4 mr-1.5 text-gray-300" />
+      <ActivityIcon className="h-4 w-4 mr-1.5 text-slate-300" />
       {label}
     </div>
   );

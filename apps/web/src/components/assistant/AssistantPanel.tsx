@@ -248,19 +248,19 @@ function AssistantPanel() {
       aria-label="ERPLaunch AI assistant"
       data-testid="assistant-panel"
       data-customer-id={customerId ?? ''}
-      className="fixed inset-y-0 right-0 z-40 w-full sm:w-[420px] bg-white border-l border-gray-200 shadow-xl flex flex-col"
+      className="fixed inset-y-0 right-0 z-40 w-full sm:w-[420px] bg-white border-l border-slate-200 shadow-xl flex flex-col"
     >
       {/* ── Header ───────────────────────────────────────────────── */}
-      <header className="flex items-start justify-between gap-2 px-4 py-3 border-b border-gray-100">
+      <header className="flex items-start justify-between gap-2 px-4 py-3 border-b border-slate-100">
         <div className="flex items-center gap-2 min-w-0">
           <div className="h-7 w-7 rounded-md bg-brand-50 text-brand-700 flex items-center justify-center flex-shrink-0">
             <Bot className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-gray-900">Assistant</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Assistant</h2>
             <p
               data-testid="assistant-context-line"
-              className="text-[10px] text-gray-500 truncate"
+              className="text-[10px] text-slate-500 truncate"
             >
               {contextLine}
             </p>
@@ -271,7 +271,7 @@ function AssistantPanel() {
           onClick={() => setOpen(false)}
           data-testid="assistant-close"
           aria-label="Close assistant"
-          className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
+          className="text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded p-1 transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
@@ -281,18 +281,18 @@ function AssistantPanel() {
       <div
         ref={scrollRef}
         data-testid="assistant-transcript"
-        className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50"
+        className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-slate-50"
       >
         {messages.length === 0 && (
           <div
-            className="rounded-xl border border-dashed border-gray-200 bg-white p-4 text-center"
+            className="rounded-xl border border-dashed border-slate-200 bg-white p-4 text-center"
             data-testid="assistant-empty"
           >
             <Bot className="h-5 w-5 text-brand-600 mx-auto mb-2" />
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-slate-900">
               Ask me anything about {customerId ? 'this customer' : 'your firm'}.
             </p>
-            <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
               Try "what's blocking this project?", "summarise this customer", or
               "which documents do I still need?"
             </p>
@@ -302,7 +302,7 @@ function AssistantPanel() {
           <MessageBubble key={m.id} message={m} onAction={onActionClick} />
         ))}
         {sending && (
-          <div className="flex items-center gap-2 text-xs text-gray-500" data-testid="assistant-sending">
+          <div className="flex items-center gap-2 text-xs text-slate-500" data-testid="assistant-sending">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             Thinking…
           </div>
@@ -310,7 +310,7 @@ function AssistantPanel() {
       </div>
 
       {/* ── Composer ─────────────────────────────────────────────── */}
-      <div className="border-t border-gray-100 p-3">
+      <div className="border-t border-slate-100 p-3">
         {error && (
           <p className="text-xs text-rose-600 mb-2" data-testid="assistant-error">
             {error}
@@ -329,7 +329,7 @@ function AssistantPanel() {
             placeholder={customerId ? 'Ask about this customer…' : 'Ask about your firm…'}
             rows={2}
             data-testid="assistant-input"
-            className="flex-1 resize-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="flex-1 resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
           />
           <button
             type="button"
@@ -342,7 +342,7 @@ function AssistantPanel() {
             Send
           </button>
         </div>
-        <p className="mt-2 text-[10px] text-gray-400">
+        <p className="mt-2 text-[10px] text-slate-400">
           Advisory only — the assistant suggests; you click to act.
         </p>
       </div>
@@ -368,7 +368,7 @@ function MessageBubble({
           'max-w-[85%] rounded-xl px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed',
           isUser
             ? 'bg-brand-600 text-white rounded-br-sm'
-            : 'bg-white border border-gray-200 text-gray-900 rounded-bl-sm shadow-sm',
+            : 'bg-white border border-slate-200 text-slate-900 rounded-bl-sm shadow-sm',
         )}
       >
         {message.content}
@@ -394,7 +394,7 @@ function MessageBubble({
               <span
                 key={`${a.label}-${i}`}
                 data-testid={`assistant-action-${i}`}
-                className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-600"
+                className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600"
               >
                 {a.label}
               </span>

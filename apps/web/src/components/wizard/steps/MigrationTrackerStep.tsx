@@ -32,13 +32,13 @@ const DEFAULT_OBJECTS = [
 
 function getStatusColor(status: string): { label: string; color: string } {
   const map: Record<string, { label: string; color: string }> = {
-    NOT_STARTED: { label: 'Not Started', color: 'bg-gray-100 text-gray-700' },
+    NOT_STARTED: { label: 'Not Started', color: 'bg-slate-100 text-slate-700' },
     IN_PROGRESS: { label: 'In Progress', color: 'bg-blue-100 text-blue-700' },
     READY: { label: 'Ready', color: 'bg-amber-100 text-amber-700' },
     LOADED: { label: 'Loaded', color: 'bg-violet-100 text-violet-700' },
     VERIFIED: { label: 'Verified', color: 'bg-green-100 text-green-700' },
   };
-  return map[status] ?? { label: status, color: 'bg-gray-100 text-gray-700' };
+  return map[status] ?? { label: status, color: 'bg-slate-100 text-slate-700' };
 }
 
 function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementType; title: string; subtitle?: string }) {
@@ -48,8 +48,8 @@ function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementTy
         <Icon className="h-4.5 w-4.5 text-brand-600" />
       </div>
       <div>
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
       </div>
     </div>
   );
@@ -107,32 +107,32 @@ function AddMigrationItemForm({
           placeholder="Object name *"
           value={form.objectName}
           onChange={(e) => setForm((f) => ({ ...f, objectName: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <input
           placeholder="Source system"
           value={form.source}
           onChange={(e) => setForm((f) => ({ ...f, source: e.target.value }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <input
           placeholder="Record count"
           type="number"
           value={form.recordCount}
           onChange={(e) => setForm((f) => ({ ...f, recordCount: e.target.value }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <input
           placeholder="Owner"
           value={form.owner}
           onChange={(e) => setForm((f) => ({ ...f, owner: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <textarea
           placeholder="Notes"
           value={form.notes}
           onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
           rows={2}
         />
       </div>
@@ -142,7 +142,7 @@ function AddMigrationItemForm({
             setOpen(false);
             setForm({ objectName: '', source: '', recordCount: '', owner: '', notes: '' });
           }}
-          className="flex-1 rounded-xl border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+          className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
         >
           Cancel
         </button>
@@ -186,17 +186,17 @@ function MigrationItemRow({
   const statusInfo = getStatusColor(item.status);
 
   return (
-    <div className="grid grid-cols-7 gap-3 items-center bg-white border-b border-gray-100 p-4 hover:bg-gray-50/50">
+    <div className="grid grid-cols-7 gap-3 items-center bg-white border-b border-slate-100 p-4 hover:bg-slate-50/50">
       <div>
-        <p className="text-sm font-semibold text-gray-900">{item.objectName}</p>
-        {item.source && <p className="text-xs text-gray-500 mt-0.5">{item.source}</p>}
+        <p className="text-sm font-semibold text-slate-900">{item.objectName}</p>
+        {item.source && <p className="text-xs text-slate-500 mt-0.5">{item.source}</p>}
       </div>
 
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-slate-600">
         {item.recordCount ? `${item.recordCount.toLocaleString()}` : '—'}
       </div>
 
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-slate-600">
         {item.owner ?? '—'}
       </div>
 
@@ -220,7 +220,7 @@ function MigrationItemRow({
       </div>
 
       {item.notes && (
-        <div className="text-xs text-gray-600 line-clamp-2" title={item.notes}>
+        <div className="text-xs text-slate-600 line-clamp-2" title={item.notes}>
           {item.notes}
         </div>
       )}
@@ -230,7 +230,7 @@ function MigrationItemRow({
       <button
         onClick={() => deleteMutation.mutate()}
         disabled={deleteMutation.isPending}
-        className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors disabled:opacity-50 justify-self-end"
+        className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors disabled:opacity-50 justify-self-end"
       >
         {deleteMutation.isPending ? <Loader className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
       </button>
@@ -275,18 +275,18 @@ export function MigrationTrackerStep({ engagementId }: { engagementId: string })
 
       {/* ── Page title ──────────────────────────────────────────────────────── */}
       <div>
-        <h2 className="text-xl font-black text-gray-900">Migration Tracker</h2>
-        <p className="text-sm text-gray-500 mt-1">Track migration progress through the pipeline: Not Started → In Progress → Ready → Loaded → Verified.</p>
+        <h2 className="text-xl font-black text-slate-900">Migration Tracker</h2>
+        <p className="text-sm text-slate-500 mt-1">Track migration progress through the pipeline: Not Started → In Progress → Ready → Loaded → Verified.</p>
       </div>
 
       {/* ── Progress bar ──────────────────────────────────────────────────────── */}
       {totalCount > 0 && (
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm font-semibold text-gray-900">Overall Progress</p>
-            <span className="text-sm font-bold text-gray-700">{verifiedCount} of {totalCount} Verified</span>
+            <p className="text-sm font-semibold text-slate-900">Overall Progress</p>
+            <span className="text-sm font-bold text-slate-700">{verifiedCount} of {totalCount} Verified</span>
           </div>
-          <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+          <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
             <div
               className="bg-green-500 h-full transition-all duration-300"
               style={{ width: `${(verifiedCount / totalCount) * 100}%` }}
@@ -296,7 +296,7 @@ export function MigrationTrackerStep({ engagementId }: { engagementId: string })
       )}
 
       {/* ── Add Object Form ───────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={Plus} title="Add Object" subtitle="Add a new object to the migration plan." />
         <AddMigrationItemForm engagementId={engagementId} onAdded={() => refetch()} />
       </div>
@@ -307,7 +307,7 @@ export function MigrationTrackerStep({ engagementId }: { engagementId: string })
           <button
             onClick={() => addDefaultsMutation.mutate()}
             disabled={addDefaultsMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 px-5 py-2.5 text-sm font-semibold hover:bg-gray-100 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-100 disabled:opacity-50 transition-colors"
           >
             {addDefaultsMutation.isPending ? <Loader className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
             Add Common NetSuite Objects
@@ -317,18 +317,18 @@ export function MigrationTrackerStep({ engagementId }: { engagementId: string })
 
       {/* ── Migration Items Table ────────────────────────────────────────────── */}
       {items.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 p-12 shadow-sm text-center">
-          <p className="text-sm text-gray-500">No objects added yet. Add objects to build your migration plan.</p>
+        <div className="bg-white rounded-2xl border border-slate-100 p-12 shadow-sm text-center">
+          <p className="text-sm text-slate-500">No objects added yet. Add objects to build your migration plan.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
           {/* Table header */}
-          <div className="grid grid-cols-7 gap-3 items-center bg-gray-50 border-b border-gray-100 p-4">
-            <p className="text-xs font-bold text-gray-600 uppercase">Object</p>
-            <p className="text-xs font-bold text-gray-600 uppercase">Records</p>
-            <p className="text-xs font-bold text-gray-600 uppercase">Owner</p>
-            <p className="text-xs font-bold text-gray-600 uppercase">Status</p>
-            <p className="text-xs font-bold text-gray-600 uppercase">Notes</p>
+          <div className="grid grid-cols-7 gap-3 items-center bg-slate-50 border-b border-slate-100 p-4">
+            <p className="text-xs font-bold text-slate-600 uppercase">Object</p>
+            <p className="text-xs font-bold text-slate-600 uppercase">Records</p>
+            <p className="text-xs font-bold text-slate-600 uppercase">Owner</p>
+            <p className="text-xs font-bold text-slate-600 uppercase">Status</p>
+            <p className="text-xs font-bold text-slate-600 uppercase">Notes</p>
             <p />
             <p />
           </div>

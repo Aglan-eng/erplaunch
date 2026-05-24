@@ -43,12 +43,12 @@ interface SectionProps {
 export function ReportSection({ title, subtitle, children, testid, className }: SectionProps) {
   return (
     <section
-      className={cn('bg-white border border-gray-200 rounded-xl p-5', className)}
+      className={cn('bg-white border border-slate-200 rounded-xl p-5', className)}
       data-testid={testid}
     >
       <header className="mb-3">
-        <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
       </header>
       {children}
     </section>
@@ -72,7 +72,7 @@ export function Callout({ label, value, tone = 'neutral', testid }: CalloutProps
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
           : tone === 'brand'
             ? 'bg-brand-50 text-brand-700 border-brand-200'
-            : 'bg-gray-50 text-gray-700 border-gray-200';
+            : 'bg-slate-50 text-slate-700 border-slate-200';
   return (
     <div
       className={cn('rounded-lg border px-4 py-3', toneClasses)}
@@ -87,7 +87,7 @@ export function Callout({ label, value, tone = 'neutral', testid }: CalloutProps
 export function EmptyState({ message, testid }: { message: string; testid?: string }) {
   return (
     <div
-      className="text-sm text-gray-500 italic py-8 text-center"
+      className="text-sm text-slate-500 italic py-8 text-center"
       data-testid={testid}
     >
       {message}

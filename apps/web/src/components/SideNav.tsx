@@ -390,7 +390,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [drawerOpen]);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex" data-testid="app-shell">
+    <div className="min-h-screen bg-slate-50 flex" data-testid="app-shell">
       <OnboardingTour forceShow={forceTour} />
 
       {/* ── Desktop in-flow sidebar (lg and up) ──────────────────── */}
@@ -476,7 +476,7 @@ function ContentLoader() {
     <div className="flex-1 flex items-center justify-center py-24">
       <div className="text-center">
         <div className="animate-spin h-7 w-7 border-2 border-brand-600 border-t-transparent rounded-full mx-auto" />
-        <p className="text-sm text-gray-400 mt-3">Loading…</p>
+        <p className="text-sm text-slate-400 mt-3">Loading…</p>
       </div>
     </div>
   );

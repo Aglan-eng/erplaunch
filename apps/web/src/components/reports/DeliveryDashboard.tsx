@@ -88,7 +88,7 @@ export function DeliveryDashboard() {
           <EmptyState message="No projects are slipping right now — 🎉" testid="delivery-slipping-empty" />
         ) : (
           <table className="w-full text-sm" data-testid="delivery-slipping-table">
-            <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="text-left py-1.5 font-semibold">Customer</th>
                 <th className="text-left py-1.5 font-semibold">Stage</th>
@@ -96,11 +96,11 @@ export function DeliveryDashboard() {
                 <th className="text-right py-1.5 font-semibold">Days overdue</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {data.slippingList.map((row) => (
                 <tr
                   key={row.customerId}
-                  className="hover:bg-gray-50"
+                  className="hover:bg-slate-50"
                   data-testid={`delivery-slipping-row-${row.customerId}`}
                 >
                   <td className="py-1.5">
@@ -108,8 +108,8 @@ export function DeliveryDashboard() {
                       {row.customerName}
                     </Link>
                   </td>
-                  <td className="py-1.5 text-gray-700">{stageLabel(row.stage)}</td>
-                  <td className="py-1.5 text-gray-700">{row.projectLeadName ?? '—'}</td>
+                  <td className="py-1.5 text-slate-700">{stageLabel(row.stage)}</td>
+                  <td className="py-1.5 text-slate-700">{row.projectLeadName ?? '—'}</td>
                   <td
                     className={cn(
                       'py-1.5 text-right font-semibold tabular-nums',
@@ -134,7 +134,7 @@ export function DeliveryDashboard() {
                 className="flex items-center justify-between text-sm"
                 data-testid={`delivery-blockers-row-${b.stage}`}
               >
-                <span className="text-gray-700">{stageLabel(b.stage)}</span>
+                <span className="text-slate-700">{stageLabel(b.stage)}</span>
                 <span
                   className={cn(
                     'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums',
@@ -177,7 +177,7 @@ export function DeliveryDashboard() {
                     >
                       {row.customerName}
                     </Link>
-                    <span className="text-xs text-gray-500 tabular-nums">
+                    <span className="text-xs text-slate-500 tabular-nums">
                       {formatDate(row.estimatedGoLiveDate)} · {weeks} wk
                     </span>
                   </li>

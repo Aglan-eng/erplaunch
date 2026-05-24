@@ -51,15 +51,15 @@ export function PortalDecisionSignoffs({
 
   return (
     <div
-      className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+      className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
       data-testid="portal-decision-signoffs"
     >
-      <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
+      <div className="px-6 py-4 border-b border-slate-50 flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg bg-violet-50 flex items-center justify-center text-violet-600 flex-shrink-0">
           <FileSignature className="h-4 w-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-sm font-bold text-gray-900">Decisions for sign-off</h2>
+          <h2 className="text-sm font-bold text-slate-900">Decisions for sign-off</h2>
         </div>
         <span
           className="text-[10px] font-bold bg-violet-100 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-full"
@@ -69,7 +69,7 @@ export function PortalDecisionSignoffs({
         </span>
       </div>
       <div className="p-6">
-        <p className="text-xs text-gray-400 mb-4 bg-violet-50/40 rounded-lg px-3 py-2 border border-violet-100/70">
+        <p className="text-xs text-slate-400 mb-4 bg-violet-50/40 rounded-lg px-3 py-2 border border-violet-100/70">
           Your consultant has flagged these decisions for your sign-off. You can sign (agree) or
           decline (disagree). Both responses are valid — declining records that you do not agree
           with the proposed decision.
@@ -108,19 +108,19 @@ function DecisionCard({ token, decision }: { token: string; decision: PortalDeci
     <div
       className={cn(
         'rounded-xl border bg-white p-4 transition-colors',
-        submitted ? 'border-amber-200 bg-amber-50/30' : 'border-gray-100',
+        submitted ? 'border-amber-200 bg-amber-50/30' : 'border-slate-100',
       )}
       data-testid={`portal-decision-${decision.id}`}
     >
       <div className="flex items-start gap-2 mb-2">
         <FileSignature className="h-4 w-4 text-violet-500 flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-gray-900">{decision.title}</p>
+          <p className="text-sm font-semibold text-slate-900">{decision.title}</p>
           {decision.description && (
-            <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{decision.description}</p>
+            <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{decision.description}</p>
           )}
           {decision.rationale && (
-            <p className="text-[11px] text-gray-400 italic mt-1">{decision.rationale}</p>
+            <p className="text-[11px] text-slate-400 italic mt-1">{decision.rationale}</p>
           )}
         </div>
       </div>
@@ -137,7 +137,7 @@ function DecisionCard({ token, decision }: { token: string; decision: PortalDeci
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             rows={2}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/50 mt-3 mb-2"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/50 mt-3 mb-2"
           />
           <div className="flex items-center gap-2">
             <button

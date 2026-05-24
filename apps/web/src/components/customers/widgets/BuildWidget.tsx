@@ -18,7 +18,7 @@ export function BuildWidget({
     <div className="space-y-3" data-testid="widget-build">
       <div className="grid grid-cols-3 gap-4">
         <div data-testid="widget-build-blockers">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Blockers
           </div>
           <Chip tone={data.openBlockerCount > 0 ? 'red' : 'green'}>
@@ -26,7 +26,7 @@ export function BuildWidget({
           </Chip>
         </div>
         <div data-testid="widget-build-decisions">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Decisions
           </div>
           <Chip tone={data.openDecisionCount > 0 ? 'yellow' : 'green'}>

@@ -18,7 +18,7 @@ export function RenewalDueWidget({
     <div className="space-y-3" data-testid="widget-renewal-due">
       <div className="grid grid-cols-3 gap-4 items-end">
         <div data-testid="widget-renewaldue-countdown">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Renews in
           </div>
           <div
@@ -40,7 +40,7 @@ export function RenewalDueWidget({
           testid="widget-renewaldue-arr"
         />
         <div data-testid="widget-renewaldue-health">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Health
           </div>
           <Chip

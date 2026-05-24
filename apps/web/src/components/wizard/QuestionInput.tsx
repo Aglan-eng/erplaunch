@@ -25,7 +25,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
               className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
                 selected
                   ? 'bg-brand-600 border-brand-600 text-white'
-                  : 'bg-white border-gray-200 text-gray-700 hover:border-brand-300 hover:bg-brand-50'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
               }`}
             >
               {opt}
@@ -49,7 +49,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
               className={`px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors ${
                 selected
                   ? 'bg-brand-600 border-brand-600 text-white'
-                  : 'bg-white border-gray-200 text-gray-700 hover:border-brand-300 hover:bg-brand-50'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
               }`}
             >
               {opt.label}
@@ -80,7 +80,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
               className={`px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors ${
                 isSelected
                   ? 'bg-brand-600 border-brand-600 text-white'
-                  : 'bg-white border-gray-200 text-gray-700 hover:border-brand-300 hover:bg-brand-50'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
               }`}
             >
               {opt.label}
@@ -97,7 +97,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
         type="number"
         value={value !== undefined && value !== null ? String(value) : ''}
         onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
-        className="mt-1 w-40 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+        className="mt-1 w-40 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
       />
     );
   }
@@ -108,7 +108,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
         type="date"
         value={typeof value === 'string' ? value : ''}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+        className="mt-1 w-48 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
       />
     );
   }
@@ -123,7 +123,7 @@ export function QuestionInput({ question, value, onChange }: QuestionInputProps)
       value={typeof value === 'string' ? value : ''}
       onChange={(e) => onChange(e.target.value)}
       rows={3}
-      className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
+      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
     />
   );
 }

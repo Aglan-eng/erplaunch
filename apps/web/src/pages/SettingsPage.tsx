@@ -66,14 +66,14 @@ export function SettingsPage() {
   return (
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="settings-page">
         <header className="mb-4">
-          <h1 className="text-xl font-bold text-gray-900">Settings</h1>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <h1 className="text-xl font-bold text-slate-900">Settings</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
             Firm branding, ERP adaptors, and email-domain configuration.
           </p>
         </header>
 
         <nav
-          className="flex items-center gap-1 border-b border-gray-200 mb-4 overflow-x-auto"
+          className="flex items-center gap-1 border-b border-slate-200 mb-4 overflow-x-auto"
           aria-label="Settings tabs"
           data-testid="settings-tabs"
         >
@@ -91,7 +91,7 @@ export function SettingsPage() {
                   '-mb-px inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 whitespace-nowrap transition-colors',
                   active
                     ? 'text-brand-700 border-brand-500'
-                    : 'text-gray-500 border-transparent hover:text-gray-900',
+                    : 'text-slate-500 border-transparent hover:text-slate-900',
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -122,16 +122,16 @@ export function SettingsPage() {
 function BrandPackTab() {
   return (
     <div
-      className="bg-white border border-gray-200 rounded-xl p-5 max-w-3xl"
+      className="bg-white border border-slate-200 rounded-xl p-5 max-w-3xl"
       data-testid="settings-tab-body-brand-pack"
     >
-      <h2 className="text-base font-semibold text-gray-900">Brand Pack</h2>
-      <p className="text-sm text-gray-600 mt-1">
+      <h2 className="text-base font-semibold text-slate-900">Brand Pack</h2>
+      <p className="text-sm text-slate-600 mt-1">
         Tagline, why-us, methodology, industry verticals, voice guide, theme tokens.
         Edit individually or paste a 12-section markdown pack to populate everything at
         once.
       </p>
-      <p className="text-xs text-gray-500 mt-2">
+      <p className="text-xs text-slate-500 mt-2">
         See the worked example at{' '}
         <a
           href="https://github.com/Aglan-eng/erplaunch/blob/main/XELERATE_BRAND_PACK.md"
@@ -248,10 +248,10 @@ function FirmTab() {
       data-testid="settings-tab-body-firm"
     >
       <section className="lg:col-span-2 space-y-6">
-        <div className="bg-white rounded-2xl border border-gray-200 p-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6">
           <div className="mb-5">
-            <h2 className="text-base font-semibold text-gray-900">Branding</h2>
-            <p className="text-sm text-gray-500 mt-1">
+            <h2 className="text-base font-semibold text-slate-900">Branding</h2>
+            <p className="text-sm text-slate-500 mt-1">
               Your clients see this on their portal, not ours. Keep it brief.
             </p>
           </div>
@@ -264,7 +264,7 @@ function FirmTab() {
                 onChange={(e) => setForm({ ...form, displayName: e.target.value })}
                 placeholder="Acme Advisory"
                 maxLength={100}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
               />
             </Field>
 
@@ -274,7 +274,7 @@ function FirmTab() {
                 value={form.logoUrl}
                 onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
                 placeholder="https://cdn.example.com/logo.png"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
               />
             </Field>
 
@@ -299,12 +299,12 @@ function FirmTab() {
                 value={form.supportEmail}
                 onChange={(e) => setForm({ ...form, supportEmail: e.target.value })}
                 placeholder="support@acme.example"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
               />
             </Field>
 
-            <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-              <p className="text-xs text-gray-500">
+            <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+              <p className="text-xs text-slate-500">
                 {error && <span className="text-rose-600">{error}</span>}
                 {!error && savedAt && <>Saved at {savedAt}</>}
               </p>
@@ -337,11 +337,11 @@ function FirmTab() {
       </section>
 
       <aside className="lg:col-span-1">
-        <div className="bg-white rounded-2xl border border-gray-200 p-5 sticky top-20">
-          <h3 className="text-xs font-semibold text-gray-500 tracking-wide uppercase mb-1">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sticky top-20">
+          <h3 className="text-xs font-semibold text-slate-500 tracking-wide uppercase mb-1">
             Portal preview
           </h3>
-          <p className="text-[11px] text-gray-400 mb-3">
+          <p className="text-[11px] text-slate-400 mb-3">
             This is what your client sees when they sign in.
           </p>
           <PortalPreviewPanel
@@ -368,9 +368,9 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+      <label className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
       {children}
-      {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
+      {hint && <p className="text-xs text-slate-400 mt-1">{hint}</p>}
     </div>
   );
 }
@@ -382,7 +382,7 @@ function ColorInput({ value, onChange }: { value: string; onChange: (v: string) 
         type="color"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-10 rounded-lg border border-gray-300 cursor-pointer bg-white"
+        className="h-10 w-10 rounded-lg border border-slate-300 cursor-pointer bg-white"
         aria-label="Color picker"
       />
       <input
@@ -390,7 +390,7 @@ function ColorInput({ value, onChange }: { value: string; onChange: (v: string) 
         value={value}
         onChange={(e) => onChange(e.target.value)}
         maxLength={7}
-        className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+        className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
         placeholder="#4f46e5"
       />
     </div>
@@ -409,15 +409,15 @@ function SubSettingsLink({
   testid: string;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-6">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-          <p className="text-sm text-gray-500 mt-1">{body}</p>
+          <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+          <p className="text-sm text-slate-500 mt-1">{body}</p>
         </div>
         <Link
           to={to}
-          className="rounded-lg bg-gray-900 text-white text-sm font-medium px-4 py-2 hover:bg-gray-800 flex-shrink-0"
+          className="rounded-lg bg-slate-900 text-white text-sm font-medium px-4 py-2 hover:bg-slate-800 flex-shrink-0"
           data-testid={testid}
         >
           Open
@@ -475,10 +475,10 @@ function ChangePasswordCard() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-6">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6">
       <div className="mb-5">
-        <h2 className="text-base font-semibold text-gray-900">Change password</h2>
-        <p className="text-sm text-gray-500 mt-1">
+        <h2 className="text-base font-semibold text-slate-900">Change password</h2>
+        <p className="text-sm text-slate-500 mt-1">
           Rotates your sign-in password. You'll stay signed in on this device.
         </p>
       </div>
@@ -495,7 +495,7 @@ function ChangePasswordCard() {
             }}
             placeholder="••••••••"
             autoComplete="current-password"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
           />
         </Field>
 
@@ -510,7 +510,7 @@ function ChangePasswordCard() {
             }}
             placeholder="Minimum 8 characters"
             autoComplete="new-password"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
           />
         </Field>
 
@@ -525,11 +525,11 @@ function ChangePasswordCard() {
             }}
             placeholder="••••••••"
             autoComplete="new-password"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
           />
         </Field>
 
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
           <p className="text-xs">
             {errorMessage && <span className="text-rose-600">{errorMessage}</span>}
             {!errorMessage && okMessage && <span className="text-green-600">{okMessage}</span>}

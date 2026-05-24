@@ -29,7 +29,7 @@ export function LiveSlaWidget({ data }: { data: LiveSlaData }) {
       </div>
       {data.lastIncidentDaysAgo != null && (
         <p
-          className="text-xs text-gray-500"
+          className="text-xs text-slate-500"
           data-testid="widget-livesla-incident"
         >
           Last incident: {data.lastIncidentDaysAgo} days ago

@@ -172,7 +172,7 @@ export function FlowSectionStep({ sectionKey, engagementId }: FlowSectionStepPro
         })}
 
         {questions.length === 0 && (
-          <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center text-sm text-gray-400">
+          <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-400">
             No questions defined for this section yet.
           </div>
         )}

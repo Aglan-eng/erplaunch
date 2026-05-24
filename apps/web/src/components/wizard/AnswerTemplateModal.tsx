@@ -56,12 +56,12 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
 
       <div className="relative bg-white rounded-2xl w-full max-w-lg overflow-hidden" style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.06)' }}>
         {/* Header */}
-        <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-black text-gray-900">Copy from Template</h2>
-            <p className="text-sm text-gray-500 mt-0.5">Import answers from an existing engagement</p>
+            <h2 className="text-lg font-black text-slate-900">Copy from Template</h2>
+            <p className="text-sm text-slate-500 mt-0.5">Import answers from an existing engagement</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 transition-colors">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -73,8 +73,8 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
               <div className="h-14 w-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
                 <CircleCheck className="h-7 w-7 text-green-500" />
               </div>
-              <p className="text-base font-bold text-gray-900">Answers copied!</p>
-              <p className="text-sm text-gray-500 mt-1">Your blank fields have been filled from the selected engagement.</p>
+              <p className="text-base font-bold text-slate-900">Answers copied!</p>
+              <p className="text-sm text-slate-500 mt-1">Your blank fields have been filled from the selected engagement.</p>
             </div>
           ) : isLoading ? (
             <div className="py-10 flex justify-center">
@@ -82,11 +82,11 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
             </div>
           ) : sources.length === 0 ? (
             <div className="py-10 text-center">
-              <p className="text-sm text-gray-500">No other engagements found to copy from.</p>
+              <p className="text-sm text-slate-500">No other engagements found to copy from.</p>
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Select source engagement</p>
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">Select source engagement</p>
               {sources.map((eng) => (
                 <button
                   key={eng.id}
@@ -95,19 +95,19 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
                     'w-full text-left px-4 py-3 rounded-xl border transition-all',
                     selected === eng.id
                       ? 'border-brand-400 bg-brand-50 ring-1 ring-brand-300'
-                      : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                      : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 truncate">{eng.clientName}</p>
+                      <p className="text-sm font-semibold text-slate-900 truncate">{eng.clientName}</p>
                       {eng.contractEndDate && (
-                        <p className="text-xs text-gray-400 mt-0.5">
+                        <p className="text-xs text-slate-400 mt-0.5">
                           Ends {new Date(eng.contractEndDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </p>
                       )}
                     </div>
-                    <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0', STATUS_COLORS[eng.status ?? ''] ?? 'bg-gray-100 text-gray-600')}>
+                    <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0', STATUS_COLORS[eng.status ?? ''] ?? 'bg-slate-100 text-slate-600')}>
                       {STATUS_LABELS[eng.status ?? ''] ?? eng.status}
                     </span>
                   </div>
@@ -119,8 +119,8 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
 
         {/* Footer */}
         {!done && (
-          <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-end gap-3">
-            <button onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900 font-medium transition-colors">
+          <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3">
+            <button onClick={onClose} className="px-4 py-2 text-sm text-slate-600 hover:text-slate-900 font-medium transition-colors">
               Cancel
             </button>
             <button
@@ -137,7 +137,7 @@ export function AnswerTemplateModal({ engagementId, onClose }: AnswerTemplateMod
           </div>
         )}
         {done && (
-          <div className="px-6 py-4 border-t border-gray-100 flex justify-end">
+          <div className="px-6 py-4 border-t border-slate-100 flex justify-end">
             <button
               onClick={onClose}
               className="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition-colors"

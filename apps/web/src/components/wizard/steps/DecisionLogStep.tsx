@@ -26,7 +26,7 @@ const SIGNOFF_PILL_STYLES: Record<Exclude<ClientSignoffStatus, 'NONE'>, { label:
   PENDING:  { label: 'Awaiting client sign-off', classes: 'bg-amber-50 text-amber-700 border-amber-200',  icon: Clock      },
   SIGNED:   { label: 'Client signed',            classes: 'bg-green-50 text-green-700 border-green-200',  icon: CircleCheck },
   DECLINED: { label: 'Client declined',          classes: 'bg-red-50 text-red-700 border-red-200',        icon: CircleX    },
-  REJECTED: { label: 'Sign-off rejected',        classes: 'bg-gray-100 text-gray-600 border-gray-200',    icon: CircleX    },
+  REJECTED: { label: 'Sign-off rejected',        classes: 'bg-slate-100 text-slate-600 border-slate-200',    icon: CircleX    },
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -42,8 +42,8 @@ function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementTy
         <Icon className="h-4.5 w-4.5 text-brand-600" />
       </div>
       <div>
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
       </div>
     </div>
   );
@@ -94,33 +94,33 @@ function AddDecisionForm({
           placeholder="Decision title *"
           value={form.title}
           onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <textarea
           placeholder="Description"
           value={form.description}
           onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
           rows={2}
         />
         <input
           placeholder="Decided by"
           value={form.decidedBy}
           onChange={(e) => setForm((f) => ({ ...f, decidedBy: e.target.value }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <input
           type="date"
           placeholder="Decided at"
           value={form.decidedAt}
           onChange={(e) => setForm((f) => ({ ...f, decidedAt: e.target.value }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <textarea
           placeholder="Rationale"
           value={form.rationale}
           onChange={(e) => setForm((f) => ({ ...f, rationale: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
           rows={2}
         />
       </div>
@@ -130,7 +130,7 @@ function AddDecisionForm({
             setOpen(false);
             setForm({ title: '', description: '', decidedBy: '', decidedAt: '', rationale: '' });
           }}
-          className="flex-1 rounded-xl border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+          className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
         >
           Cancel
         </button>
@@ -188,43 +188,43 @@ function DecisionRow({
   const signoffStatus: ClientSignoffStatus = decision.clientSignoffStatus ?? 'NONE';
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition-shadow">
       {editing ? (
         <div className="space-y-3">
           <input
             value={form.title}
             onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
           />
           <textarea
             value={form.description ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
             rows={2}
           />
           <input
             placeholder="Decided by"
             value={form.decidedBy ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, decidedBy: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
           />
           <input
             type="date"
             value={form.decidedAt ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, decidedAt: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
           />
           <textarea
             placeholder="Rationale"
             value={form.rationale ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, rationale: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
             rows={2}
           />
           <div className="flex gap-2 pt-2">
             <button
               onClick={() => setEditing(false)}
-              className="flex-1 rounded-xl border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+              className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
             >
               Cancel
             </button>
@@ -241,18 +241,18 @@ function DecisionRow({
       ) : (
         <div>
           <div className="flex items-start justify-between gap-3 mb-3">
-            <h4 className="text-sm font-bold text-gray-900">{form.title}</h4>
+            <h4 className="text-sm font-bold text-slate-900">{form.title}</h4>
             <div className="flex gap-2 flex-shrink-0">
               <button
                 onClick={() => setEditing(true)}
-                className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => deleteMutation.mutate()}
                 disabled={deleteMutation.isPending}
-                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors disabled:opacity-50"
+                className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors disabled:opacity-50"
               >
                 {deleteMutation.isPending ? <Loader className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
               </button>
@@ -260,26 +260,26 @@ function DecisionRow({
           </div>
 
           {form.description && (
-            <p className="text-xs text-gray-600 mb-3">{form.description}</p>
+            <p className="text-xs text-slate-600 mb-3">{form.description}</p>
           )}
 
-          <div className="border-t border-gray-100 pt-3 space-y-2 text-xs">
+          <div className="border-t border-slate-100 pt-3 space-y-2 text-xs">
             {(form.decidedBy || form.decidedAt) && (
-              <p className="text-gray-600">
-                <span className="font-semibold text-gray-700">Decided:</span>
+              <p className="text-slate-600">
+                <span className="font-semibold text-slate-700">Decided:</span>
                 {form.decidedBy && <span> by {form.decidedBy}</span>}
                 {form.decidedAt && <span> on {fmt(form.decidedAt)}</span>}
               </p>
             )}
             {form.rationale && (
-              <p><span className="font-semibold text-gray-700">Rationale:</span> {form.rationale}</p>
+              <p><span className="font-semibold text-slate-700">Rationale:</span> {form.rationale}</p>
             )}
           </div>
 
           {/* Phase 36 — Client sign-off control. NONE shows the action button;
               other states show a status pill so the consultant sees current
               state without having to flip to the portal. */}
-          <div className="border-t border-gray-100 pt-3 mt-3">
+          <div className="border-t border-slate-100 pt-3 mt-3">
             {signoffStatus === 'NONE' ? (
               <button
                 onClick={() => requestSignoffMutation.mutate()}
@@ -302,7 +302,7 @@ function DecisionRow({
                       {pill.label}
                     </span>
                     {decision.clientSignoffComment && (
-                      <p className="text-xs text-gray-500 italic">"{decision.clientSignoffComment}"</p>
+                      <p className="text-xs text-slate-500 italic">"{decision.clientSignoffComment}"</p>
                     )}
                   </div>
                 );
@@ -335,22 +335,22 @@ export function DecisionLogStep({ engagementId }: { engagementId: string }) {
       {/* ── Page title ──────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="text-xl font-black text-gray-900">Decision Log</h2>
-          <p className="text-sm text-gray-500 mt-1">Document key project decisions, rationale, and who decided. Track decisions chronologically for future reference.</p>
+          <h2 className="text-xl font-black text-slate-900">Decision Log</h2>
+          <p className="text-sm text-slate-500 mt-1">Document key project decisions, rationale, and who decided. Track decisions chronologically for future reference.</p>
         </div>
         {decisions.length > 0 && <ExportButton engagementId={engagementId} type="decisions" />}
       </div>
 
       {/* ── Add Decision Form ────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={Plus} title="Log Decision" subtitle="Record a new decision." />
         <AddDecisionForm engagementId={engagementId} onAdded={() => refetch()} />
       </div>
 
       {/* ── Decisions List ───────────────────────────────────────────────────── */}
       {decisions.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 p-12 shadow-sm text-center">
-          <p className="text-sm text-gray-500">No decisions logged yet. Create your first decision to get started.</p>
+        <div className="bg-white rounded-2xl border border-slate-100 p-12 shadow-sm text-center">
+          <p className="text-sm text-slate-500">No decisions logged yet. Create your first decision to get started.</p>
         </div>
       ) : (
         <div className="space-y-3">

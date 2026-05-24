@@ -41,20 +41,20 @@ export function EmptyState({
     <div
       data-testid={testid ?? 'empty-state'}
       className={cn(
-        'rounded-xl border border-gray-200 bg-white py-12 px-6 text-center',
+        'rounded-xl border border-slate-200 bg-white py-12 px-6 text-center',
         className,
       )}
     >
-      <Icon className="mx-auto h-10 w-10 text-gray-300" aria-hidden="true" />
+      <Icon className="mx-auto h-10 w-10 text-slate-300" aria-hidden="true" />
       <p
         data-testid={testid ? `${testid}-headline` : 'empty-state-headline'}
-        className="mt-3 text-sm font-semibold text-gray-900"
+        className="mt-3 text-sm font-semibold text-slate-900"
       >
         {headline}
       </p>
       <p
         data-testid={testid ? `${testid}-explanation` : 'empty-state-explanation'}
-        className="mt-1 text-xs text-gray-500 max-w-md mx-auto leading-relaxed"
+        className="mt-1 text-xs text-slate-500 max-w-md mx-auto leading-relaxed"
       >
         {explanation}
       </p>

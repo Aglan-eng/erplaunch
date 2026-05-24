@@ -47,14 +47,14 @@ function MiniBar({ label, value, max, band, hoverLabel, testid }: MiniBarProps) 
   return (
     <div data-testid={testid} title={hoverLabel}>
       <div className="flex items-baseline justify-between mb-1">
-        <span className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
           {label}
         </span>
-        <span className="text-[11px] font-medium text-gray-700 tabular-nums">
+        <span className="text-[11px] font-medium text-slate-700 tabular-nums">
           {Math.round(value)} / {max}
         </span>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-gray-200 overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
         <div
           className={cn('h-full rounded-full transition-all', BAND_BAR[band])}
           style={{ width: `${pct}%` }}
@@ -73,7 +73,7 @@ export function HealthCard({ breakdown }: HealthCardProps) {
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 flex items-center gap-1">
+          <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 flex items-center gap-1">
             Health score
             <HelpTip
               testid="helptip-health"
@@ -86,7 +86,7 @@ export function HealthCard({ breakdown }: HealthCardProps) {
             data-testid="customer-health-score"
           >
             {score}
-            <span className="text-base font-semibold text-gray-400 ml-1">/ 100</span>
+            <span className="text-base font-semibold text-slate-400 ml-1">/ 100</span>
           </p>
         </div>
         <span

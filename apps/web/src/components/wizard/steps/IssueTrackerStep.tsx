@@ -26,9 +26,9 @@ function getPriorityBadge(priority: string): { label: string; color: string } {
     CRITICAL: { label: 'Critical', color: 'bg-red-100 text-red-700 border-red-200' },
     HIGH: { label: 'High', color: 'bg-orange-100 text-orange-700 border-orange-200' },
     MEDIUM: { label: 'Medium', color: 'bg-amber-100 text-amber-700 border-amber-200' },
-    LOW: { label: 'Low', color: 'bg-gray-100 text-gray-700 border-gray-200' },
+    LOW: { label: 'Low', color: 'bg-slate-100 text-slate-700 border-slate-200' },
   };
-  return map[priority] ?? { label: priority, color: 'bg-gray-100 text-gray-700 border-gray-200' };
+  return map[priority] ?? { label: priority, color: 'bg-slate-100 text-slate-700 border-slate-200' };
 }
 
 function getStatusBadge(status: string): { label: string; color: string } {
@@ -38,7 +38,7 @@ function getStatusBadge(status: string): { label: string; color: string } {
     RESOLVED: { label: 'Resolved', color: 'bg-amber-100 text-amber-700 border-amber-200' },
     CLOSED: { label: 'Closed', color: 'bg-green-100 text-green-700 border-green-200' },
   };
-  return map[status] ?? { label: status, color: 'bg-gray-100 text-gray-700 border-gray-200' };
+  return map[status] ?? { label: status, color: 'bg-slate-100 text-slate-700 border-slate-200' };
 }
 
 function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementType; title: string; subtitle?: string }) {
@@ -48,8 +48,8 @@ function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementTy
         <Icon className="h-4.5 w-4.5 text-brand-600" />
       </div>
       <div>
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
       </div>
     </div>
   );
@@ -110,7 +110,7 @@ function AddIssueForm({
             onBlur={() => setTitleTouched(true)}
             className={cn(
               "w-full rounded-xl border bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2",
-              titleError ? "border-red-300 focus:ring-red-400" : "border-gray-200 focus:ring-brand-400"
+              titleError ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-brand-400"
             )}
           />
           {titleError && <p className="text-xs text-red-500 mt-1">{titleError}</p>}
@@ -119,13 +119,13 @@ function AddIssueForm({
           placeholder="Description"
           value={form.description}
           onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-          className="col-span-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+          className="col-span-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
           rows={2}
         />
         <select
           value={form.priority}
           onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         >
           <option value="LOW">Priority: Low</option>
           <option value="MEDIUM">Priority: Medium</option>
@@ -136,7 +136,7 @@ function AddIssueForm({
           placeholder="Owner"
           value={form.owner}
           onChange={(e) => setForm((f) => ({ ...f, owner: e.target.value }))}
-          className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
       </div>
       <div className="flex gap-2 pt-1">
@@ -145,7 +145,7 @@ function AddIssueForm({
             setOpen(false);
             setForm({ title: '', description: '', priority: 'MEDIUM', owner: '' });
           }}
-          className="flex-1 rounded-xl border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+          className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
         >
           Cancel
         </button>
@@ -193,25 +193,25 @@ function IssueRow({
   const statusBadge = getStatusBadge(form.status);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition-shadow">
       {editing ? (
         <div className="space-y-3">
           <input
             value={form.title}
             onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
           />
           <textarea
             value={form.description ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
             rows={2}
           />
           <div className="grid grid-cols-2 gap-2">
             <select
               value={form.priority}
               onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' }))}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -221,7 +221,7 @@ function IssueRow({
             <select
               value={form.status}
               onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' }))}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
             >
               <option value="OPEN">Open</option>
               <option value="IN_PROGRESS">In Progress</option>
@@ -233,19 +233,19 @@ function IssueRow({
             placeholder="Owner"
             value={form.owner ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, owner: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
           />
           <textarea
             placeholder="Resolution"
             value={form.resolution ?? ''}
             onChange={(e) => setForm((f) => ({ ...f, resolution: e.target.value }))}
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
             rows={2}
           />
           <div className="flex gap-2 pt-2">
             <button
               onClick={() => setEditing(false)}
-              className="flex-1 rounded-xl border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+              className="flex-1 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
             >
               Cancel
             </button>
@@ -262,18 +262,18 @@ function IssueRow({
       ) : (
         <div>
           <div className="flex items-start justify-between gap-3 mb-3">
-            <h4 className="text-sm font-bold text-gray-900">{form.title}</h4>
+            <h4 className="text-sm font-bold text-slate-900">{form.title}</h4>
             <div className="flex gap-2 flex-shrink-0">
               <button
                 onClick={() => setEditing(true)}
-                className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => deleteMutation.mutate()}
                 disabled={deleteMutation.isPending}
-                className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600 transition-colors disabled:opacity-50"
+                className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors disabled:opacity-50"
               >
                 {deleteMutation.isPending ? <Loader className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
               </button>
@@ -281,7 +281,7 @@ function IssueRow({
           </div>
 
           {form.description && (
-            <p className="text-xs text-gray-600 mb-3">{form.description}</p>
+            <p className="text-xs text-slate-600 mb-3">{form.description}</p>
           )}
 
           <div className="flex flex-wrap gap-2 mb-3">
@@ -294,12 +294,12 @@ function IssueRow({
           </div>
 
           {(form.owner || form.resolution) && (
-            <div className="border-t border-gray-100 pt-3 space-y-2 text-xs">
+            <div className="border-t border-slate-100 pt-3 space-y-2 text-xs">
               {form.owner && (
-                <p><span className="font-semibold text-gray-700">Owner:</span> {form.owner}</p>
+                <p><span className="font-semibold text-slate-700">Owner:</span> {form.owner}</p>
               )}
               {form.resolution && (
-                <p><span className="font-semibold text-gray-700">Resolution:</span> {form.resolution}</p>
+                <p><span className="font-semibold text-slate-700">Resolution:</span> {form.resolution}</p>
               )}
             </div>
           )}
@@ -334,40 +334,40 @@ export function IssueTrackerStep({ engagementId }: { engagementId: string }) {
       {/* ── Page title ──────────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="text-xl font-black text-gray-900">Issue Tracker</h2>
-          <p className="text-sm text-gray-500 mt-1">Log, track, and resolve project issues. Assign owners and update status to keep the team aligned.</p>
+          <h2 className="text-xl font-black text-slate-900">Issue Tracker</h2>
+          <p className="text-sm text-slate-500 mt-1">Log, track, and resolve project issues. Assign owners and update status to keep the team aligned.</p>
         </div>
         {issues.length > 0 && <ExportButton engagementId={engagementId} type="issues" />}
       </div>
 
       {/* ── Summary bar ──────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-4 gap-3">
-        <div className="bg-white rounded-xl border border-gray-100 p-4 text-center">
-          <p className="text-2xl font-black text-gray-900">{issues.length}</p>
-          <p className="text-xs text-gray-500 mt-1">Total</p>
+        <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
+          <p className="text-2xl font-black text-slate-900">{issues.length}</p>
+          <p className="text-xs text-slate-500 mt-1">Total</p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 p-4 text-center">
+        <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
           <p className="text-2xl font-black text-red-600">{openCount}</p>
-          <p className="text-xs text-gray-500 mt-1">Open</p>
+          <p className="text-xs text-slate-500 mt-1">Open</p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 p-4 text-center">
+        <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
           <p className="text-2xl font-black text-blue-600">{inProgressCount}</p>
-          <p className="text-xs text-gray-500 mt-1">In Progress</p>
+          <p className="text-xs text-slate-500 mt-1">In Progress</p>
         </div>
-        <div className="bg-white rounded-xl border border-gray-100 p-4 text-center">
+        <div className="bg-white rounded-xl border border-slate-100 p-4 text-center">
           <p className="text-2xl font-black text-green-600">{resolvedCount}</p>
-          <p className="text-xs text-gray-500 mt-1">Resolved</p>
+          <p className="text-xs text-slate-500 mt-1">Resolved</p>
         </div>
       </div>
 
       {/* ── Add Issue Form ───────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={Plus} title="Log Issue" subtitle="Create a new issue to track." />
         <AddIssueForm engagementId={engagementId} onAdded={() => refetch()} />
       </div>
 
       {/* ── Filter Tabs ──────────────────────────────────────────────────────── */}
-      <div className="flex gap-2 border-b border-gray-200">
+      <div className="flex gap-2 border-b border-slate-200">
         {(['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED_CLOSED'] as const).map((f) => (
           <button
             key={f}
@@ -376,7 +376,7 @@ export function IssueTrackerStep({ engagementId }: { engagementId: string }) {
               'px-3 py-2 text-sm font-semibold transition-colors border-b-2',
               filter === f
                 ? 'text-brand-700 border-brand-600'
-                : 'text-gray-500 border-transparent hover:text-gray-700'
+                : 'text-slate-500 border-transparent hover:text-slate-700'
             )}
           >
             {f === 'ALL' ? 'All' : f === 'OPEN' ? 'Open' : f === 'IN_PROGRESS' ? 'In Progress' : 'Resolved+Closed'}
@@ -386,8 +386,8 @@ export function IssueTrackerStep({ engagementId }: { engagementId: string }) {
 
       {/* ── Issues List ──────────────────────────────────────────────────────── */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 p-12 shadow-sm text-center">
-          <p className="text-sm text-gray-500">No issues in this view. Create an issue to get started.</p>
+        <div className="bg-white rounded-2xl border border-slate-100 p-12 shadow-sm text-center">
+          <p className="text-sm text-slate-500">No issues in this view. Create an issue to get started.</p>
         </div>
       ) : (
         <div className="space-y-3">

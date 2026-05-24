@@ -73,9 +73,9 @@ describe('WizardSidebar — Documents link (Phase 50.8.1)', () => {
       initialPath: '/engagements/eng-1/wizard',
     });
     expect(html).toContain('data-testid="sidebar-link-documents"');
-    // Active highlight uses bg-brand-50; non-active uses text-gray-500.
+    // Active highlight uses bg-brand-50; non-active uses text-slate-500.
     expect(html).toMatch(
-      /<a[^>]*data-testid="sidebar-link-documents"[^>]*class="[^"]*text-gray-500/,
+      /<a[^>]*data-testid="sidebar-link-documents"[^>]*class="[^"]*text-slate-500/,
     );
   });
 });
@@ -120,7 +120,7 @@ describe('WizardSidebar — Generate Document shortcut (Phase 50.9.4)', () => {
     // Documents does NOT — both routes share the pathname but the
     // active-state matcher pivots on the query string.
     expect(html).toMatch(
-      /<a[^>]*data-testid="sidebar-link-documents"[^>]*class="[^"]*text-gray-500/,
+      /<a[^>]*data-testid="sidebar-link-documents"[^>]*class="[^"]*text-slate-500/,
     );
   });
 
@@ -133,7 +133,7 @@ describe('WizardSidebar — Generate Document shortcut (Phase 50.9.4)', () => {
       /<a[^>]*data-testid="sidebar-link-documents"[^>]*class="[^"]*bg-brand-50/,
     );
     expect(html).toMatch(
-      /<a[^>]*data-testid="sidebar-link-generate-document"[^>]*class="[^"]*text-gray-500/,
+      /<a[^>]*data-testid="sidebar-link-generate-document"[^>]*class="[^"]*text-slate-500/,
     );
   });
 });

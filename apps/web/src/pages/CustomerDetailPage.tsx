@@ -124,7 +124,7 @@ export function CustomerDetailPage() {
       >
         <Link
           to="/customers"
-          className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-900 mb-3"
+          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 mb-3"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           All customers
@@ -132,10 +132,10 @@ export function CustomerDetailPage() {
 
         {detailQuery.isLoading && (
           <div
-            className="bg-white border border-gray-200 rounded-lg px-4 py-8 text-center"
+            className="bg-white border border-slate-200 rounded-lg px-4 py-8 text-center"
             data-testid="customer-detail-loading"
           >
-            <p className="text-sm text-gray-500">Loading customer…</p>
+            <p className="text-sm text-slate-500">Loading customer…</p>
           </div>
         )}
         {detailQuery.isError && (
@@ -256,12 +256,12 @@ function CustomerHeader({ customer, onAdvanced, onSuccess, onError }: CustomerHe
 
   return (
     <header
-      className="bg-white border border-gray-200 rounded-xl px-5 py-4 mb-4"
+      className="bg-white border border-slate-200 rounded-xl px-5 py-4 mb-4"
       data-testid="customer-header"
     >
       <div className="flex items-start justify-between gap-4 mb-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-gray-900 truncate">{customer.name}</h1>
+          <h1 className="text-2xl font-bold text-slate-900 truncate">{customer.name}</h1>
           <div className="flex items-center gap-2 mt-1">
             <span
               className={cn(
@@ -298,7 +298,7 @@ function CustomerHeader({ customer, onAdvanced, onSuccess, onError }: CustomerHe
               }}
               disabled={transition.isPending}
               data-testid="customer-header-rollback"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
               <Undo2 className="h-3.5 w-3.5" />
               Roll back to {stageDetail(prevStage).label}
@@ -322,7 +322,7 @@ function CustomerHeader({ customer, onAdvanced, onSuccess, onError }: CustomerHe
       </div>
 
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
           Owners
         </span>
         <HelpTip
@@ -380,7 +380,7 @@ function TabsBar({ tab, onChange }: TabsBarProps) {
   ];
   return (
     <nav
-      className="flex items-center gap-1 border-b border-gray-200 mb-4"
+      className="flex items-center gap-1 border-b border-slate-200 mb-4"
       aria-label="Customer detail tabs"
       data-testid="customer-detail-tabs"
     >
@@ -398,7 +398,7 @@ function TabsBar({ tab, onChange }: TabsBarProps) {
               '-mb-px inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors',
               active
                 ? 'text-brand-700 border-brand-500'
-                : 'text-gray-500 border-transparent hover:text-gray-900',
+                : 'text-slate-500 border-transparent hover:text-slate-900',
             )}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -420,40 +420,40 @@ function OverviewTab({ customer }: { customer: CustomerDetail }) {
         <div className="lg:col-span-1">
           <HealthCard breakdown={customer.healthBreakdown} />
         </div>
-        <div className="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-5">
-        <h2 className="text-sm font-semibold text-gray-900 mb-3">Stage history</h2>
+        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5">
+        <h2 className="text-sm font-semibold text-slate-900 mb-3">Stage history</h2>
         <StageHistoryStrip history={customer.stageHistory} />
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
           <div>
-            <dt className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
+            <dt className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
               Last activity
             </dt>
-            <dd className="text-gray-900">{formatRelativeTime(customer.lastActivityAt)}</dd>
+            <dd className="text-slate-900">{formatRelativeTime(customer.lastActivityAt)}</dd>
           </div>
           <div>
-            <dt className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
+            <dt className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
               ARR
             </dt>
-            <dd className="text-gray-900 tabular-nums">
+            <dd className="text-slate-900 tabular-nums">
               {customer.arr == null
                 ? '—'
                 : `$${customer.arr.toLocaleString('en-US', { maximumFractionDigits: 0 })}`}
             </dd>
           </div>
           <div>
-            <dt className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
+            <dt className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
               Address
             </dt>
-            <dd className="text-gray-900">{customer.customerAddress ?? '—'}</dd>
+            <dd className="text-slate-900">{customer.customerAddress ?? '—'}</dd>
           </div>
           <div>
-            <dt className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">
+            <dt className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
               Primary contact
             </dt>
-            <dd className="text-gray-900">
+            <dd className="text-slate-900">
               {customer.primaryContactName ?? '—'}
               {customer.primaryContactEmail && (
-                <span className="text-gray-500 text-xs ml-2">{customer.primaryContactEmail}</span>
+                <span className="text-slate-500 text-xs ml-2">{customer.primaryContactEmail}</span>
               )}
             </dd>
           </div>
@@ -562,7 +562,7 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
         className={cn(
           'border rounded-xl p-5',
           isTerminal
-            ? 'bg-gray-50 border-gray-200'
+            ? 'bg-slate-50 border-slate-200'
             : 'bg-gradient-to-br from-brand-50 to-white border-brand-200',
         )}
         data-testid="implementation-focus"
@@ -572,14 +572,14 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
           <div
             className={cn(
               'flex-shrink-0 h-9 w-9 rounded-lg flex items-center justify-center',
-              isTerminal ? 'bg-gray-100 text-gray-500' : 'bg-brand-100 text-brand-700',
+              isTerminal ? 'bg-slate-100 text-slate-500' : 'bg-brand-100 text-brand-700',
             )}
           >
             <Wrench className="h-4 w-4" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+              <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
                 Your focus at this stage — {stageDetail(customer.currentStage).label}
               </p>
               <HelpTip
@@ -590,13 +590,13 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
             </div>
             <h2
               data-testid="implementation-focus-headline"
-              className="text-base font-bold text-gray-900 mt-1"
+              className="text-base font-bold text-slate-900 mt-1"
             >
               {focus.focusHeadline}
             </h2>
             <p
               data-testid="implementation-focus-body"
-              className="text-sm text-gray-600 mt-1 leading-relaxed"
+              className="text-sm text-slate-600 mt-1 leading-relaxed"
             >
               {focus.focusBody}
             </p>
@@ -608,7 +608,7 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
                 className={cn(
                   'mt-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold',
                   isTerminal
-                    ? 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                     : 'bg-brand-600 text-white hover:bg-brand-700',
                 )}
               >
@@ -630,11 +630,11 @@ function ImplementationTab({ customer, onChangeTab }: ImplementationTabProps) {
         <section
           data-testid="implementation-closeout-checklist"
           data-stage={customer.currentStage}
-          className="border border-gray-200 rounded-xl p-5 bg-white"
+          className="border border-slate-200 rounded-xl p-5 bg-white"
         >
           <header className="mb-3">
-            <h2 className="text-base font-bold text-gray-900">Closeout checklist</h2>
-            <p className="text-sm text-gray-600 mt-1">
+            <h2 className="text-base font-bold text-slate-900">Closeout checklist</h2>
+            <p className="text-sm text-slate-600 mt-1">
               {customer.currentStage === 'HYPERCARE'
                 ? 'Complete the 9-item checklist to hand over from Hypercare into Live SLA. Both sign-offs must be done before Hypercare can close.'
                 : 'Completed handover record. Sign-offs are locked once Live SLA is active.'}
@@ -695,7 +695,7 @@ function WorkspaceCard({
         'group flex items-start gap-3 rounded-xl border p-4 transition-colors',
         highlighted
           ? 'border-brand-300 bg-brand-50/40 hover:bg-brand-50'
-          : 'border-gray-200 bg-white hover:border-brand-300 hover:bg-brand-50/30',
+          : 'border-slate-200 bg-white hover:border-brand-300 hover:bg-brand-50/30',
         muted && 'opacity-60',
       )}
     >
@@ -708,12 +708,12 @@ function WorkspaceCard({
         <Icon className="h-4 w-4" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 group-hover:text-brand-700">
+        <p className="text-sm font-semibold text-slate-900 group-hover:text-brand-700">
           {entry.title}
         </p>
-        <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{entry.description}</p>
+        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{entry.description}</p>
       </div>
-      <ArrowRight className="h-4 w-4 text-gray-300 group-hover:text-brand-600 flex-shrink-0 mt-1" />
+      <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-brand-600 flex-shrink-0 mt-1" />
     </Link>
   );
 }
@@ -909,11 +909,11 @@ function DocumentsTab({ customer, onSuccess, onError }: DocumentsTabProps) {
   return (
     <div className="space-y-4" data-testid="tab-documents">
       <section
-        className="bg-white border border-gray-200 rounded-xl p-5"
+        className="bg-white border border-slate-200 rounded-xl p-5"
         data-testid="documents-current-stage"
       >
         <header className="flex items-center gap-2 mb-1">
-          <h2 className="text-sm font-semibold text-gray-900">
+          <h2 className="text-sm font-semibold text-slate-900">
             For this stage — {stageDetail(customer.currentStage).label}
           </h2>
           <HelpTip
@@ -923,12 +923,12 @@ function DocumentsTab({ customer, onSuccess, onError }: DocumentsTabProps) {
           />
         </header>
         {catalogQuery.isLoading ? (
-          <p className="text-sm text-gray-500" data-testid="documents-current-stage-loading">
+          <p className="text-sm text-slate-500" data-testid="documents-current-stage-loading">
             Loading catalog…
           </p>
         ) : currentStageDocs.length === 0 ? (
           <p
-            className="text-sm text-gray-500 mt-2"
+            className="text-sm text-slate-500 mt-2"
             data-testid="documents-current-stage-empty"
           >
             No documents are defined for this stage. Terminal stages (Lost, Churned, Renewed)
@@ -949,11 +949,11 @@ function DocumentsTab({ customer, onSuccess, onError }: DocumentsTabProps) {
       </section>
 
       <section
-        className="bg-white border border-gray-200 rounded-xl p-5"
+        className="bg-white border border-slate-200 rounded-xl p-5"
         data-testid="documents-history"
       >
         <header className="flex items-center gap-2 mb-2">
-          <h2 className="text-sm font-semibold text-gray-900">
+          <h2 className="text-sm font-semibold text-slate-900">
             Previously generated for this customer
           </h2>
           <HelpTip
@@ -963,35 +963,35 @@ function DocumentsTab({ customer, onSuccess, onError }: DocumentsTabProps) {
           />
         </header>
         {historyQuery.isLoading ? (
-          <p className="text-sm text-gray-500" data-testid="documents-history-loading">
+          <p className="text-sm text-slate-500" data-testid="documents-history-loading">
             Loading history…
           </p>
         ) : !historyQuery.data || historyQuery.data.length === 0 ? (
           <div
-            className="rounded-lg border border-dashed border-gray-200 px-4 py-6 text-center"
+            className="rounded-lg border border-dashed border-slate-200 px-4 py-6 text-center"
             data-testid="documents-history-empty"
           >
-            <FileText className="h-6 w-6 text-gray-300 mx-auto mb-2" />
-            <p className="text-sm font-medium text-gray-900">No saved documents yet</p>
-            <p className="text-xs text-gray-500 mt-1 max-w-md mx-auto leading-relaxed">
+            <FileText className="h-6 w-6 text-slate-300 mx-auto mb-2" />
+            <p className="text-sm font-medium text-slate-900">No saved documents yet</p>
+            <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
               Documents appear here once you generate one from a template or the Implementation
               workspace. Direct PDF exports above also save to your machine.
             </p>
           </div>
         ) : (
           <ul
-            className="divide-y divide-gray-100 border border-gray-100 rounded-lg overflow-hidden"
+            className="divide-y divide-slate-100 border border-slate-100 rounded-lg overflow-hidden"
             data-testid="documents-history-list"
           >
             {historyQuery.data.map((d) => (
               <li
                 key={d.id}
-                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-gray-50"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50"
                 data-testid={`documents-history-row-${d.id}`}
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-900 truncate">{d.name}</p>
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-sm font-medium text-slate-900 truncate">{d.name}</p>
+                  <p className="text-[11px] text-slate-500">
                     {formatRelativeTime(d.updatedAt ?? d.createdAt)}
                   </p>
                 </div>
@@ -1025,34 +1025,34 @@ function DocumentCard({ doc, pendingDocId, onGenerate }: DocumentCardProps) {
     <div
       className={cn(
         'rounded-lg border p-3 flex items-start gap-3',
-        isAvailable ? 'border-gray-200 bg-white' : 'border-gray-150 bg-gray-50',
+        isAvailable ? 'border-slate-200 bg-white' : 'border-slate-150 bg-slate-50',
       )}
       data-testid={`documents-card-${doc.id}`}
       data-doc-status={doc.status}
     >
       <FileText
-        className={cn('h-4 w-4 mt-0.5 flex-shrink-0', isAvailable ? 'text-brand-600' : 'text-gray-400')}
+        className={cn('h-4 w-4 mt-0.5 flex-shrink-0', isAvailable ? 'text-brand-600' : 'text-slate-400')}
       />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
           <p
             className={cn(
               'text-sm font-semibold',
-              isAvailable ? 'text-gray-900' : 'text-gray-500',
+              isAvailable ? 'text-slate-900' : 'text-slate-500',
             )}
           >
             {doc.name}
           </p>
           {!isAvailable && (
             <span
-              className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-500"
+              className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500"
               data-testid={`documents-card-${doc.id}-badge`}
             >
               Coming soon
             </span>
           )}
         </div>
-        <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{doc.description}</p>
+        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{doc.description}</p>
         {isAvailable && (
           <button
             type="button"
@@ -1101,7 +1101,7 @@ function ActivityTab({ customerId }: { customerId: string }) {
   return (
     <div className="space-y-3" data-testid="tab-activity">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] uppercase tracking-wider font-semibold text-gray-400">
+        <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
           Filter
         </span>
         {ACTIVITY_TYPE_OPTIONS.map((opt) => {
@@ -1116,7 +1116,7 @@ function ActivityTab({ customerId }: { customerId: string }) {
                 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border transition-colors',
                 active
                   ? 'bg-brand-50 text-brand-700 border-transparent'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+                  : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
               )}
               aria-pressed={active}
             >
@@ -1127,22 +1127,22 @@ function ActivityTab({ customerId }: { customerId: string }) {
       </div>
 
       {activityQuery.isLoading ? (
-        <div className="text-sm text-gray-500 py-6 text-center bg-white border border-gray-200 rounded-xl">
+        <div className="text-sm text-slate-500 py-6 text-center bg-white border border-slate-200 rounded-xl">
           Loading activity…
         </div>
       ) : activityQuery.data && activityQuery.data.activities.length > 0 ? (
-        <ul className="bg-white border border-gray-200 rounded-xl divide-y divide-gray-100">
+        <ul className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
           {activityQuery.data.activities.map((a) => (
             <ActivityRow key={a.id} activity={a} />
           ))}
         </ul>
       ) : (
         <div
-          className="bg-white border border-gray-200 rounded-xl py-12 text-center"
+          className="bg-white border border-slate-200 rounded-xl py-12 text-center"
           data-testid="activity-empty"
         >
-          <ActivityIcon className="h-8 w-8 text-gray-300 mx-auto mb-2" />
-          <p className="text-sm font-medium text-gray-900">No activity yet</p>
+          <ActivityIcon className="h-8 w-8 text-slate-300 mx-auto mb-2" />
+          <p className="text-sm font-medium text-slate-900">No activity yet</p>
         </div>
       )}
     </div>
@@ -1163,15 +1163,15 @@ function ActivityRow({ activity }: { activity: CustomerActivity }) {
       <span
         className={cn(
           'inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold flex-shrink-0',
-          isRollback ? 'bg-rose-100 text-rose-700' : 'bg-gray-100 text-gray-600',
+          isRollback ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600',
         )}
         aria-hidden="true"
       >
         {isRollback ? <Undo2 className="h-3.5 w-3.5" /> : ownerInitials(activity.actorName)}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-gray-900">{activity.summary}</p>
-        <p className="text-xs text-gray-500 mt-0.5">
+        <p className="text-sm text-slate-900">{activity.summary}</p>
+        <p className="text-xs text-slate-500 mt-0.5">
           {activity.actorName} · {formatRelativeTime(activity.createdAt)}
         </p>
       </div>
@@ -1234,7 +1234,7 @@ function SettingsTab({ customer, onSaved, onError }: SettingsTabProps) {
     placeholder?: string,
   ): React.ReactElement => (
     <div>
-      <label className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 block mb-1">
+      <label className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 block mb-1">
         {label}
       </label>
       <input
@@ -1244,7 +1244,7 @@ function SettingsTab({ customer, onSaved, onError }: SettingsTabProps) {
         onChange={(e) => setForm((p) => ({ ...p, [name]: e.target.value }))}
         placeholder={placeholder}
         data-testid={`settings-field-${name}`}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
       />
     </div>
   );
@@ -1252,7 +1252,7 @@ function SettingsTab({ customer, onSaved, onError }: SettingsTabProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-white border border-gray-200 rounded-xl p-5 space-y-4 max-w-2xl"
+      className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 max-w-2xl"
       data-testid="tab-settings"
     >
       <div className="grid grid-cols-2 gap-4">
@@ -1267,7 +1267,7 @@ function SettingsTab({ customer, onSaved, onError }: SettingsTabProps) {
         {field('csmUserId', 'CSM (userId)', 'text', 'u-…')}
         {field('arOwnerUserId', 'AR owner (userId)', 'text', 'u-…')}
       </div>
-      <p className="text-[11px] text-gray-500">
+      <p className="text-[11px] text-slate-500">
         Owner fields take a user id from your firm. Full user-picker UI lands in a follow-up.
       </p>
       <div className="flex justify-end">

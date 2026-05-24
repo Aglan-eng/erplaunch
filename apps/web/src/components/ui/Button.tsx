@@ -19,11 +19,11 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50 disabled:pointer-events-none',
         {
           'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800': variant === 'primary',
-          'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50': variant === 'secondary',
-          'text-gray-600 hover:bg-gray-100 hover:text-gray-900': variant === 'ghost',
+          'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50': variant === 'secondary',
+          'text-slate-600 hover:bg-slate-100 hover:text-slate-900': variant === 'ghost',
           'bg-red-600 text-white hover:bg-red-700': variant === 'danger',
         },
         {

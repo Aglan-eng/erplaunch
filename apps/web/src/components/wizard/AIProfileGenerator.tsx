@@ -116,18 +116,18 @@ function ResultPanel({ result, onClose }: { result: GenerateResult; onClose: () 
 
       {/* Summary */}
       {result.summary && (
-        <div className="rounded-xl bg-white border border-gray-200 p-4">
+        <div className="rounded-xl bg-white border border-slate-200 p-4">
           <div className="flex items-center gap-2 mb-2">
             <Brain className="h-4 w-4 text-brand-600" />
-            <p className="text-xs font-bold text-gray-700 uppercase tracking-wider">AI Summary</p>
+            <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">AI Summary</p>
           </div>
-          <p className="text-sm text-gray-700">{result.summary}</p>
+          <p className="text-sm text-slate-700">{result.summary}</p>
         </div>
       )}
 
       {/* Confidence breakdown */}
-      <div className="rounded-xl bg-white border border-gray-200 p-4">
-        <p className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">Confidence Breakdown</p>
+      <div className="rounded-xl bg-white border border-slate-200 p-4">
+        <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Confidence Breakdown</p>
         <div className="grid grid-cols-3 gap-3">
           <div className="text-center p-3 rounded-lg bg-green-50">
             <p className="text-2xl font-black text-green-700">{confidenceCounts.HIGH}</p>
@@ -156,23 +156,23 @@ function ResultPanel({ result, onClose }: { result: GenerateResult; onClose: () 
           </button>
 
           {showDetails && (
-            <div className="rounded-xl bg-white border border-gray-200 max-h-60 overflow-y-auto">
+            <div className="rounded-xl bg-white border border-slate-200 max-h-60 overflow-y-auto">
               <table className="w-full text-xs">
-                <thead className="bg-gray-50 sticky top-0">
+                <thead className="bg-slate-50 sticky top-0">
                   <tr>
-                    <th className="text-left px-3 py-2 font-semibold text-gray-600">Question</th>
-                    <th className="text-center px-3 py-2 font-semibold text-gray-600">Confidence</th>
-                    <th className="text-left px-3 py-2 font-semibold text-gray-600">Note</th>
+                    <th className="text-left px-3 py-2 font-semibold text-slate-600">Question</th>
+                    <th className="text-center px-3 py-2 font-semibold text-slate-600">Confidence</th>
+                    <th className="text-left px-3 py-2 font-semibold text-slate-600">Note</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-slate-100">
                   {Object.entries(result.confidence).map(([key, level]) => (
-                    <tr key={key} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 text-gray-700 font-mono">{key}</td>
+                    <tr key={key} className="hover:bg-slate-50">
+                      <td className="px-3 py-2 text-slate-700 font-mono">{key}</td>
                       <td className="px-3 py-2 text-center">
                         <ConfidenceBadge level={level} />
                       </td>
-                      <td className="px-3 py-2 text-gray-500">{result.notes?.[key] ?? ''}</td>
+                      <td className="px-3 py-2 text-slate-500">{result.notes?.[key] ?? ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -238,12 +238,12 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-gray-900">AI Profile Results</h2>
-              <p className="text-xs text-gray-500">for {clientName}</p>
+              <h2 className="text-lg font-black text-slate-900">AI Profile Results</h2>
+              <p className="text-xs text-slate-500">for {clientName}</p>
             </div>
           </div>
           {onClose && (
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+            <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
               <X className="h-5 w-5" />
             </button>
           )}
@@ -262,12 +262,12 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
             <Sparkles className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h2 className="text-lg font-black text-gray-900">AI Profile Generator</h2>
-            <p className="text-xs text-gray-500">Auto-fill the entire questionnaire in seconds</p>
+            <h2 className="text-lg font-black text-slate-900">AI Profile Generator</h2>
+            <p className="text-xs text-slate-500">Auto-fill the entire questionnaire in seconds</p>
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
             <X className="h-5 w-5" />
           </button>
         )}
@@ -285,14 +285,14 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
       <div className="space-y-5">
         {/* Industry */}
         <div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
-            <Building2 className="h-4 w-4 text-gray-400" />
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+            <Building2 className="h-4 w-4 text-slate-400" />
             Industry
           </label>
           <select
             value={industry}
             onChange={(e) => setIndustry(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
           >
             <option value="">Select industry…</option>
             {INDUSTRIES.map((ind) => (
@@ -305,15 +305,15 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
               placeholder="Enter your industry…"
               value={customIndustry}
               onChange={(e) => setCustomIndustry(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
             />
           )}
         </div>
 
         {/* Company Size */}
         <div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
-            <Users className="h-4 w-4 text-gray-400" />
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+            <Users className="h-4 w-4 text-slate-400" />
             Company Size
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -326,11 +326,11 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
                   'rounded-lg border p-3 text-left transition-all',
                   companySize === sz.value
                     ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500'
-                    : 'border-gray-200 bg-white hover:border-gray-300'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
                 )}
               >
-                <p className="text-sm font-semibold text-gray-900">{sz.label}</p>
-                <p className="text-xs text-gray-500 mt-0.5">{sz.desc}</p>
+                <p className="text-sm font-semibold text-slate-900">{sz.label}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{sz.desc}</p>
               </button>
             ))}
           </div>
@@ -338,14 +338,14 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
 
         {/* Country */}
         <div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
-            <MapPin className="h-4 w-4 text-gray-400" />
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+            <MapPin className="h-4 w-4 text-slate-400" />
             Primary Country
           </label>
           <select
             value={country}
             onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none"
           >
             <option value="">Select country…</option>
             <optgroup label="GCC Countries">
@@ -363,16 +363,16 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
 
         {/* Additional Context (optional) */}
         <div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2">
-            <Brain className="h-4 w-4 text-gray-400" />
-            Additional Context <span className="text-xs text-gray-400 font-normal">(optional)</span>
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+            <Brain className="h-4 w-4 text-slate-400" />
+            Additional Context <span className="text-xs text-slate-400 font-normal">(optional)</span>
           </label>
           <textarea
             value={additionalContext}
             onChange={(e) => setAdditionalContext(e.target.value)}
             placeholder="E.g. 'Multi-entity across UAE and KSA, heavy project-based billing, currently on Oracle ERP…'"
             rows={3}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none resize-none"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none resize-none"
           />
         </div>
 
@@ -393,7 +393,7 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
             'w-full rounded-xl py-3.5 text-sm font-bold transition-all flex items-center justify-center gap-2',
             isValid && !generateMutation.isPending
               ? 'bg-gradient-to-r from-violet-600 to-brand-600 text-white hover:from-violet-700 hover:to-brand-700 shadow-lg shadow-brand-200'
-              : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              : 'bg-slate-100 text-slate-400 cursor-not-allowed'
           )}
         >
           {generateMutation.isPending ? (
@@ -409,7 +409,7 @@ export function AIProfileGenerator({ engagementId, clientName, onClose }: AIProf
           )}
         </button>
 
-        <p className="text-center text-xs text-gray-400">
+        <p className="text-center text-xs text-slate-400">
           AI generates best-practice recommendations based on industry patterns.
           All answers can be reviewed and edited after generation.
         </p>

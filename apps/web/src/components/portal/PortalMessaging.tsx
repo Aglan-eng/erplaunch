@@ -58,14 +58,14 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
   if (!isLoading && list.length === 0 && !showCompose) {
     return (
       <div
-        className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+        className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
         data-testid="portal-messaging-empty"
       >
-        <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
+        <div className="px-6 py-4 border-b border-slate-50 flex items-center gap-3">
           <div className="h-8 w-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 flex-shrink-0">
             <MessageCircle className="h-4 w-4" />
           </div>
-          <h2 className="text-sm font-bold text-gray-900 flex-1">Messages</h2>
+          <h2 className="text-sm font-bold text-slate-900 flex-1">Messages</h2>
           <button
             type="button"
             onClick={() => setShowCompose(true)}
@@ -77,7 +77,7 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
           </button>
         </div>
         <div className="p-6 text-center">
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-400">
             No messages yet. Start a thread if you have a question for your consultant.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
 
   if (activeThreadId) {
     return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
         <PortalThreadDetail
           token={token}
           threadId={activeThreadId}
@@ -99,14 +99,14 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
 
   return (
     <div
-      className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+      className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
       data-testid="portal-messaging"
     >
-      <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
+      <div className="px-6 py-4 border-b border-slate-50 flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 flex-shrink-0">
           <MessageCircle className="h-4 w-4" />
         </div>
-        <h2 className="text-sm font-bold text-gray-900 flex-1">Messages</h2>
+        <h2 className="text-sm font-bold text-slate-900 flex-1">Messages</h2>
         <button
           type="button"
           onClick={() => setShowCompose(true)}
@@ -125,7 +125,7 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
           />
         )}
         {isLoading ? (
-          <p className="text-xs text-gray-400 text-center py-4">Loading&hellip;</p>
+          <p className="text-xs text-slate-400 text-center py-4">Loading&hellip;</p>
         ) : (
           <div className="space-y-2">
             {list.map((t) => (
@@ -133,11 +133,11 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
                 type="button"
                 key={t.id}
                 onClick={() => setActiveThreadId(t.id)}
-                className="w-full text-left rounded-xl border border-gray-100 bg-white p-3 hover:border-brand-300 hover:bg-brand-50/30 transition-colors"
+                className="w-full text-left rounded-xl border border-slate-100 bg-white p-3 hover:border-brand-300 hover:bg-brand-50/30 transition-colors"
                 data-testid={`portal-thread-${t.id}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-gray-900 truncate">{t.subject}</p>
+                  <p className="text-sm font-bold text-slate-900 truncate">{t.subject}</p>
                   {t.status === 'RESOLVED' && (
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center gap-1">
                       <CircleCheck className="h-3 w-3" />
@@ -145,7 +145,7 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-gray-400 mt-0.5">
+                <p className="text-[10px] text-slate-400 mt-0.5">
                   Last activity: {new Date(t.lastMessageAt).toLocaleString('en-GB', {
                     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
                   })}
@@ -183,14 +183,14 @@ function PortalNewThread({ onSent, onCancel }: { onSent: () => void; onCancel: (
         placeholder="Subject"
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
+        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
       />
       <textarea
         placeholder="Your question"
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={3}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
+        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
       />
       <div className="flex items-center gap-2">
         <button
@@ -205,7 +205,7 @@ function PortalNewThread({ onSent, onCancel }: { onSent: () => void; onCancel: (
         <button
           type="button"
           onClick={onCancel}
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:bg-gray-100"
+          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100"
         >
           Cancel
         </button>
@@ -261,16 +261,16 @@ function PortalThreadDetail({
 
   return (
     <div>
-      <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
+      <div className="px-6 py-4 border-b border-slate-50 flex items-center gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="p-1.5 rounded-lg text-gray-500 hover:text-gray-800 hover:bg-gray-50"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-50"
           data-testid="portal-thread-detail-back"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <h2 className="text-sm font-bold text-gray-900 flex-1 truncate">{data.thread.subject}</h2>
+        <h2 className="text-sm font-bold text-slate-900 flex-1 truncate">{data.thread.subject}</h2>
         {data.thread.status === 'RESOLVED' && (
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center gap-1">
             <CircleCheck className="h-3 w-3" />
@@ -290,7 +290,7 @@ function PortalThreadDetail({
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Reply&hellip;"
             rows={2}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
             data-testid="portal-thread-detail-composer"
           />
           <div className="flex items-center justify-between">
@@ -326,13 +326,13 @@ function PortalMessageBubble({ message }: { message: MessageRow }) {
           'max-w-[80%] rounded-2xl px-3 py-2',
           isClient
             ? 'bg-brand-600 text-white rounded-tr-sm'
-            : 'bg-gray-100 text-gray-800 rounded-tl-sm',
+            : 'bg-slate-100 text-slate-800 rounded-tl-sm',
         )}
       >
         <p
           className={cn(
             'text-[10px] font-bold uppercase tracking-wider mb-0.5',
-            isClient ? 'text-white/70' : 'text-gray-500',
+            isClient ? 'text-white/70' : 'text-slate-500',
           )}
         >
           {isClient ? 'You' : 'Consultant'}
@@ -341,7 +341,7 @@ function PortalMessageBubble({ message }: { message: MessageRow }) {
         <p
           className={cn(
             'text-[10px] mt-1.5',
-            isClient ? 'text-white/60' : 'text-gray-400',
+            isClient ? 'text-white/60' : 'text-slate-400',
           )}
         >
           {new Date(message.createdAt).toLocaleString('en-GB', {

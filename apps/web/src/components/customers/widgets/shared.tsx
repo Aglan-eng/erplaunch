@@ -16,7 +16,7 @@ export function Stat({
   testid?: string;
 }) {
   const toneClass = {
-    neutral: 'text-gray-900',
+    neutral: 'text-slate-900',
     brand: 'text-brand-700',
     green: 'text-emerald-700',
     yellow: 'text-amber-700',
@@ -24,7 +24,7 @@ export function Stat({
   }[tone];
   return (
     <div data-testid={testid}>
-      <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+      <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
         {label}
       </div>
       <div className={cn('text-xl font-bold tabular-nums mt-0.5', toneClass)}>{value}</div>
@@ -50,7 +50,7 @@ export function ProgressBar({
   }[tone];
   return (
     <div
-      className="h-2 w-full rounded-full bg-gray-100 overflow-hidden"
+      className="h-2 w-full rounded-full bg-slate-100 overflow-hidden"
       data-testid={testid}
       role="progressbar"
       aria-valuenow={Math.round(safe)}
@@ -72,7 +72,7 @@ export function Chip({
   testid?: string;
 }) {
   const cls = {
-    neutral: 'bg-gray-100 text-gray-700',
+    neutral: 'bg-slate-100 text-slate-700',
     brand: 'bg-brand-50 text-brand-700',
     green: 'bg-emerald-50 text-emerald-700',
     yellow: 'bg-amber-50 text-amber-800',

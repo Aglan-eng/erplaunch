@@ -166,8 +166,8 @@ export function SectionSuggestionPanel({
 
   if (suggestionEntries.length === 0) {
     return (
-      <div className="rounded-xl bg-gray-50 border border-gray-200 p-4 mb-6">
-        <div className="flex items-center gap-2 text-sm text-gray-500">
+      <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 mb-6">
+        <div className="flex items-center gap-2 text-sm text-slate-500">
           <CircleCheck className="h-4 w-4 text-green-500" />
           AI has no additional suggestions for this section.
         </div>
@@ -221,14 +221,14 @@ export function SectionSuggestionPanel({
               )}
             >
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-gray-800">
+                <p className="text-xs font-semibold text-slate-800">
                   {question?.label ?? key}
                 </p>
-                <p className="text-sm font-medium text-gray-900 mt-1">
+                <p className="text-sm font-medium text-slate-900 mt-1">
                   {formatValue(value)}
                 </p>
                 {reasoning && (
-                  <p className="text-xs text-gray-500 mt-1 italic">{reasoning}</p>
+                  <p className="text-xs text-slate-500 mt-1 italic">{reasoning}</p>
                 )}
               </div>
               {isAccepted ? (

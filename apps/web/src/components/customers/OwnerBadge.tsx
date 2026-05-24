@@ -31,7 +31,7 @@ export function OwnerBadge({ label, owner, editHref, active = false }: OwnerBadg
     <div
       className={cn(
         'flex items-center gap-2.5 rounded-lg border bg-white px-3 py-2 transition-colors',
-        active ? 'border-brand-300 ring-1 ring-brand-200' : 'border-gray-200',
+        active ? 'border-brand-300 ring-1 ring-brand-200' : 'border-slate-200',
       )}
       data-testid={`owner-badge-${label.toLowerCase().replace(' ', '-')}`}
       data-active={active}
@@ -39,20 +39,20 @@ export function OwnerBadge({ label, owner, editHref, active = false }: OwnerBadg
       <span
         className={cn(
           'inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold',
-          owner ? 'bg-brand-100 text-brand-700' : 'bg-gray-100 text-gray-400',
+          owner ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-400',
         )}
         aria-hidden="true"
       >
         {owner ? ownerInitials(owner.name) : '·'}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-400">
+        <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
           {label}
         </p>
         <p
           className={cn(
             'text-xs font-medium truncate',
-            owner ? 'text-gray-900' : 'text-gray-400 italic',
+            owner ? 'text-slate-900' : 'text-slate-400 italic',
           )}
         >
           {owner ? owner.name : 'Unassigned'}
@@ -60,7 +60,7 @@ export function OwnerBadge({ label, owner, editHref, active = false }: OwnerBadg
       </div>
       <Link
         to={editHref}
-        className="text-gray-400 hover:text-gray-700 p-1 rounded hover:bg-gray-100 transition-colors flex-shrink-0"
+        className="text-slate-400 hover:text-slate-700 p-1 rounded hover:bg-slate-100 transition-colors flex-shrink-0"
         title={`Edit ${label.toLowerCase()} owner`}
         data-testid={`owner-badge-edit-${label.toLowerCase().replace(' ', '-')}`}
       >

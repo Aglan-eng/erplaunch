@@ -44,25 +44,25 @@ const SECTIONS: Section[] = [
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="text-left py-1.5 font-semibold">Stage</th>
                 <th className="text-left py-1.5 font-semibold">Owned by</th>
                 <th className="text-left py-1.5 font-semibold">What it means</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {STAGES.map((s) => (
                 <tr key={s.name}>
-                  <td className="py-1.5 font-semibold text-gray-900">{s.name}</td>
-                  <td className="py-1.5 text-gray-500">{s.phase}</td>
-                  <td className="py-1.5 text-gray-700">{s.meaning}</td>
+                  <td className="py-1.5 font-semibold text-slate-900">{s.name}</td>
+                  <td className="py-1.5 text-slate-500">{s.phase}</td>
+                  <td className="py-1.5 text-slate-700">{s.meaning}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-gray-500 text-xs">
+        <p className="mt-3 text-slate-500 text-xs">
           A few customers never make it through — Lost (sales fell through) and
           Churned (a live customer left) are the two terminal stages.
         </p>
@@ -79,7 +79,7 @@ const SECTIONS: Section[] = [
           lifecycle, the active owner changes — and the badge in the customer
           detail header highlights whichever one is currently in charge.
         </p>
-        <ul className="mt-3 space-y-2 text-sm text-gray-700">
+        <ul className="mt-3 space-y-2 text-sm text-slate-700">
           <li><strong>Sales</strong> — leads, qualifies, sends proposal, closes. Owns Lead through Won.</li>
           <li><strong>Project Lead</strong> — owns delivery. Discovery, Scoping, Build, UAT, Go-live.</li>
           <li><strong>CSM (Customer Success Manager)</strong> — takes over post-go-live. Hypercare, Live SLA, Renewals.</li>
@@ -97,13 +97,13 @@ const SECTIONS: Section[] = [
           A 0–100 score that tells you at a glance whether a customer is in good
           shape. It combines four signals:
         </p>
-        <ul className="mt-3 space-y-1 text-sm text-gray-700 list-disc list-inside">
+        <ul className="mt-3 space-y-1 text-sm text-slate-700 list-disc list-inside">
           <li><strong>Questionnaire completion</strong> — how much of Discovery has been filled in (30 points)</li>
           <li><strong>Open blockers</strong> — fewer is better (25 points)</li>
           <li><strong>Time stuck in stage</strong> — past the target is bad (25 points)</li>
           <li><strong>Pending decisions older than 14 days</strong> — fewer is better (20 points)</li>
         </ul>
-        <p className="mt-3 text-sm text-gray-700">
+        <p className="mt-3 text-sm text-slate-700">
           <strong>Red</strong> = under 30 (act now). <strong>Yellow</strong> = 30–69 (watch).
           <strong> Green</strong> = 70 or above (healthy).
         </p>
@@ -115,12 +115,12 @@ const SECTIONS: Section[] = [
     title: 'Your Inbox — three buckets',
     body: (
       <>
-        <ul className="space-y-2 text-sm text-gray-700">
+        <ul className="space-y-2 text-sm text-slate-700">
           <li><strong>For You</strong> — every alert tied to a customer you currently own at this stage. This is your action list.</li>
           <li><strong>Watching</strong> — customers where you have another role (e.g. Sales sees a Build-stage customer they used to own). You can keep an eye but it is not your job.</li>
           <li><strong>Firm-wide</strong> — admins only. Every alert anywhere in the firm.</li>
         </ul>
-        <p className="mt-3 text-sm text-gray-700">
+        <p className="mt-3 text-sm text-slate-700">
           Six things can trigger an alert: stage overdue, open blocker, pending
           decision, incomplete questionnaire, an incoming handoff, and a
           renewal within 90 days.
@@ -146,7 +146,7 @@ const SECTIONS: Section[] = [
     id: 'reports',
     title: 'The five Reports dashboards',
     body: (
-      <ul className="space-y-2 text-sm text-gray-700">
+      <ul className="space-y-2 text-sm text-slate-700">
         <li><strong>Pipeline</strong> — are we filling the funnel? Stage-by-stage counts and conversion.</li>
         <li><strong>Delivery</strong> — who is slipping vs on-track, what's blocking them, when go-lives are forecasted.</li>
         <li><strong>Customer Health</strong> — distribution across red/yellow/green, churn-risk list.</li>
@@ -161,8 +161,8 @@ export function HelpPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8" data-testid="help-page">
         <header className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">How ERPLaunch works</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-slate-900">How ERPLaunch works</h1>
+          <p className="text-sm text-slate-500 mt-1">
             A plain-English tour of the concepts behind the app. If you ever
             feel unsure what something means, come back here.
           </p>
@@ -171,7 +171,7 @@ export function HelpPage() {
               type="button"
               onClick={replayTour}
               data-testid="help-replay-tour"
-              className="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               Replay the welcome tour
             </button>
@@ -188,7 +188,7 @@ export function HelpPage() {
               key={s.id}
               href={`#${s.id}`}
               data-testid={`help-toc-${s.id}`}
-              className="rounded-full bg-white border border-gray-200 px-3 py-1 text-gray-600 hover:text-gray-900 hover:border-gray-300"
+              className="rounded-full bg-white border border-slate-200 px-3 py-1 text-slate-600 hover:text-slate-900 hover:border-slate-300"
             >
               {s.title}
             </a>
@@ -201,10 +201,10 @@ export function HelpPage() {
               key={s.id}
               id={s.id}
               data-testid={`help-section-${s.id}`}
-              className="bg-white border border-gray-200 rounded-xl p-6"
+              className="bg-white border border-slate-200 rounded-xl p-6"
             >
-              <h2 className="text-lg font-bold text-gray-900 mb-2">{s.title}</h2>
-              <div className="text-sm text-gray-700 leading-relaxed">{s.body}</div>
+              <h2 className="text-lg font-bold text-slate-900 mb-2">{s.title}</h2>
+              <div className="text-sm text-slate-700 leading-relaxed">{s.body}</div>
             </section>
           ))}
         </div>

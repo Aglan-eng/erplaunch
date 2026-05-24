@@ -21,14 +21,14 @@ export function ExampleDrawer() {
       />
       {/* Drawer */}
       <div className="fixed right-0 top-0 h-full w-96 bg-white shadow-xl z-50 flex flex-col">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <Lightbulb className="h-5 w-5 text-amber-500" />
-            <h2 className="font-semibold text-gray-900">Example</h2>
+            <h2 className="font-semibold text-slate-900">Example</h2>
           </div>
           <button
             onClick={closeExample}
-            className="p-1 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
           >
             <X className="h-5 w-5" />
           </button>

@@ -44,12 +44,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">Something went wrong</h2>
-            <p className="text-sm text-gray-500 mb-4">
+            <h2 className="text-lg font-semibold text-slate-900 mb-2">Something went wrong</h2>
+            <p className="text-sm text-slate-500 mb-4">
               An unexpected error occurred. Please try again.
             </p>
             {import.meta.env.DEV && this.state.error && (
-              <pre className="text-xs text-left bg-gray-100 rounded-lg p-3 mb-4 overflow-auto max-h-32 text-red-700">
+              <pre className="text-xs text-left bg-slate-100 rounded-lg p-3 mb-4 overflow-auto max-h-32 text-red-700">
                 {this.state.error.message}
               </pre>
             )}
@@ -62,7 +62,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               </button>
               <button
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                className="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
               >
                 Reload Page
               </button>

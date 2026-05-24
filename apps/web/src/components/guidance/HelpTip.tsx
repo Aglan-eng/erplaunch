@@ -52,7 +52,7 @@ export function HelpTip({
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className="inline-flex items-center justify-center rounded-full text-gray-400 hover:text-brand-600 focus:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-200 transition-colors"
+        className="inline-flex items-center justify-center rounded-full text-slate-400 hover:text-brand-600 focus:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-200 transition-colors"
       >
         <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
@@ -61,13 +61,13 @@ export function HelpTip({
         role="tooltip"
         data-testid={testid ? `${testid}-body` : 'help-tip-body'}
         className={cn(
-          'absolute z-40 w-64 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs leading-relaxed text-gray-700 shadow-lg',
+          'absolute z-40 w-64 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed text-slate-700 shadow-lg',
           placementClass,
           open ? 'block' : 'hidden',
         )}
       >
-        <span className="block font-semibold text-gray-900 mb-0.5">{label}</span>
-        <span className="block text-gray-600">{body}</span>
+        <span className="block font-semibold text-slate-900 mb-0.5">{label}</span>
+        <span className="block text-slate-600">{body}</span>
       </span>
     </span>
   );

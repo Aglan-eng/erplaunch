@@ -12,7 +12,7 @@ export function ProgressBar({ value, className, size = 'md', color = 'brand' }: 
   return (
     <div
       className={cn(
-        'w-full rounded-full bg-gray-100 overflow-hidden',
+        'w-full rounded-full bg-slate-100 overflow-hidden',
         { 'h-1.5': size === 'sm', 'h-2': size === 'md' },
         className
       )}

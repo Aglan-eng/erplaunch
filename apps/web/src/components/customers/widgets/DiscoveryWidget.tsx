@@ -34,7 +34,7 @@ export function DiscoveryWidget({ data }: { data: DiscoveryData }) {
       />
       {data.nextSectionName ? (
         <p
-          className="text-xs text-gray-700"
+          className="text-xs text-slate-700"
           data-testid="widget-discovery-next"
         >
           Next up: <span className="font-semibold">{data.nextSectionName}</span>

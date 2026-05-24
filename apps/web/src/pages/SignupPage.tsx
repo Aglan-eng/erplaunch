@@ -117,7 +117,7 @@ export function SignupPage() {
                 required
                 error={fieldErrors.firmSlug}
               />
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-slate-400">
                 Lowercase, dashes only. Used in URLs and API identifiers.
               </p>
             </div>
@@ -157,14 +157,14 @@ export function SignupPage() {
               Create firm and sign in
             </Button>
 
-            <p className="text-[11px] text-gray-400 text-center">
+            <p className="text-[11px] text-slate-400 text-center">
               By creating a firm you agree to use ERPLaunch on pilot terms —
               stable enough for one engagement, not SLA-backed yet.
             </p>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-gray-100 text-center">
-            <p className="text-sm text-gray-500">
+          <div className="mt-6 pt-6 border-t border-slate-100 text-center">
+            <p className="text-sm text-slate-500">
               Already have a firm?{' '}
               <Link to="/login" className="text-brand-600 hover:text-brand-700 font-medium">
                 Sign in

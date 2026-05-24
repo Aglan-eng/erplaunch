@@ -41,17 +41,17 @@ export function GoogleSignInButton({
     <>
       <a
         href={authApi.googleStartUrl()}
-        className="w-full inline-flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
+        className="w-full inline-flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors shadow-sm"
         // No JS click handler — let the browser handle navigation directly
         // so the consent-screen redirect chain is preserved.
       >
         <GoogleLogo />
         {label}
       </a>
-      <div className="flex items-center gap-3 my-4 text-xs text-gray-400">
-        <div className="flex-1 border-t border-gray-200" />
+      <div className="flex items-center gap-3 my-4 text-xs text-slate-400">
+        <div className="flex-1 border-t border-slate-200" />
         <span>{dividerLabel}</span>
-        <div className="flex-1 border-t border-gray-200" />
+        <div className="flex-1 border-t border-slate-200" />
       </div>
     </>
   );

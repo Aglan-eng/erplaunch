@@ -313,8 +313,8 @@ export function CustomersPage() {
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="customers-page">
         <header className="mb-4 flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Customers</h1>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <h1 className="text-xl font-bold text-slate-900">Customers</h1>
+            <p className="text-xs text-slate-500 mt-0.5">
               {isLoading
                 ? 'Loading…'
                 : `${visibleCustomers.length} customer${visibleCustomers.length === 1 ? '' : 's'} visible`}
@@ -323,7 +323,7 @@ export function CustomersPage() {
           <div className="flex items-center gap-3">
             {/* Search */}
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="search"
                 value={searchInput}
@@ -331,18 +331,18 @@ export function CustomersPage() {
                 placeholder="Search customers…"
                 data-testid="customers-search-input"
                 aria-label="Search customers"
-                className="w-64 pl-8 pr-3 py-1.5 text-sm rounded-lg border border-gray-200 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                className="w-64 pl-8 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-200"
               />
             </div>
             {/* View toggle */}
-            <div className="inline-flex rounded-lg border border-gray-200 bg-white p-0.5">
+            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
               <button
                 type="button"
                 onClick={() => setView('list')}
                 data-testid="customers-view-toggle-list"
                 className={cn(
                   'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                  viewMode === 'list' ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:text-gray-900',
+                  viewMode === 'list' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:text-slate-900',
                 )}
                 aria-pressed={viewMode === 'list'}
               >
@@ -355,7 +355,7 @@ export function CustomersPage() {
                 data-testid="customers-view-toggle-kanban"
                 className={cn(
                   'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                  viewMode === 'kanban' ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:text-gray-900',
+                  viewMode === 'kanban' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:text-slate-900',
                 )}
                 aria-pressed={viewMode === 'kanban'}
               >
@@ -371,7 +371,7 @@ export function CustomersPage() {
             "All" tab keeps the original behaviour of showing every
             stage including LOST/CHURNED. */}
         <div
-          className="mb-3 flex items-center gap-1 border-b border-gray-200"
+          className="mb-3 flex items-center gap-1 border-b border-slate-200"
           data-testid="customers-group-tabs"
           role="tablist"
         >
@@ -389,7 +389,7 @@ export function CustomersPage() {
                   'inline-flex items-center px-3 py-1.5 -mb-px border-b-2 text-sm font-semibold transition-colors',
                   active
                     ? 'border-brand-600 text-brand-700'
-                    : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300',
+                    : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300',
                 )}
               >
                 {t.label}
@@ -400,7 +400,7 @@ export function CustomersPage() {
 
         {/* Filter chips row */}
         <div className="mb-4 flex flex-wrap items-center gap-2" data-testid="customers-filter-row">
-          <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
             Stage
           </span>
           {visibleChipStages.map((s) => {
@@ -415,7 +415,7 @@ export function CustomersPage() {
                   'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium transition-colors border',
                   active
                     ? cn(s.badgeClass, 'border-transparent')
-                    : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+                    : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
                 )}
                 aria-pressed={active}
               >
@@ -423,8 +423,8 @@ export function CustomersPage() {
               </button>
             );
           })}
-          <span className="mx-2 h-4 w-px bg-gray-200" />
-          <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">
+          <span className="mx-2 h-4 w-px bg-slate-200" />
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
             Health
           </span>
           {(['green', 'yellow', 'red'] as const).map((band) => {
@@ -441,7 +441,7 @@ export function CustomersPage() {
                 data-testid={`customers-health-chip-${band}`}
                 className={cn(
                   'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium border transition-colors capitalize',
-                  active ? cn(ring, 'border-transparent') : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300',
+                  active ? cn(ring, 'border-transparent') : 'bg-white text-slate-500 border-slate-200 hover:border-slate-300',
                 )}
                 aria-pressed={active}
               >
@@ -454,7 +454,7 @@ export function CustomersPage() {
               type="button"
               onClick={clearAllFilters}
               data-testid="customers-clear-filters"
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             >
               <X className="h-3 w-3" />
               Clear ({activeFilterCount})
@@ -474,18 +474,18 @@ export function CustomersPage() {
           </div>
         ) : isLoading ? (
           <div
-            className="bg-white border border-gray-200 rounded-lg px-4 py-8 text-center"
+            className="bg-white border border-slate-200 rounded-lg px-4 py-8 text-center"
             data-testid="customers-loading"
           >
-            <p className="text-sm text-gray-500">Loading customers…</p>
+            <p className="text-sm text-slate-500">Loading customers…</p>
           </div>
         ) : visibleCustomers.length === 0 ? (
           <div
-            className="bg-white border border-gray-200 rounded-lg px-4 py-16 text-center"
+            className="bg-white border border-slate-200 rounded-lg px-4 py-16 text-center"
             data-testid="customers-empty"
           >
-            <p className="text-sm font-medium text-gray-900">No customers match these filters</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-sm font-medium text-slate-900">No customers match these filters</p>
+            <p className="text-xs text-slate-500 mt-1">
               Try clearing filters or switching to {viewMode === 'list' ? 'kanban' : 'list'} view.
             </p>
           </div>

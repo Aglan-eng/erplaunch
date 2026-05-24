@@ -34,32 +34,32 @@ export function AccountsPage() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Users className="h-5 w-5 text-brand-600" />
-              <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Customers</h1>
+              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Customers</h1>
             </div>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-slate-500">
               Companies your firm works with. Each customer can have one or more projects.
             </p>
           </div>
           <NewMenu accounts={accounts} onSuccess={invalidate} />
         </header>
 
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
           {q.isLoading ? (
-            <div className="px-6 py-8 text-sm text-gray-500" data-testid="accounts-loading">
+            <div className="px-6 py-8 text-sm text-slate-500" data-testid="accounts-loading">
               Loading customers…
             </div>
           ) : accounts.length === 0 ? (
             <div className="px-6 py-12 text-center" data-testid="accounts-empty">
-              <Users className="h-8 w-8 text-gray-300 mx-auto mb-2" />
-              <p className="text-sm font-medium text-gray-900">No customers yet</p>
-              <p className="text-xs text-gray-500 mt-1 max-w-md mx-auto">
+              <Users className="h-8 w-8 text-slate-300 mx-auto mb-2" />
+              <p className="text-sm font-medium text-slate-900">No customers yet</p>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
                 Hit the <span className="font-semibold">+ New</span> button to create your first
                 lead or customer.
               </p>
             </div>
           ) : (
             <table className="w-full text-sm" data-testid="accounts-table">
-              <thead className="bg-gray-50 text-[10px] uppercase tracking-wider text-gray-500">
+              <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
                   <th className="text-left px-4 py-2 font-semibold">Company</th>
                   <th className="text-left px-4 py-2 font-semibold">Primary contact</th>
@@ -67,7 +67,7 @@ export function AccountsPage() {
                   <th className="text-right px-4 py-2 font-semibold">Worst health</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {accounts.map((a) => (
                   <tr
                     key={a.id}
@@ -77,21 +77,21 @@ export function AccountsPage() {
                     <td className="px-4 py-2.5">
                       <Link
                         to={`/accounts/${a.id}`}
-                        className="text-sm font-medium text-gray-900 hover:text-brand-700"
+                        className="text-sm font-medium text-slate-900 hover:text-brand-700"
                         data-testid={`accounts-row-${a.id}-link`}
                       >
                         {a.name}
                       </Link>
                     </td>
-                    <td className="px-4 py-2.5 text-gray-700">
+                    <td className="px-4 py-2.5 text-slate-700">
                       {a.primaryContactName ?? '—'}
                       {a.primaryContactEmail && (
-                        <span className="text-gray-500 text-xs ml-2">{a.primaryContactEmail}</span>
+                        <span className="text-slate-500 text-xs ml-2">{a.primaryContactEmail}</span>
                       )}
                     </td>
                     <td className="px-4 py-2.5 text-right">
-                      <span className="inline-flex items-center gap-1.5 text-gray-900">
-                        <Briefcase className="h-3.5 w-3.5 text-gray-400" />
+                      <span className="inline-flex items-center gap-1.5 text-slate-900">
+                        <Briefcase className="h-3.5 w-3.5 text-slate-400" />
                         {a.projectCount}
                       </span>
                     </td>
@@ -106,7 +106,7 @@ export function AccountsPage() {
                           {a.worstHealth} · {a.worstHealthBand}
                         </span>
                       ) : (
-                        <span className="text-gray-400 inline-flex items-center gap-1 text-xs">
+                        <span className="text-slate-400 inline-flex items-center gap-1 text-xs">
                           <AlertTriangle className="h-3 w-3" />
                           no projects
                         </span>

@@ -235,7 +235,7 @@ export function WizardShell() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full mx-auto" />
-          <p className="mt-3 text-sm text-gray-500">Loading engagement…</p>
+          <p className="mt-3 text-sm text-slate-500">Loading engagement…</p>
         </div>
       </div>
     );
@@ -244,7 +244,7 @@ export function WizardShell() {
   if (!engagement || !engagementId) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Engagement not found.</p>
+        <p className="text-slate-500">Engagement not found.</p>
       </div>
     );
   }
@@ -360,14 +360,14 @@ export function WizardShell() {
     }
 
     return (
-      <div className="text-center text-sm text-gray-400 mt-16">
+      <div className="text-center text-sm text-slate-400 mt-16">
         Section "{currentSection}" is not yet available.
       </div>
     );
   };
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
+    <div className="flex flex-col h-screen bg-slate-50">
       <WizardTopBar
         clientName={engagement.clientName}
         overallProgress={overall}

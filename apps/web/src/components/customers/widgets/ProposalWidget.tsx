@@ -31,7 +31,7 @@ export function ProposalWidget({
           testid="widget-proposal-arr"
         />
         <div>
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Proposal
           </div>
           {hasProposal ? (

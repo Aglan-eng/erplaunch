@@ -86,13 +86,13 @@ export function PortalBrandedHeader({
           </div>
         )}
         <div>
-          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             <span data-testid="portal-firm-name">{branding.displayName}</span>
-            <span className="mx-1.5 text-gray-300">·</span>
+            <span className="mx-1.5 text-slate-300">·</span>
             Client Project Portal
           </p>
           {clientName && (
-            <h1 className="text-xl font-black text-gray-900 mt-0.5">{clientName}</h1>
+            <h1 className="text-xl font-black text-slate-900 mt-0.5">{clientName}</h1>
           )}
         </div>
       </div>

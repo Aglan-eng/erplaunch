@@ -19,7 +19,7 @@ export function StageHistoryStrip({ history }: StageHistoryStripProps) {
   if (history.length === 0) {
     return (
       <div
-        className="text-sm text-gray-400 italic py-3"
+        className="text-sm text-slate-400 italic py-3"
         data-testid="customer-stage-history-empty"
       >
         No stage transitions yet.
@@ -58,7 +58,7 @@ export function StageHistoryStrip({ history }: StageHistoryStripProps) {
             >
               {entry.isRollback && <Undo2 className="h-3 w-3" />}
               <span>{toDetail.label}</span>
-              <span className="text-[10px] text-gray-500 ml-1">
+              <span className="text-[10px] text-slate-500 ml-1">
                 {formatRelativeTime(entry.createdAt)}
               </span>
             </li>

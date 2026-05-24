@@ -132,7 +132,7 @@ export function LicenseProfileStep({ engagementId, currentLicense }: LicenseProf
       <div className="space-y-6">
         {/* Edition */}
         <div>
-          <h3 className="text-sm font-semibold text-gray-800 mb-3">{adaptorName} Edition</h3>
+          <h3 className="text-sm font-semibold text-slate-800 mb-3">{adaptorName} Edition</h3>
           <div className="grid grid-cols-1 gap-3">
             {editions.map((ed) => (
               <button
@@ -142,12 +142,12 @@ export function LicenseProfileStep({ engagementId, currentLicense }: LicenseProf
                 className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
                   edition === ed.value
                     ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500'
-                    : 'border-gray-200 bg-white hover:border-brand-200 hover:bg-gray-50'
+                    : 'border-slate-200 bg-white hover:border-brand-200 hover:bg-slate-50'
                 }`}
               >
                 <div
                   className={`mt-0.5 h-4 w-4 rounded-full border-2 flex-shrink-0 ${
-                    edition === ed.value ? 'border-brand-600 bg-brand-600' : 'border-gray-300'
+                    edition === ed.value ? 'border-brand-600 bg-brand-600' : 'border-slate-300'
                   }`}
                 >
                   {edition === ed.value && (
@@ -157,8 +157,8 @@ export function LicenseProfileStep({ engagementId, currentLicense }: LicenseProf
                   )}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">{ed.label}</p>
-                  {ed.description && <p className="text-xs text-gray-500 mt-0.5">{ed.description}</p>}
+                  <p className="text-sm font-semibold text-slate-900">{ed.label}</p>
+                  {ed.description && <p className="text-xs text-slate-500 mt-0.5">{ed.description}</p>}
                 </div>
               </button>
             ))}
@@ -168,7 +168,7 @@ export function LicenseProfileStep({ engagementId, currentLicense }: LicenseProf
         {/* Modules */}
         {moduleCatalog.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold text-gray-800 mb-3">Licensed Modules</h3>
+            <h3 className="text-sm font-semibold text-slate-800 mb-3">Licensed Modules</h3>
             <div className="grid grid-cols-2 gap-2">
               {moduleCatalog.map((mod) => {
                 const active = modules.includes(mod.value);
@@ -178,13 +178,13 @@ export function LicenseProfileStep({ engagementId, currentLicense }: LicenseProf
                     type="button"
                     onClick={() => toggleModule(mod.value)}
                     className={`flex items-start gap-2 rounded-lg border p-3 text-left transition-all ${
-                      active ? 'border-brand-400 bg-brand-50' : 'border-gray-200 bg-white hover:border-gray-300'
+                      active ? 'border-brand-400 bg-brand-50' : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
-                    <CircleCheck className={`h-4 w-4 mt-0.5 flex-shrink-0 ${active ? 'text-brand-600' : 'text-gray-200'}`} />
+                    <CircleCheck className={`h-4 w-4 mt-0.5 flex-shrink-0 ${active ? 'text-brand-600' : 'text-slate-200'}`} />
                     <div>
-                      <p className="text-xs font-semibold text-gray-900">{mod.label}</p>
-                      {mod.description && <p className="text-xs text-gray-500">{mod.description}</p>}
+                      <p className="text-xs font-semibold text-slate-900">{mod.label}</p>
+                      {mod.description && <p className="text-xs text-slate-500">{mod.description}</p>}
                     </div>
                   </button>
                 );

@@ -12,7 +12,7 @@ export function UatWidget({ data, customerId }: { data: UatData; customerId: str
     <div className="space-y-3" data-testid="widget-uat">
       <div className="grid grid-cols-3 gap-4">
         <div data-testid="widget-uat-blockers">
-          <div className="text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
             Blockers
           </div>
           <Chip tone={data.openBlockerCount > 0 ? 'red' : 'green'}>

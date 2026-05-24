@@ -85,15 +85,15 @@ export function PortalClientQuestions({ token, authenticated }: PortalClientQues
 
   return (
     <div
-      className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+      className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
       data-testid="portal-client-questions"
     >
-      <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
+      <div className="px-6 py-4 border-b border-slate-50 flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0">
           <MessageCircle className="h-4 w-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-sm font-bold text-gray-900">Questions for you</h2>
+          <h2 className="text-sm font-bold text-slate-900">Questions for you</h2>
         </div>
         <span
           className="text-[10px] font-bold bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full"
@@ -103,7 +103,7 @@ export function PortalClientQuestions({ token, authenticated }: PortalClientQues
         </span>
       </div>
       <div className="p-6">
-        <p className="text-xs text-gray-400 mb-4 bg-blue-50/40 rounded-lg px-3 py-2 border border-blue-100/70">
+        <p className="text-xs text-slate-400 mb-4 bg-blue-50/40 rounded-lg px-3 py-2 border border-blue-100/70">
           Your consultant has flagged the questions below for you to answer. Submissions are
           reviewed before they become part of the design — you can re-submit if a previous answer
           was rejected.
@@ -146,19 +146,19 @@ function PortalQuestionCard({
     <div
       className={cn(
         'rounded-2xl border bg-white p-4 transition-colors',
-        submitted ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-100',
+        submitted ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-100',
       )}
       data-testid={`portal-question-${question.id}`}
     >
       <div className="flex items-start gap-2 mb-2">
         <MessageCircle className="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
             {question.flow} · {question.section}
           </p>
-          <p className="text-sm font-semibold text-gray-900 mt-0.5">{question.label}</p>
+          <p className="text-sm font-semibold text-slate-900 mt-0.5">{question.label}</p>
           {question.helpBody && (
-            <p className="text-xs text-gray-500 mt-1 leading-relaxed">{question.helpBody}</p>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">{question.helpBody}</p>
           )}
         </div>
       </div>
@@ -207,7 +207,7 @@ function QuestionInput({
   switch (question.inputType) {
     case 'BOOLEAN':
       return (
-        <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden">
+        <div className="inline-flex rounded-lg border border-slate-200 overflow-hidden">
           {[true, false].map((v) => (
             <button
               type="button"
@@ -236,7 +236,7 @@ function QuestionInput({
                 'flex items-start gap-3 rounded-lg border p-2.5 cursor-pointer transition-colors',
                 value === opt.value
                   ? 'border-brand-500 bg-brand-50/50'
-                  : 'border-gray-200 bg-white hover:border-brand-300',
+                  : 'border-slate-200 bg-white hover:border-brand-300',
               )}
             >
               <input
@@ -268,7 +268,7 @@ function QuestionInput({
                 key={opt.value}
                 className={cn(
                   'flex items-start gap-3 rounded-lg border p-2.5 cursor-pointer transition-colors',
-                  checked ? 'border-brand-500 bg-brand-50/50' : 'border-gray-200 bg-white hover:border-brand-300',
+                  checked ? 'border-brand-500 bg-brand-50/50' : 'border-slate-200 bg-white hover:border-brand-300',
                 )}
               >
                 <input
@@ -308,7 +308,7 @@ function QuestionInput({
               ? 'One item per line — your consultant will refine this during review.'
               : 'Your answer'
           }
-          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -318,7 +318,7 @@ function QuestionInput({
           type="number"
           value={typeof value === 'number' ? value : (value === '' ? '' : value as number)}
           onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))}
-          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+          className="w-48 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -328,7 +328,7 @@ function QuestionInput({
           type="date"
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(e.target.value)}
-          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+          className="w-48 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -339,7 +339,7 @@ function QuestionInput({
           type="text"
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
   }

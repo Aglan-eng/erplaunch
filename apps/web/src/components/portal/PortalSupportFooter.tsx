@@ -27,7 +27,7 @@ export interface PortalSupportFooterProps {
 export function PortalSupportFooter({ branding, className }: PortalSupportFooterProps) {
   if (!branding.supportEmail) return null;
   return (
-    <p className={cn('text-xs text-gray-400', className)}>
+    <p className={cn('text-xs text-slate-400', className)}>
       Need help?{' '}
       <a
         href={`mailto:${branding.supportEmail}`}

@@ -45,8 +45,8 @@ function SectionHeading({ icon: Icon, title, subtitle }: { icon: React.ElementTy
         <Icon className="h-4.5 w-4.5 text-brand-600" />
       </div>
       <div>
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
       </div>
     </div>
   );
@@ -87,34 +87,34 @@ function MemberRow({
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
             placeholder="Full name"
-            className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
           />
           <input
             value={form.role}
             onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
             placeholder="Role / title"
-            className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
           />
           <input
             value={form.email}
             onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
             placeholder="Email (optional)"
             type="email"
-            className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
           />
           <input
             value={form.phone}
             onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
             placeholder="Phone (optional)"
-            className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+            className="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
           />
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-xs text-gray-600 font-medium">Team:</label>
+          <label className="text-xs text-slate-600 font-medium">Team:</label>
           <select
             value={form.team}
             onChange={(e) => setForm((f) => ({ ...f, team: e.target.value }))}
-            className="px-2 py-1 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+            className="px-2 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
           >
             <option value="CLIENT">Client</option>
             <option value="CONSULTANT">Consultant</option>
@@ -122,7 +122,7 @@ function MemberRow({
           <div className="flex-1" />
           <button
             onClick={() => setEditing(false)}
-            className="px-2.5 py-1 text-xs rounded-lg border border-gray-200 hover:bg-gray-100 text-gray-600"
+            className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600"
           >Cancel</button>
           <button
             onClick={() => updateMutation.mutate()}
@@ -141,7 +141,7 @@ function MemberRow({
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50/70 px-4 py-2.5 group">
+    <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-2.5 group">
       <div className={cn(
         'h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold',
         isOfoq ? 'bg-violet-100 text-violet-700' : 'bg-blue-100 text-blue-700'
@@ -149,8 +149,8 @@ function MemberRow({
         {m.name.charAt(0).toUpperCase()}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 truncate">{m.name}</p>
-        <p className="text-xs text-gray-500">{m.role}</p>
+        <p className="text-sm font-semibold text-slate-900 truncate">{m.name}</p>
+        <p className="text-xs text-slate-500">{m.role}</p>
         <div className="flex items-center gap-3 mt-0.5 flex-wrap">
           {m.email && (
             <a href={`mailto:${m.email}`}
@@ -159,7 +159,7 @@ function MemberRow({
             </a>
           )}
           {m.phone && (
-            <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+            <span className="inline-flex items-center gap-1 text-xs text-slate-400">
               <Phone className="h-3 w-3" />{m.phone}
             </span>
           )}
@@ -167,7 +167,7 @@ function MemberRow({
       </div>
       <button
         onClick={() => { setForm({ name: m.name, role: m.role, team: m.team, email: m.email ?? '', phone: m.phone ?? '' }); setEditing(true); }}
-        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-blue-50 text-gray-300 hover:text-blue-500 transition-all"
+        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-blue-50 text-slate-300 hover:text-blue-500 transition-all"
         title="Edit member"
       >
         <Pencil className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ function MemberRow({
       <button
         onClick={onDelete}
         disabled={isDeleting}
-        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-50 text-gray-300 hover:text-red-500 transition-all disabled:opacity-50"
+        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-50 text-slate-300 hover:text-red-500 transition-all disabled:opacity-50"
       >
         {isDeleting ? <Loader className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
       </button>
@@ -238,7 +238,7 @@ function AddMemberForm({
             onBlur={() => setTouched((t) => ({ ...t, name: true }))}
             className={cn(
               "w-full rounded-lg border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2",
-              nameError ? "border-red-300 focus:ring-red-400" : "border-gray-200 focus:ring-brand-400"
+              nameError ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-brand-400"
             )}
           />
           {nameError && <p className="text-xs text-red-500 mt-1">{nameError}</p>}
@@ -247,7 +247,7 @@ function AddMemberForm({
           placeholder={isOfoq ? 'Role (e.g. Project Manager)' : 'Role (e.g. CFO)'}
           value={form.role}
           onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
-          className="col-span-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="col-span-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
         <div>
           <input
@@ -257,7 +257,7 @@ function AddMemberForm({
             onBlur={() => setTouched((t) => ({ ...t, email: true }))}
             className={cn(
               "w-full rounded-lg border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2",
-              emailError ? "border-red-300 focus:ring-red-400" : "border-gray-200 focus:ring-brand-400"
+              emailError ? "border-red-300 focus:ring-red-400" : "border-slate-200 focus:ring-brand-400"
             )}
           />
           {emailError && <p className="text-xs text-red-500 mt-1">{emailError}</p>}
@@ -266,13 +266,13 @@ function AddMemberForm({
           placeholder="Phone"
           value={form.phone}
           onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
         />
       </div>
       <div className="flex gap-2 pt-1">
         <button
           onClick={() => { setOpen(false); setForm({ name: '', role: '', email: '', phone: '' }); }}
-          className="flex-1 rounded-lg border border-gray-200 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+          className="flex-1 rounded-lg border border-slate-200 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
         >
           Cancel
         </button>
@@ -397,12 +397,12 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
 
       {/* ── Page title ──────────────────────────────────────────────────────── */}
       <div>
-        <h2 className="text-xl font-black text-gray-900">Project Setup</h2>
-        <p className="text-sm text-gray-500 mt-1">Configure project details, timeline, and team for this engagement.</p>
+        <h2 className="text-xl font-black text-slate-900">Project Setup</h2>
+        <p className="text-sm text-slate-500 mt-1">Configure project details, timeline, and team for this engagement.</p>
       </div>
 
       {/* ── Client Name ─────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={Pencil} title="Client Name" subtitle="The organisation you are implementing NetSuite for." />
         {editingName ? (
           <div className="flex gap-2">
@@ -411,7 +411,7 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
               value={nameVal}
               onChange={(e) => setNameVal(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') nameMutation.mutate(); if (e.key === 'Escape') setEditingName(false); }}
-              className="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-400"
             />
             <button onClick={() => nameMutation.mutate()} disabled={nameMutation.isPending || !nameVal.trim()}
               className="rounded-xl bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700 disabled:opacity-50 flex items-center gap-1.5">
@@ -419,15 +419,15 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
               Save
             </button>
             <button onClick={() => { setEditingName(false); setNameVal(eng?.clientName ?? ''); }}
-              className="rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-500 hover:bg-gray-50">
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-slate-500 hover:bg-slate-50">
               Cancel
             </button>
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            <span className="text-lg font-bold text-gray-900">{eng?.clientName}</span>
+            <span className="text-lg font-bold text-slate-900">{eng?.clientName}</span>
             <button onClick={() => setEditingName(true)}
-              className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors">
+              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors">
               <Pencil className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -435,17 +435,17 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
       </div>
 
       {/* ── Project Stage ────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={ArrowRight} title="Project Stage" subtitle="Current implementation phase. Advance when the team is ready." />
         <div className="flex items-center gap-3 flex-wrap">
           {STAGES.map((s, i) => (
             <React.Fragment key={s}>
               <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold',
-                eng?.status === s ? STAGE_COLORS[s] : 'bg-gray-50 text-gray-400')}>
+                eng?.status === s ? STAGE_COLORS[s] : 'bg-slate-50 text-slate-400')}>
                 {eng?.status === s && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
                 {STAGE_LABELS[s]}
               </span>
-              {i < STAGES.length - 1 && <ArrowRight className="h-3 w-3 text-gray-200 flex-shrink-0" />}
+              {i < STAGES.length - 1 && <ArrowRight className="h-3 w-3 text-slate-200 flex-shrink-0" />}
             </React.Fragment>
           ))}
         </div>
@@ -467,30 +467,30 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
       </div>
 
       {/* ── Project Dates ─────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading icon={CalendarDays} title="Project Timeline" subtitle="Set the start and contract end dates to track deadlines." />
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
               Start Date
             </label>
             <input
               type="date"
               value={startDate}
               onChange={(e) => { setStartDate(e.target.value); setDatesDirty(true); }}
-              className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
               Contract End Date
             </label>
             <input
               type="date"
               value={contractEndDate}
               onChange={(e) => { setContractEndDate(e.target.value); setDatesDirty(true); }}
-              className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
             />
           </div>
         </div>
@@ -507,9 +507,9 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
 
         {/* Duration summary */}
         {startDate && contractEndDate && (
-          <p className="mt-2 text-xs text-gray-400">
+          <p className="mt-2 text-xs text-slate-400">
             Project duration:{' '}
-            <span className="font-semibold text-gray-600">
+            <span className="font-semibold text-slate-600">
               {Math.ceil((new Date(contractEndDate).getTime() - new Date(startDate).getTime()) / 86400000)} days
             </span>
             {' '}({fmt(startDate)} → {fmt(contractEndDate)})
@@ -529,7 +529,7 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
       </div>
 
       {/* ── Committee ─────────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
         <SectionHeading
           icon={Users}
           title="Project Committee"
@@ -544,7 +544,7 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
               <div className="h-5 w-5 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
                 <span className="text-[9px] font-black text-blue-700">C</span>
               </div>
-              <h4 className="text-sm font-bold text-gray-700">Client Team</h4>
+              <h4 className="text-sm font-bold text-slate-700">Client Team</h4>
               <span className="rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold px-2 py-0.5 border border-blue-100">
                 {clientTeam.length} {clientTeam.length === 1 ? 'member' : 'members'}
               </span>
@@ -564,7 +564,7 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
             </div>
           </div>
 
-          <div className="border-t border-gray-100" />
+          <div className="border-t border-slate-100" />
 
           {/* ── Ofoq Team ───────────────────────────────────────────────────── */}
           <div>
@@ -572,7 +572,7 @@ export function ProjectSetupStep({ engagementId }: { engagementId: string }) {
               <div className="h-5 w-5 rounded-full bg-violet-100 flex items-center justify-center flex-shrink-0">
                 <span className="text-[9px] font-black text-violet-700">O</span>
               </div>
-              <h4 className="text-sm font-bold text-gray-700">Consultant Team</h4>
+              <h4 className="text-sm font-bold text-slate-700">Consultant Team</h4>
               <span className="rounded-full bg-violet-50 text-violet-600 text-[10px] font-bold px-2 py-0.5 border border-violet-100">
                 {ofoqTeam.length} {ofoqTeam.length === 1 ? 'member' : 'members'}
               </span>
@@ -683,16 +683,16 @@ function ClientQuestionAllowlistEditor({ selected, saving, onChange }: ClientQue
         className="w-full flex items-center justify-between text-left"
       >
         <div>
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Questions assignable to client</p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Questions assignable to client</p>
+          <p className="text-xs text-slate-500 mt-1">
             {totalSelected === 0
               ? 'No questions selected — the client portal won\'t show any wizard questions.'
               : `${totalSelected} question${totalSelected === 1 ? '' : 's'} selected across ${flowsWithQuestions.filter((f) => f.totalSelected > 0).length} flow${flowsWithQuestions.filter((f) => f.totalSelected > 0).length === 1 ? '' : 's'}.`}
           </p>
         </div>
         {open
-          ? <ChevronDown className="h-4 w-4 text-gray-400 flex-shrink-0" />
-          : <ChevronRight className="h-4 w-4 text-gray-400 flex-shrink-0" />}
+          ? <ChevronDown className="h-4 w-4 text-slate-400 flex-shrink-0" />
+          : <ChevronRight className="h-4 w-4 text-slate-400 flex-shrink-0" />}
       </button>
 
       {open && (
@@ -700,7 +700,7 @@ function ClientQuestionAllowlistEditor({ selected, saving, onChange }: ClientQue
           {flowsWithQuestions.map((flow) => {
             const isFlowOpen = openFlow === flow.flowKey;
             return (
-              <div key={flow.flowKey} className="rounded-xl border border-gray-200 bg-gray-50/50">
+              <div key={flow.flowKey} className="rounded-xl border border-slate-200 bg-slate-50/50">
                 <div className="flex items-center justify-between px-3 py-2.5">
                   <button
                     type="button"
@@ -708,13 +708,13 @@ function ClientQuestionAllowlistEditor({ selected, saving, onChange }: ClientQue
                     className="flex items-center gap-2 flex-1 text-left"
                   >
                     {isFlowOpen
-                      ? <ChevronDown className="h-3.5 w-3.5 text-gray-400" />
-                      : <ChevronRight className="h-3.5 w-3.5 text-gray-400" />}
+                      ? <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                      : <ChevronRight className="h-3.5 w-3.5 text-slate-400" />}
                     <span className={cn('text-[10px] font-black px-1.5 py-0.5 rounded tracking-wide', flow.badgeClass)}>
                       {flow.badge}
                     </span>
-                    <span className="text-xs font-semibold text-gray-700">{flow.label}</span>
-                    <span className="text-[10px] text-gray-400 tabular-nums">
+                    <span className="text-xs font-semibold text-slate-700">{flow.label}</span>
+                    <span className="text-[10px] text-slate-400 tabular-nums">
                       {flow.totalSelected} / {flow.questions.length}
                     </span>
                   </button>
@@ -731,29 +731,29 @@ function ClientQuestionAllowlistEditor({ selected, saving, onChange }: ClientQue
                       type="button"
                       onClick={() => clearFlow(flow.flowKey)}
                       disabled={saving || flow.totalSelected === 0}
-                      className="text-[10px] font-semibold text-gray-500 hover:text-gray-700 px-2 py-1 disabled:opacity-50"
+                      className="text-[10px] font-semibold text-slate-500 hover:text-slate-700 px-2 py-1 disabled:opacity-50"
                     >
                       Clear
                     </button>
                   </div>
                 </div>
                 {isFlowOpen && (
-                  <div className="px-3 pb-3 space-y-3 border-t border-gray-200/60 pt-2">
+                  <div className="px-3 pb-3 space-y-3 border-t border-slate-200/60 pt-2">
                     {Array.from(flow.bySection.entries()).map(([section, qs]) => (
                       <div key={section}>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">{section}</p>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">{section}</p>
                         <div className="space-y-1">
                           {qs.map((q) => (
                             <label
                               key={q.id}
-                              className="flex items-start gap-2 text-xs text-gray-700 cursor-pointer hover:bg-white rounded px-1.5 py-1 transition-colors"
+                              className="flex items-start gap-2 text-xs text-slate-700 cursor-pointer hover:bg-white rounded px-1.5 py-1 transition-colors"
                             >
                               <input
                                 type="checkbox"
                                 checked={selectedSet.has(q.id)}
                                 onChange={() => toggleQuestion(q.id)}
                                 disabled={saving}
-                                className="mt-0.5 h-3.5 w-3.5 rounded border-gray-300 text-brand-600 focus:ring-brand-400 cursor-pointer disabled:opacity-50"
+                                className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-400 cursor-pointer disabled:opacity-50"
                               />
                               <span className="flex-1 leading-snug">{q.label}</span>
                             </label>
@@ -782,7 +782,7 @@ function Toggle({ checked, onChange, disabled }: { checked: boolean; onChange: (
       disabled={disabled}
       className={cn(
         'relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-200 flex-shrink-0',
-        checked ? 'bg-brand-600' : 'bg-gray-200',
+        checked ? 'bg-brand-600' : 'bg-slate-200',
         disabled && 'opacity-40 cursor-not-allowed'
       )}
     >
@@ -1071,11 +1071,11 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
   const PRIORITY_COLORS: Record<string, string> = {
     HIGH: 'text-red-600 bg-red-50 border-red-200',
     MEDIUM: 'text-amber-600 bg-amber-50 border-amber-200',
-    LOW: 'text-gray-500 bg-gray-50 border-gray-200',
+    LOW: 'text-slate-500 bg-slate-50 border-slate-200',
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
       {/* Header */}
       <div className="p-6 pb-5">
         <SectionHeading
@@ -1087,8 +1087,8 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
         {/* Link area */}
         {portalUrl ? (
           <div className="space-y-2.5">
-            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5">
-              <p className="flex-1 text-xs text-gray-600 font-mono truncate">{portalUrl}</p>
+            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <p className="flex-1 text-xs text-slate-600 font-mono truncate">{portalUrl}</p>
               <button
                 onClick={copyUrl}
                 className="flex-shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors"
@@ -1105,17 +1105,17 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
               >
                 <ArrowRight className="h-3.5 w-3.5" />Preview Portal
               </a>
-              <span className="text-gray-200">·</span>
+              <span className="text-slate-200">·</span>
               <button onClick={() => generateMutation.mutate()} disabled={generateMutation.isPending}
-                className="text-xs font-semibold text-gray-400 hover:text-gray-600 underline-offset-2 hover:underline transition-colors disabled:opacity-50">
+                className="text-xs font-semibold text-slate-400 hover:text-slate-600 underline-offset-2 hover:underline transition-colors disabled:opacity-50">
                 {generateMutation.isPending ? 'Regenerating…' : 'Regenerate link'}
               </button>
-              <span className="text-gray-200">·</span>
+              <span className="text-slate-200">·</span>
               <button onClick={() => setShowSettings((s) => !s)}
                 className="text-xs font-semibold text-brand-600 hover:text-brand-700 underline-offset-2 hover:underline transition-colors">
                 {showSettings ? 'Hide settings' : 'Portal settings'}
               </button>
-              <span className="text-gray-200">·</span>
+              <span className="text-slate-200">·</span>
               <button onClick={() => setShowTodos((s) => !s)}
                 className="text-xs font-semibold text-brand-600 hover:text-brand-700 underline-offset-2 hover:underline transition-colors flex items-center gap-1">
                 <ListTodo className="h-3 w-3" />{showTodos ? 'Hide action items' : 'Manage action items'}
@@ -1129,7 +1129,7 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
               {generateMutation.isPending ? <><Loader className="h-4 w-4 animate-spin" />Generating…</> : <><Link className="h-4 w-4" />Generate Portal Link</>}
             </button>
             <button onClick={() => setShowSettings((s) => !s)}
-              className="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+              className="text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors">
               {showSettings ? 'Hide settings ↑' : 'Configure what clients can see →'}
             </button>
           </div>
@@ -1137,11 +1137,11 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
 
         {/* Send Portal Invites */}
         {portalUrl && (
-          <div className="mt-4 pt-4 border-t border-gray-100">
+          <div className="mt-4 pt-4 border-t border-slate-100">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
-                <p className="text-sm font-semibold text-gray-800">Kick-off Portal Access</p>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-sm font-semibold text-slate-800">Kick-off Portal Access</p>
+                <p className="text-xs text-slate-500 mt-0.5">
                   {clientMembersWithEmail.length > 0
                     ? `Send personalised invite emails to ${clientMembersWithEmail.length} client member${clientMembersWithEmail.length !== 1 ? 's' : ''} with email addresses.`
                     : 'Add email addresses to client members to enable email invites.'
@@ -1172,8 +1172,8 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
 
       {/* Action Items (Todos) panel */}
       {showTodos && (
-        <div className="border-t border-gray-100 bg-gray-50/40 px-6 py-5 space-y-4">
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+        <div className="border-t border-slate-100 bg-slate-50/40 px-6 py-5 space-y-4">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
             <ListTodo className="h-3.5 w-3.5" />Client Action Items
           </p>
 
@@ -1185,10 +1185,10 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
                 onChange={(e) => setNewTodoTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && newTodoTitle.trim() && createTodoMutation.mutate()}
                 placeholder="New action item title…"
-                className="flex-1 px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
+                className="flex-1 px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
               />
               <select value={newTodoPriority} onChange={(e) => setNewTodoPriority(e.target.value)}
-                className="px-2 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none">
+                className="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none">
                 <option value="HIGH">High</option>
                 <option value="MEDIUM">Medium</option>
                 <option value="LOW">Low</option>
@@ -1196,11 +1196,11 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
             </div>
             <div className="flex gap-2">
               <input type="date" value={newTodoDue} onChange={(e) => setNewTodoDue(e.target.value)}
-                className="px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-300 flex-1" />
+                className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-300 flex-1" />
               <input value={newTodoAssignedTo} onChange={(e) => setNewTodoAssignedTo(e.target.value)}
                 placeholder="Assigned to (name)…"
                 list={`members-${engagementId}`}
-                className="px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-300 flex-1" />
+                className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-300 flex-1" />
               <datalist id={`members-${engagementId}`}>
                 {(membersData ?? []).filter((m) => m.team === 'CLIENT').map((m) => (
                   <option key={m.id} value={m.name} />
@@ -1218,28 +1218,28 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
 
           {/* Todo list */}
           {todos.length === 0 ? (
-            <p className="text-xs text-gray-400 text-center py-3">No action items yet — add one above.</p>
+            <p className="text-xs text-slate-400 text-center py-3">No action items yet — add one above.</p>
           ) : (
             <div className="space-y-2">
               {todos.map((todo) => (
                 <div key={todo.id} className={cn('flex items-start gap-3 p-3 rounded-xl border bg-white',
-                  todo.completedAt ? 'opacity-60 border-gray-100' : 'border-gray-200')}>
-                  <CheckSquare className={cn('h-4 w-4 mt-0.5 flex-shrink-0', todo.completedAt ? 'text-green-500' : 'text-gray-300')} />
+                  todo.completedAt ? 'opacity-60 border-slate-100' : 'border-slate-200')}>
+                  <CheckSquare className={cn('h-4 w-4 mt-0.5 flex-shrink-0', todo.completedAt ? 'text-green-500' : 'text-slate-300')} />
                   <div className="flex-1 min-w-0">
-                    <p className={cn('text-sm font-semibold', todo.completedAt ? 'line-through text-gray-400' : 'text-gray-800')}>
+                    <p className={cn('text-sm font-semibold', todo.completedAt ? 'line-through text-slate-400' : 'text-slate-800')}>
                       {todo.title}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                       <span className={cn('text-[10px] font-bold px-1.5 py-0.5 rounded border', PRIORITY_COLORS[todo.priority ?? ''])}>
                         {todo.priority}
                       </span>
-                      {todo.assignedTo && <span className="text-[10px] text-gray-400">→ {todo.assignedTo}</span>}
-                      {todo.dueDate && <span className="text-[10px] text-gray-400">Due {new Date(todo.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>}
+                      {todo.assignedTo && <span className="text-[10px] text-slate-400">→ {todo.assignedTo}</span>}
+                      {todo.dueDate && <span className="text-[10px] text-slate-400">Due {new Date(todo.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>}
                       {todo.completedAt && todo.completedBy && <span className="text-[10px] text-green-600">✓ {todo.completedBy}</span>}
                     </div>
                   </div>
                   <button onClick={() => deleteTodoMutation.mutate(todo.id)}
-                    className="p-1 text-gray-300 hover:text-red-400 transition-colors flex-shrink-0">
+                    className="p-1 text-slate-300 hover:text-red-400 transition-colors flex-shrink-0">
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -1251,17 +1251,17 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
 
       {/* Settings panel */}
       {showSettings && (
-        <div className="border-t border-gray-100 bg-gray-50/60 px-6 py-5 space-y-5">
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Portal Visibility Settings</p>
+        <div className="border-t border-slate-100 bg-slate-50/60 px-6 py-5 space-y-5">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Portal Visibility Settings</p>
           {settingsLoading ? (
-            <div className="flex items-center gap-2 text-sm text-gray-400"><Loader className="h-4 w-4 animate-spin" />Loading…</div>
+            <div className="flex items-center gap-2 text-sm text-slate-400"><Loader className="h-4 w-4 animate-spin" />Loading…</div>
           ) : (
             <div className="space-y-3">
               {SECTION_TOGGLES.map(({ key, label, description, guidance }) => (
                 <div key={key} className="flex items-center gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-semibold text-gray-800">{label}</p>
+                      <p className="text-sm font-semibold text-slate-800">{label}</p>
                       <HelpTip
                         title={guidance.title}
                         body={guidance.body}
@@ -1269,26 +1269,26 @@ function ClientPortalCard({ engagementId }: { engagementId: string }) {
                         note={guidance.note}
                       />
                     </div>
-                    <p className="text-xs text-gray-500">{description}</p>
+                    <p className="text-xs text-slate-500">{description}</p>
                   </div>
                   <Toggle checked={!!settings[key as keyof PortalSettings]}
                     onChange={(v) => handleToggle(key, v)} disabled={saveMutation.isPending} />
                 </div>
               ))}
-              <div className="pt-3 border-t border-gray-200">
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
-                  Welcome Message <span className="font-normal normal-case text-gray-400">(optional)</span>
+              <div className="pt-3 border-t border-slate-200">
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                  Welcome Message <span className="font-normal normal-case text-slate-400">(optional)</span>
                 </label>
                 <textarea rows={2} placeholder="Add a welcome note shown at the top of the portal…"
                   defaultValue={settings.customMessage} onBlur={(e) => handleMessageChange(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none" />
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none" />
               </div>
 
               {/* Phase 36 — Allowlist editor for client-answerable wizard
                   questions. Selected IDs land in
                   portalSettings.clientAnsweredQuestionIds and are filtered
                   by the portal endpoint when serving PortalClientQuestions. */}
-              <div className="pt-3 border-t border-gray-200">
+              <div className="pt-3 border-t border-slate-200">
                 <ClientQuestionAllowlistEditor
                   selected={settings.clientAnsweredQuestionIds ?? []}
                   saving={saveMutation.isPending}

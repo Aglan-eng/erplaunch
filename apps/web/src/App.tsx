@@ -45,7 +45,7 @@ function PageLoader() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
         <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full mx-auto" />
-        <p className="text-sm text-gray-400 mt-3">Loading...</p>
+        <p className="text-sm text-slate-400 mt-3">Loading...</p>
       </div>
     </div>
   );

@@ -57,7 +57,7 @@ export function VerifyEmailPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-emerald-50">
                 <Loader2 className="h-5 w-5 text-emerald-600 animate-spin" />
               </div>
-              <p className="text-sm text-gray-500">Checking your verification link…</p>
+              <p className="text-sm text-slate-500">Checking your verification link…</p>
             </div>
           )}
           {status === 'ok' && (
@@ -65,8 +65,8 @@ export function VerifyEmailPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-green-50">
                 <CheckCircle2 className="h-5 w-5 text-green-600" />
               </div>
-              <h2 className="text-base font-semibold text-gray-900">Email verified</h2>
-              <p className="text-sm text-gray-500">Sending you to your inbox…</p>
+              <h2 className="text-base font-semibold text-slate-900">Email verified</h2>
+              <p className="text-sm text-slate-500">Sending you to your inbox…</p>
               <Link to="/inbox" className="inline-block text-sm text-emerald-700 hover:text-emerald-900 font-medium">
                 Take me there now →
               </Link>
@@ -77,8 +77,8 @@ export function VerifyEmailPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-rose-50">
                 <ShieldAlert className="h-5 w-5 text-rose-600" />
               </div>
-              <h2 className="text-base font-semibold text-gray-900">Link is invalid or expired</h2>
-              <p className="text-sm text-gray-500">
+              <h2 className="text-base font-semibold text-slate-900">Link is invalid or expired</h2>
+              <p className="text-sm text-slate-500">
                 Sign in and use the "Resend verification" banner on your dashboard to get a fresh link.
               </p>
               <Link to="/login" className="inline-block text-sm text-emerald-700 hover:text-emerald-900 font-medium">
@@ -91,8 +91,8 @@ export function VerifyEmailPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-amber-50">
                 <ShieldAlert className="h-5 w-5 text-amber-600" />
               </div>
-              <h2 className="text-base font-semibold text-gray-900">Link is incomplete</h2>
-              <p className="text-sm text-gray-500">
+              <h2 className="text-base font-semibold text-slate-900">Link is incomplete</h2>
+              <p className="text-sm text-slate-500">
                 The verification link is missing its token. Open it again from your email, or request a fresh one from the dashboard.
               </p>
               <Link to="/login" className="inline-block text-sm text-emerald-700 hover:text-emerald-900 font-medium">

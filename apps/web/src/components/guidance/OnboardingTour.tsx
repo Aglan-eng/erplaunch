@@ -114,7 +114,7 @@ export function OnboardingTour({ forceShow = false }: OnboardingTourProps) {
       aria-modal="true"
       aria-label="ERPLaunch onboarding tour"
       data-testid="onboarding-tour"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm"
     >
       <div className="w-full max-w-md mx-4 rounded-2xl bg-white shadow-xl overflow-hidden">
         <div className="px-6 pt-6 pb-4 flex items-start gap-4">
@@ -124,13 +124,13 @@ export function OnboardingTour({ forceShow = false }: OnboardingTourProps) {
           <div className="flex-1 min-w-0">
             <h2
               data-testid={`onboarding-tour-step-${step}-title`}
-              className="text-base font-bold text-gray-900"
+              className="text-base font-bold text-slate-900"
             >
               {current.title}
             </h2>
             <p
               data-testid={`onboarding-tour-step-${step}-body`}
-              className="mt-1 text-sm text-gray-600 leading-relaxed"
+              className="mt-1 text-sm text-slate-600 leading-relaxed"
             >
               {current.body}
             </p>
@@ -143,19 +143,19 @@ export function OnboardingTour({ forceShow = false }: OnboardingTourProps) {
               key={i}
               className={cn(
                 'h-1.5 w-6 rounded-full transition-colors',
-                i === step ? 'bg-brand-600' : 'bg-gray-200',
+                i === step ? 'bg-brand-600' : 'bg-slate-200',
               )}
               aria-hidden="true"
             />
           ))}
         </div>
 
-        <div className="px-6 py-4 bg-gray-50 flex items-center justify-between border-t border-gray-100">
+        <div className="px-6 py-4 bg-slate-50 flex items-center justify-between border-t border-slate-100">
           <button
             type="button"
             onClick={close}
             data-testid="onboarding-tour-skip"
-            className="text-xs font-medium text-gray-500 hover:text-gray-900"
+            className="text-xs font-medium text-slate-500 hover:text-slate-900"
           >
             Skip tour
           </button>
@@ -165,7 +165,7 @@ export function OnboardingTour({ forceShow = false }: OnboardingTourProps) {
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
                 data-testid="onboarding-tour-back"
-                className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Back
               </button>

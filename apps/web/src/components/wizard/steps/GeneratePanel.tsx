@@ -97,27 +97,27 @@ export function GeneratePanel({ engagementId }: GeneratePanelProps) {
 
       {/* Generator catalog preview — what will land in the pack */}
       {generators.length > 0 && (
-        <div className="mt-4 bg-white rounded-xl border border-gray-100 p-4">
+        <div className="mt-4 bg-white rounded-xl border border-slate-100 p-4">
           <div className="flex items-center gap-2 mb-2.5">
             <FileText className="h-4 w-4 text-brand-500" />
-            <h4 className="text-sm font-semibold text-gray-900">
+            <h4 className="text-sm font-semibold text-slate-900">
               {adaptorSource === 'custom' ? 'Custom adaptor catalog' : `${adaptorName} catalog`}
             </h4>
-            <span className="text-[10px] font-mono text-gray-400">{adaptorId}</span>
+            <span className="text-[10px] font-mono text-slate-400">{adaptorId}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {generators.map((g) => (
               <span
                 key={g.id}
                 title={`${g.label} · ${g.kind} · ${g.outputMime}`}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 bg-gray-50 border border-gray-200 rounded px-2 py-0.5"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded px-2 py-0.5"
               >
                 {g.label}
               </span>
             ))}
           </div>
           {!isNetSuite && (
-            <p className="mt-2 text-[11px] text-gray-400 italic">
+            <p className="mt-2 text-[11px] text-slate-400 italic">
               Phase 6 ships platform-neutral documents for any non-NetSuite adaptor.
               Adaptor-native generators (Odoo XML-RPC push, Dynamics extensions,
               etc.) land in a later phase.
@@ -187,7 +187,7 @@ export function GeneratePanel({ engagementId }: GeneratePanelProps) {
       {/* Previous jobs */}
       {jobs.length > 0 && (
         <div className="mt-8">
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Previous Jobs</h3>
+          <h3 className="text-sm font-semibold text-slate-700 mb-3">Previous Jobs</h3>
           <div className="space-y-2">
             {jobs.slice(0, 5).map((j: Job) => (
               <JobStatusCard key={j.id} job={j} compact engagementId={engagementId} isNetSuite={isNetSuite} />
@@ -206,7 +206,7 @@ function JobStatusCard({ job, compact, engagementId, isNetSuite }: { job: Job; c
     <div className={`rounded-lg border bg-white p-4 ${
       job.status === 'COMPLETE' ? 'border-green-200' :
       job.status === 'FAILED' ? 'border-red-200' :
-      'border-gray-200'
+      'border-slate-200'
     }`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -218,11 +218,11 @@ function JobStatusCard({ job, compact, engagementId, isNetSuite }: { job: Job; c
             <CircleX className="h-4 w-4 text-red-500" />
           )}
           <div>
-            <p className="text-sm font-medium text-gray-900">
+            <p className="text-sm font-medium text-slate-900">
               {job.type.replace('_', ' ')}
             </p>
             {!compact && (
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 {new Date(job.createdAt).toLocaleString()}
               </p>
             )}
@@ -264,8 +264,8 @@ function JobStatusCard({ job, compact, engagementId, isNetSuite }: { job: Job; c
               <Archive className="h-4 w-4" />
               Download Full Package
             </a>
-            <div className="w-full border-t border-gray-100 my-1" />
-            <p className="text-xs text-gray-400 self-end">Individual files:</p>
+            <div className="w-full border-t border-slate-100 my-1" />
+            <p className="text-xs text-slate-400 self-end">Individual files:</p>
             {/* Documentation */}
             <a
               href={`${baseUrl}${job.outputUrl}/Documentation/BRD.html`}
@@ -308,7 +308,7 @@ function JobStatusCard({ job, compact, engagementId, isNetSuite }: { job: Job; c
                 adaptors where SDF + SuiteScript aren't emitted by the runner. */}
             {isNetSuite && (
               <>
-                {!compact && <div className="w-full border-t border-gray-100 my-0.5" />}
+                {!compact && <div className="w-full border-t border-slate-100 my-0.5" />}
                 <a
                   href={`${baseUrl}${job.outputUrl}/SDF/AccountConfiguration/features.xml`}
                   target="_blank"

@@ -116,7 +116,7 @@ export function UtilizationDashboard() {
           <EmptyState message="No owners assigned." />
         ) : (
           <table className="w-full text-sm" data-testid="utilization-detail-table">
-            <thead className="text-[10px] uppercase tracking-wider text-gray-500">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="text-left py-1.5 font-semibold">Owner</th>
                 <th className="text-right py-1.5 font-semibold">Sales</th>
@@ -126,25 +126,25 @@ export function UtilizationDashboard() {
                 <th className="text-right py-1.5 font-semibold">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {data.byUser.map((u) => (
                 <tr
                   key={u.userId}
-                  className={cn('hover:bg-gray-50', u.isOverloaded ? 'bg-rose-50/30' : '')}
+                  className={cn('hover:bg-slate-50', u.isOverloaded ? 'bg-rose-50/30' : '')}
                   data-testid={`utilization-detail-row-${u.userId}`}
                   data-overloaded={u.isOverloaded}
                 >
-                  <td className="py-1.5 text-gray-900 font-medium">{u.userName}</td>
-                  <td className="py-1.5 text-right text-gray-700 tabular-nums">{u.salesCount}</td>
-                  <td className="py-1.5 text-right text-gray-700 tabular-nums">
+                  <td className="py-1.5 text-slate-900 font-medium">{u.userName}</td>
+                  <td className="py-1.5 text-right text-slate-700 tabular-nums">{u.salesCount}</td>
+                  <td className="py-1.5 text-right text-slate-700 tabular-nums">
                     {u.projectLeadCount}
                   </td>
-                  <td className="py-1.5 text-right text-gray-700 tabular-nums">{u.csmCount}</td>
-                  <td className="py-1.5 text-right text-gray-700 tabular-nums">{u.arCount}</td>
+                  <td className="py-1.5 text-right text-slate-700 tabular-nums">{u.csmCount}</td>
+                  <td className="py-1.5 text-right text-slate-700 tabular-nums">{u.arCount}</td>
                   <td
                     className={cn(
                       'py-1.5 text-right font-bold tabular-nums',
-                      u.isOverloaded ? 'text-rose-700' : 'text-gray-900',
+                      u.isOverloaded ? 'text-rose-700' : 'text-slate-900',
                     )}
                   >
                     {u.totalActive}

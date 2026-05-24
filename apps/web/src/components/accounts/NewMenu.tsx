@@ -64,7 +64,7 @@ export function NewMenu({ accounts, onSuccess, defaultAccountId }: NewMenuProps)
         </button>
         {open && (
           <div
-            className="absolute right-0 top-full mt-1 w-44 rounded-lg border border-gray-200 bg-white shadow-lg z-40 overflow-hidden"
+            className="absolute right-0 top-full mt-1 w-44 rounded-lg border border-slate-200 bg-white shadow-lg z-40 overflow-hidden"
             data-testid="new-menu-items"
           >
             <MenuItem
@@ -148,10 +148,10 @@ function MenuItem({
       type="button"
       onClick={onClick}
       data-testid={testid}
-      className="w-full text-left px-3 py-2 hover:bg-gray-50 border-b border-gray-100 last:border-0"
+      className="w-full text-left px-3 py-2 hover:bg-slate-50 border-b border-slate-100 last:border-0"
     >
-      <div className="text-sm font-semibold text-gray-900">{label}</div>
-      <div className="text-[11px] text-gray-500">{hint}</div>
+      <div className="text-sm font-semibold text-slate-900">{label}</div>
+      <div className="text-[11px] text-slate-500">{hint}</div>
     </button>
   );
 }
@@ -248,7 +248,7 @@ function NewLeadModal({
               value={accountId}
               onChange={(e) => setAccountId(e.target.value)}
               data-testid="new-lead-account"
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -449,7 +449,7 @@ function NewProjectModal({
   if (!hasAccounts) {
     return (
       <Modal title="New Project" onClose={onClose} testid="new-project-modal">
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-slate-700">
           You need to create a Customer first. Pick "New Customer" or "New Lead" from the menu.
         </p>
       </Modal>
@@ -478,7 +478,7 @@ function NewProjectModal({
             value={accountId}
             onChange={(e) => setAccountId(e.target.value)}
             data-testid="new-project-account"
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
           >
             {accounts.map((a) => (
               <option key={a.id} value={a.id}>
@@ -500,7 +500,7 @@ function NewProjectModal({
             value={kind}
             onChange={(e) => setKind(e.target.value as ProjectKind)}
             data-testid="new-project-kind"
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
           >
             {KIND_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -514,7 +514,7 @@ function NewProjectModal({
             value={startStage}
             onChange={(e) => setStartStage(e.target.value as CustomerStage)}
             data-testid="new-project-stage"
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
           >
             {STAGE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -553,22 +553,22 @@ function Modal({
       role="dialog"
       aria-modal="true"
       data-testid={testid}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
     >
       <div className="w-full max-w-md rounded-2xl bg-white shadow-xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100">
-          <h2 className="text-base font-bold text-gray-900">{title}</h2>
+        <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100">
+          <h2 className="text-base font-bold text-slate-900">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             data-testid={`${testid}-close`}
-            className="text-gray-400 hover:text-gray-900 rounded p-1"
+            className="text-slate-400 hover:text-slate-900 rounded p-1"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
         <div className="px-5 py-4">{children}</div>
-        {footer && <div className="px-5 py-3 bg-gray-50 border-t border-gray-100">{footer}</div>}
+        {footer && <div className="px-5 py-3 bg-slate-50 border-t border-slate-100">{footer}</div>}
       </div>
     </div>
   );
@@ -594,7 +594,7 @@ function SubmitRow({
       <button
         type="button"
         onClick={onCancel}
-        className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
       >
         Cancel
       </button>
@@ -615,7 +615,7 @@ function SubmitRow({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">
+      <label className="block text-[10px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
         {label}
       </label>
       {children}
@@ -643,7 +643,7 @@ function Input({
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       data-testid={testid}
-      className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
+      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-200"
     />
   );
 }
@@ -668,7 +668,7 @@ function ModeToggle({
         'rounded-full px-2.5 py-1 text-xs font-semibold border',
         active
           ? 'bg-brand-50 text-brand-700 border-brand-200'
-          : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300',
+          : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300',
       )}
     >
       {children}

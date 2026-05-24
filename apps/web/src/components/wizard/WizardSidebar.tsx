@@ -330,7 +330,7 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
           indent ? 'px-2.5 py-1.5' : 'px-2.5 py-2',
           isActive
             ? 'bg-brand-50 text-brand-700'
-            : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
+            : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
         )}
       >
         {/* Active left bar */}
@@ -345,9 +345,9 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
           ) : inProg ? (
             <MiniProgress pct={item.progress} />
           ) : Icon ? (
-            <Icon className={cn('h-3.5 w-3.5', isActive ? 'text-brand-500' : 'text-gray-350 group-hover:text-gray-500')} />
+            <Icon className={cn('h-3.5 w-3.5', isActive ? 'text-brand-500' : 'text-slate-350 group-hover:text-slate-500')} />
           ) : (
-            <Circle className={cn('h-3 w-3', isActive ? 'text-brand-400' : 'text-gray-250 group-hover:text-gray-400')} />
+            <Circle className={cn('h-3 w-3', isActive ? 'text-brand-400' : 'text-slate-250 group-hover:text-slate-400')} />
           )}
         </div>
 
@@ -361,7 +361,7 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
 
         {/* Progress % badge */}
         {inProg && !isActive && (
-          <span className="text-[9px] font-bold text-gray-400 tabular-nums flex-shrink-0">{item.progress}%</span>
+          <span className="text-[9px] font-bold text-slate-400 tabular-nums flex-shrink-0">{item.progress}%</span>
         )}
 
         {/* Phase 36 — Pending Review count pill. Only renders when the item
@@ -424,7 +424,7 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
           'w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 transition-all duration-150 group relative',
           isActive
             ? 'bg-brand-50 text-brand-700'
-            : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800',
+            : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800',
         )}
       >
         {isActive && (
@@ -434,7 +434,7 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
           <Icon
             className={cn(
               'h-3.5 w-3.5',
-              isActive ? 'text-brand-500' : 'text-gray-350 group-hover:text-gray-500',
+              isActive ? 'text-brand-500' : 'text-slate-350 group-hover:text-slate-500',
             )}
           />
         </div>
@@ -466,7 +466,7 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
         onClick={() => toggle(id)}
         className={cn(
           'w-full flex items-center justify-between px-2.5 py-2.5 rounded-lg transition-colors group',
-          hasActive ? 'bg-brand-50/50' : 'hover:bg-gray-50/80'
+          hasActive ? 'bg-brand-50/50' : 'hover:bg-slate-50/80'
         )}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -475,29 +475,29 @@ export function WizardSidebar({ engagementId, sectionProgress, licenseComplete, 
               {badge}
             </span>
           ) : (
-            <FolderKanban className={cn('h-3.5 w-3.5 flex-shrink-0', hasActive ? 'text-brand-500' : 'text-gray-400')} />
+            <FolderKanban className={cn('h-3.5 w-3.5 flex-shrink-0', hasActive ? 'text-brand-500' : 'text-slate-400')} />
           )}
           <div className="min-w-0 flex-1">
-            <span className={cn('text-xs font-semibold truncate block', hasActive ? 'text-brand-700' : 'text-gray-600')}>
+            <span className={cn('text-xs font-semibold truncate block', hasActive ? 'text-brand-700' : 'text-slate-600')}>
               {label}
             </span>
             {total !== undefined && completedCount !== undefined && (
               <div className="flex items-center gap-1.5 mt-0.5">
-                <div className="flex-1 h-1 bg-gray-200 rounded-full overflow-hidden">
+                <div className="flex-1 h-1 bg-slate-200 rounded-full overflow-hidden">
                   <div
                     className={cn('h-full rounded-full transition-all duration-500', accentColor ?? 'bg-brand-400')}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <span className="text-[9px] text-gray-400 tabular-nums flex-shrink-0">{completedCount}/{total}</span>
+                <span className="text-[9px] text-slate-400 tabular-nums flex-shrink-0">{completedCount}/{total}</span>
               </div>
             )}
           </div>
         </div>
         <div className="flex-shrink-0 ml-2">
           {isOpen
-            ? <ChevronDown className="h-3.5 w-3.5 text-gray-400 group-hover:text-gray-600 transition-colors" />
-            : <ChevronRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-gray-600 transition-colors" />
+            ? <ChevronDown className="h-3.5 w-3.5 text-slate-400 group-hover:text-slate-600 transition-colors" />
+            : <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-slate-600 transition-colors" />
           }
         </div>
       </button>

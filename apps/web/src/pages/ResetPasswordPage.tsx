@@ -83,8 +83,8 @@ export function ResetPasswordPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-amber-50">
                 <ShieldAlert className="h-5 w-5 text-amber-600" />
               </div>
-              <h2 className="text-base font-semibold text-gray-900">Link is incomplete</h2>
-              <p className="text-sm text-gray-500">
+              <h2 className="text-base font-semibold text-slate-900">Link is incomplete</h2>
+              <p className="text-sm text-slate-500">
                 The reset link is missing its token. Request a new one to continue.
               </p>
               <Link to="/forgot-password" className="inline-block text-sm text-brand-600 hover:text-brand-700 font-medium">
@@ -96,8 +96,8 @@ export function ResetPasswordPage() {
               <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-green-50">
                 <CheckCircle2 className="h-5 w-5 text-green-600" />
               </div>
-              <h2 className="text-base font-semibold text-gray-900">Password updated</h2>
-              <p className="text-sm text-gray-500">You'll be redirected to sign in with your new password…</p>
+              <h2 className="text-base font-semibold text-slate-900">Password updated</h2>
+              <p className="text-sm text-slate-500">You'll be redirected to sign in with your new password…</p>
               <Link to="/login" className="inline-block text-sm text-brand-600 hover:text-brand-700 font-medium">
                 Go to sign in now →
               </Link>
@@ -131,7 +131,7 @@ export function ResetPasswordPage() {
                 Update password
               </Button>
               <div className="text-center">
-                <Link to="/login" className="text-xs text-gray-500 hover:text-gray-700">
+                <Link to="/login" className="text-xs text-slate-500 hover:text-slate-700">
                   Back to sign in
                 </Link>
               </div>

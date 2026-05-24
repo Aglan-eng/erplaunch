@@ -119,7 +119,7 @@ export function CustomerKanbanView({
 
   return (
     <div
-      className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3"
+      className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3"
       data-testid="customers-kanban-view"
     >
       <div className="flex gap-3 min-w-max">
@@ -146,7 +146,7 @@ export function CustomerKanbanView({
                 >
                   {group.label}
                 </span>
-                <span className="text-xs text-gray-500 tabular-nums">{groupCount}</span>
+                <span className="text-xs text-slate-500 tabular-nums">{groupCount}</span>
               </header>
               <div className="flex gap-2">
                 {groupStages.map((stage) => {
@@ -157,7 +157,7 @@ export function CustomerKanbanView({
                       key={stage.key}
                       className={cn(
                         'w-64 rounded-lg border bg-white p-2 transition-colors',
-                        isHover ? 'border-brand-400 bg-brand-50/30' : 'border-gray-200',
+                        isHover ? 'border-brand-400 bg-brand-50/30' : 'border-slate-200',
                       )}
                       data-testid={`kanban-column-${stage.key}`}
                       data-stage={stage.key}
@@ -166,10 +166,10 @@ export function CustomerKanbanView({
                       onDrop={handleDrop(stage.key)}
                     >
                       <header className="mb-2 flex items-center justify-between px-1">
-                        <span className="text-xs font-semibold text-gray-700">
+                        <span className="text-xs font-semibold text-slate-700">
                           {stage.label}
                         </span>
-                        <span className="text-[10px] text-gray-400 tabular-nums">
+                        <span className="text-[10px] text-slate-400 tabular-nums">
                           {cards.length}
                         </span>
                       </header>
@@ -185,7 +185,7 @@ export function CustomerKanbanView({
                           />
                         ))}
                         {cards.length === 0 && !isHover && (
-                          <p className="text-[11px] text-gray-300 text-center py-2">
+                          <p className="text-[11px] text-slate-300 text-center py-2">
                             Drop here
                           </p>
                         )}

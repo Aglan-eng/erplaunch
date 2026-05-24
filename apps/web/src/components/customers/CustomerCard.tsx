@@ -37,7 +37,7 @@ export function CustomerCard({
   return (
     <div
       className={cn(
-        'rounded-lg border border-gray-200 bg-white px-3 py-2.5 shadow-sm transition-shadow',
+        'rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-sm transition-shadow',
         draggable ? 'cursor-grab hover:shadow-md active:cursor-grabbing' : '',
       )}
       data-testid={`customer-card-${customer.id}`}
@@ -53,7 +53,7 @@ export function CustomerCard({
         data-testid={`customer-card-link-${customer.id}`}
       >
         <div className="flex items-start justify-between gap-2">
-          <span className="text-sm font-semibold text-gray-900 group-hover:text-brand-700 truncate">
+          <span className="text-sm font-semibold text-slate-900 group-hover:text-brand-700 truncate">
             {customer.name}
           </span>
           <span
@@ -64,11 +64,11 @@ export function CustomerCard({
         </div>
         <div className="mt-2 flex items-center justify-between gap-2">
           <div
-            className="flex items-center gap-1.5 text-xs text-gray-600 truncate"
+            className="flex items-center gap-1.5 text-xs text-slate-600 truncate"
             title={customer.primaryOwnerName}
           >
             <span
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gray-100 text-[10px] font-semibold text-gray-600"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600"
               aria-hidden="true"
             >
               {ownerInitials(customer.primaryOwnerName)}
@@ -85,7 +85,7 @@ export function CustomerCard({
                 ↻ {customer.renewalCount}
               </span>
             )}
-            <span className="text-[11px] font-medium text-gray-500 tabular-nums">
+            <span className="text-[11px] font-medium text-slate-500 tabular-nums">
               {formatArr(customer.arr)}
             </span>
           </div>

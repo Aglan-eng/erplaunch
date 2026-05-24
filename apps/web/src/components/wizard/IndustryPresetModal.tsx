@@ -81,7 +81,7 @@ function PresetDetail({ preset }: { preset: IndustryPreset }) {
     <div className="rounded-xl border border-brand-100 bg-gradient-to-br from-brand-50/60 to-white p-4 space-y-4 text-sm">
       {/* Long description */}
       {preset.longDescription && (
-        <p className="text-sm text-gray-700 leading-relaxed">{preset.longDescription}</p>
+        <p className="text-sm text-slate-700 leading-relaxed">{preset.longDescription}</p>
       )}
 
       {/* Key features */}
@@ -93,7 +93,7 @@ function PresetDetail({ preset }: { preset: IndustryPreset }) {
           </div>
           <ul className="space-y-1.5">
             {preset.keyFeatures.map((f, i) => (
-              <li key={i} className="flex items-start gap-2 text-xs text-gray-700">
+              <li key={i} className="flex items-start gap-2 text-xs text-slate-700">
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-brand-400 flex-shrink-0" />
                 {f}
               </li>
@@ -197,8 +197,8 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
       id: `custom_${Date.now()}`,
       label: name,
       iconId: 'Sparkles',
-      color: 'bg-gray-100',
-      textColor: 'text-gray-600',
+      color: 'bg-slate-100',
+      textColor: 'text-slate-600',
       description: 'Custom preset from current answers',
       answers: { ...answers },
       isCustom: true,
@@ -251,20 +251,20 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
         style={{ maxHeight: '92vh', boxShadow: '0 25px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.06)' }}
       >
         {/* ── Header ── */}
-        <div className="flex-shrink-0 px-6 py-5 border-b border-gray-100">
+        <div className="flex-shrink-0 px-6 py-5 border-b border-slate-100">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-xl bg-violet-50 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-violet-600" />
               </div>
               <div>
-                <h2 className="text-base font-black text-gray-900 leading-tight">Industry Presets</h2>
-                <p className="text-xs text-gray-500 mt-0.5">Select one or more · click the arrow to learn more</p>
+                <h2 className="text-base font-black text-slate-900 leading-tight">Industry Presets</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Select one or more · click the arrow to learn more</p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors flex-shrink-0"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors flex-shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
@@ -290,10 +290,10 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                   ) : null;
                 })}
               </div>
-              <p className="text-base font-bold text-gray-900 mt-3">
+              <p className="text-base font-bold text-slate-900 mt-3">
                 {appliedLabels.length === 1 ? `${appliedLabels[0]} preset applied!` : `${appliedLabels.length} presets applied!`}
               </p>
-              <p className="text-sm text-gray-500 mt-1.5">
+              <p className="text-sm text-slate-500 mt-1.5">
                 {appliedCount === 0
                   ? 'All fields were already filled — nothing changed.'
                   : `${appliedCount} blank field${appliedCount === 1 ? '' : 's'} pre-filled. You can override any answer in the wizard.`
@@ -313,7 +313,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                       'rounded-xl border-2 transition-all duration-150 group/card overflow-hidden',
                       isSelected
                         ? 'border-brand-400 bg-brand-50/30 shadow-sm'
-                        : 'border-gray-100 bg-gray-50/50 hover:border-gray-200 hover:bg-white'
+                        : 'border-slate-100 bg-slate-50/50 hover:border-slate-200 hover:bg-white'
                     )}>
                       {/* Card header row */}
                       <div className="flex items-center gap-3 px-4 py-3">
@@ -325,7 +325,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                         >
                           <div className={cn(
                             'h-5 w-5 rounded border-2 flex items-center justify-center transition-all',
-                            isSelected ? 'border-brand-500 bg-brand-500' : 'border-gray-300 bg-white'
+                            isSelected ? 'border-brand-500 bg-brand-500' : 'border-slate-300 bg-white'
                           )}>
                             {isSelected && <Check className="h-3 w-3 text-white stroke-[3]" />}
                           </div>
@@ -336,16 +336,16 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                         {/* Label + description */}
                         <div className="flex-1 min-w-0" onClick={() => togglePreset(preset.id)} style={{ cursor: 'pointer' }}>
                           <div className="flex items-center gap-2">
-                            <p className={cn('text-sm font-bold leading-tight', isSelected ? 'text-brand-800' : 'text-gray-800')}>
+                            <p className={cn('text-sm font-bold leading-tight', isSelected ? 'text-brand-800' : 'text-slate-800')}>
                               {preset.label}
                             </p>
                             {preset.isCustom && (
-                              <span className="text-[9px] font-black uppercase tracking-wider text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
+                              <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
                                 Custom
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-gray-500 mt-0.5 leading-snug">{preset.description}</p>
+                          <p className="text-xs text-slate-500 mt-0.5 leading-snug">{preset.description}</p>
                         </div>
 
                         {/* Expand button (only for presets with detail) */}
@@ -353,7 +353,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                           <button
                             onClick={() => toggleExpand(preset.id)}
                             className={cn(
-                              'p-1 rounded-lg text-gray-400 hover:text-brand-600 hover:bg-brand-50 transition-all flex-shrink-0',
+                              'p-1 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition-all flex-shrink-0',
                               isExpanded && 'text-brand-500 bg-brand-50'
                             )}
                             title={isExpanded ? 'Hide details' : 'Learn more about this preset'}
@@ -366,7 +366,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                         {preset.isCustom && (
                           <button
                             onClick={(e) => { e.stopPropagation(); handleDeleteCustom(preset.id); }}
-                            className="p-1 rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
+                            className="p-1 rounded text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
                             title="Delete custom preset"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -406,7 +406,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                         if (count === 0) return null;
                         return (
                           <div key={sectionKey} className="flex items-center justify-between mt-2">
-                            <span className="text-xs text-gray-600">{sectionLabel}</span>
+                            <span className="text-xs text-slate-600">{sectionLabel}</span>
                             <span className="text-xs font-semibold text-brand-600 bg-brand-50 border border-brand-100 rounded px-1.5 py-0.5">
                               {count} field{count !== 1 ? 's' : ''}
                             </span>
@@ -414,7 +414,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                         );
                       })}
                       {preview.total === 0 && (
-                        <p className="text-xs text-gray-400 mt-2">All preset fields are already filled — nothing will change.</p>
+                        <p className="text-xs text-slate-400 mt-2">All preset fields are already filled — nothing will change.</p>
                       )}
                     </div>
                   )}
@@ -422,7 +422,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
               )}
 
               {/* ── Save current as custom preset ── */}
-              <div className="border-t border-dashed border-gray-200 pt-3">
+              <div className="border-t border-dashed border-slate-200 pt-3">
                 {showSaveForm ? (
                   <div className="flex items-center gap-2">
                     <input
@@ -431,7 +431,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                       onChange={(e) => setCustomName(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') handleSaveCustom(); if (e.key === 'Escape') setShowSaveForm(false); }}
                       placeholder="Custom preset name…"
-                      className="flex-1 px-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300"
+                      className="flex-1 px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-300"
                     />
                     <button
                       onClick={handleSaveCustom}
@@ -442,7 +442,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                     </button>
                     <button
                       onClick={() => setShowSaveForm(false)}
-                      className="px-2 py-1.5 text-xs text-gray-500 hover:text-gray-700 transition-colors"
+                      className="px-2 py-1.5 text-xs text-slate-500 hover:text-slate-700 transition-colors"
                     >
                       Cancel
                     </button>
@@ -450,7 +450,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                 ) : (
                   <button
                     onClick={() => setShowSaveForm(true)}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brand-600 transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-600 transition-colors"
                   >
                     <BookmarkPlus className="h-3.5 w-3.5" />
                     Save current answers as custom preset
@@ -462,7 +462,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
         </div>
 
         {/* ── Footer ── */}
-        <div className="flex-shrink-0 px-6 py-4 border-t border-gray-100 bg-gray-50/50">
+        <div className="flex-shrink-0 px-6 py-4 border-t border-slate-100 bg-slate-50/50">
           {done ? (
             <button
               onClick={onClose}
@@ -472,10 +472,10 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
             </button>
           ) : (
             <div className="flex items-center gap-3">
-              <p className="flex-1 text-xs text-gray-400">Only blank fields will be filled — existing answers stay</p>
+              <p className="flex-1 text-xs text-slate-400">Only blank fields will be filled — existing answers stay</p>
               <button
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
+                className="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
               >
                 Cancel
               </button>
@@ -486,7 +486,7 @@ export function IndustryPresetModal({ engagementId, onClose }: IndustryPresetMod
                   'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all',
                   selectedIds.size > 0 && !applyMutation.isPending
                     ? 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm'
-                    : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 )}
               >
                 {applyMutation.isPending

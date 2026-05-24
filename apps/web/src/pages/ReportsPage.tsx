@@ -69,15 +69,15 @@ export function ReportsPage() {
   return (
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="reports-page">
         <header className="mb-4">
-          <h1 className="text-xl font-bold text-gray-900">Reports</h1>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <h1 className="text-xl font-bold text-slate-900">Reports</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
             Roll-ups across your firm's customers — pipeline, delivery, health, renewals,
             utilization.
           </p>
         </header>
 
         <nav
-          className="flex items-center gap-1 border-b border-gray-200 mb-4 overflow-x-auto"
+          className="flex items-center gap-1 border-b border-slate-200 mb-4 overflow-x-auto"
           aria-label="Reports tabs"
           data-testid="reports-tabs"
         >
@@ -95,7 +95,7 @@ export function ReportsPage() {
                   '-mb-px inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 whitespace-nowrap transition-colors',
                   active
                     ? 'text-brand-700 border-brand-500'
-                    : 'text-gray-500 border-transparent hover:text-gray-900',
+                    : 'text-slate-500 border-transparent hover:text-slate-900',
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -106,11 +106,11 @@ export function ReportsPage() {
         </nav>
 
         <p
-          className="text-xs text-gray-500 mb-4 -mt-2"
+          className="text-xs text-slate-500 mb-4 -mt-2"
           data-testid="reports-tab-answers"
         >
           This dashboard answers:{' '}
-          <span className="font-semibold text-gray-700">
+          <span className="font-semibold text-slate-700">
             {TABS.find((t) => t.key === tab)?.answers}
           </span>
         </p>
