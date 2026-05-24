@@ -81,16 +81,20 @@ function render(opts: RenderOpts = {}): string {
     // tuple. We use a permissive matcher: setQueryData prefixed
     // with ['customers'] — react-query matches by deep equality
     // so we cover the default-args case (no filters).
+    // Phase 75.6 — queryKey gained an `effectiveStages` (computed
+    // from group + chips) + a `group` field. With group='all' and
+    // no chips active, effectiveStages == [] (= no stage filter).
     qc.setQueryData(
       [
         'customers',
         {
-          stages: [],
+          effectiveStages: [],
           healthBands: [],
           sortField: 'name',
           sortOrder: 'asc',
           debouncedSearch: '',
           showArchived: false,
+          group: 'all',
         },
       ],
       { customers },

@@ -64,7 +64,10 @@ const NAV_ITEMS: ReadonlyArray<NavItem> = [
   // The matchPrefix covers both /accounts and the project-detail
   // pages at /customers/* so the link stays highlighted across the
   // company → project drill-down.
-  { label: 'Customers', to: '/accounts', matchPrefix: '/accounts', icon: Users },
+  // Phase 75.6 — Customers nav lands on the categorized
+  // Leads/Prospects/Customers tabs at /customers. The company-level
+  // Accounts page is still reachable at /accounts directly.
+  { label: 'Customers', to: '/customers', matchPrefix: '/customers', icon: Users },
   { label: 'Projects', to: '/projects', matchPrefix: '/projects', icon: Briefcase },
   // Phase 57 — Tickets is operational work, not configuration; promoted
   // from Settings to a standalone top-level item.

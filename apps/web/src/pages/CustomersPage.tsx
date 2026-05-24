@@ -28,6 +28,35 @@ import { STAGE_DETAILS_ORDERED, stageDetail } from '@/components/customers/stage
 type ViewMode = 'list' | 'kanban';
 type HealthBand = 'red' | 'yellow' | 'green';
 
+// Phase 75.6 — Lead / Prospect / Customer tabs. Three lifecycle
+// buckets the Customers page groups records into; LOST and CHURNED
+// belong to no bucket and surface only under the 'all' tab.
+type CustomerGroup = 'all' | 'lead' | 'prospect' | 'customer';
+
+const GROUP_STAGES: Record<Exclude<CustomerGroup, 'all'>, ReadonlyArray<CustomerStage>> = {
+  lead: ['LEAD', 'QUALIFIED'],
+  prospect: ['PROPOSAL', 'NEGOTIATION'],
+  customer: [
+    'WON',
+    'DISCOVERY',
+    'SCOPING',
+    'BUILD',
+    'UAT',
+    'GOLIVE',
+    'HYPERCARE',
+    'LIVE_SLA',
+    'RENEWAL_DUE',
+    'RENEWED',
+  ],
+};
+
+const GROUP_TABS: ReadonlyArray<{ key: CustomerGroup; label: string }> = [
+  { key: 'all', label: 'All' },
+  { key: 'lead', label: 'Leads' },
+  { key: 'prospect', label: 'Prospects' },
+  { key: 'customer', label: 'Customers' },
+];
+
 // ─── URL-state helpers ─────────────────────────────────────────────────────
 
 function readStages(params: URLSearchParams): CustomerStage[] {
@@ -59,6 +88,11 @@ function readSortField(params: URLSearchParams): ListSortField {
 
 function readSortOrder(params: URLSearchParams): ListSortOrder {
   return params.get('order') === 'desc' ? 'desc' : 'asc';
+}
+
+function readGroup(params: URLSearchParams): CustomerGroup {
+  const raw = params.get('group');
+  return raw === 'lead' || raw === 'prospect' || raw === 'customer' ? raw : 'all';
 }
 
 // ─── Debounced search hook ────────────────────────────────────────────────
@@ -93,6 +127,22 @@ export function CustomersPage() {
   const sortField = readSortField(searchParams);
   const sortOrder = readSortOrder(searchParams);
   const showArchived = searchParams.get('archived') === 'true';
+  const group = readGroup(searchParams);
+
+  // Phase 75.6 — bucket scoping. When a non-'all' group is active the
+  // chip selection (if any) is intersected with the bucket's stages
+  // — same pattern as ProjectsPage. On 'all' the query keeps its
+  // current behaviour and every chip is visible.
+  const groupStages = group === 'all' ? null : GROUP_STAGES[group];
+  const effectiveStages = useMemo<CustomerStage[]>(() => {
+    if (!groupStages) return stages;
+    if (stages.length === 0) return [...groupStages];
+    const allowed = new Set<CustomerStage>(groupStages);
+    return stages.filter((s) => allowed.has(s));
+  }, [groupStages, stages]);
+  const visibleChipStages = groupStages
+    ? STAGE_DETAILS_ORDERED.filter((s) => groupStages.includes(s.key))
+    : STAGE_DETAILS_ORDERED;
 
   // Search input has its own local state + debounce — typing
   // shouldn't immediately push to URL/network.
@@ -115,15 +165,18 @@ export function CustomersPage() {
   }, [debouncedSearch]);
 
   const queryKey = useMemo(
-    () => ['customers', { stages, healthBands, sortField, sortOrder, debouncedSearch, showArchived }],
-    [stages, healthBands, sortField, sortOrder, debouncedSearch, showArchived],
+    () => [
+      'customers',
+      { effectiveStages, healthBands, sortField, sortOrder, debouncedSearch, showArchived, group },
+    ],
+    [effectiveStages, healthBands, sortField, sortOrder, debouncedSearch, showArchived, group],
   );
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey,
     queryFn: () =>
       customersApi.list({
-        stages: stages.length > 0 ? stages : undefined,
+        stages: effectiveStages.length > 0 ? effectiveStages : undefined,
         health: healthBands.length > 0 ? healthBands : undefined,
         sort: sortField,
         order: sortOrder,
@@ -218,12 +271,41 @@ export function CustomersPage() {
 
   const clearAllFilters = (): void => {
     const next = new URLSearchParams();
+    // Phase 75.6 — preserve the active group tab + view across a
+    // filter clear; the user wanted to clear chip/search filters,
+    // not snap back to "all".
+    if (group !== 'all') next.set('group', group);
     if (viewMode === 'kanban') next.set('view', 'kanban');
     setSearchParams(next, { replace: true });
     setSearchInput('');
   };
 
+  const setGroup = (next: CustomerGroup): void => {
+    const params = new URLSearchParams(searchParams);
+    if (next === 'all') params.delete('group');
+    else params.set('group', next);
+    // Drop any stage chips that no longer belong to the new bucket
+    // so the URL stays honest.
+    if (next !== 'all') {
+      const allowed = new Set<CustomerStage>(GROUP_STAGES[next]);
+      const filtered = stages.filter((s) => allowed.has(s));
+      if (filtered.length === 0) params.delete('stage');
+      else params.set('stage', filtered.join(','));
+    }
+    setSearchParams(params, { replace: true });
+  };
+
   const activeFilterCount = stages.length + healthBands.length + (debouncedSearch.trim() ? 1 : 0);
+
+  // Phase 75.6 — defensive client-side filter so a non-'all' tab can
+  // never display a row outside its bucket, even if the API ever
+  // leaked one through.
+  const visibleCustomers = useMemo(() => {
+    const list = data?.customers ?? [];
+    if (!groupStages) return list;
+    const allowed = new Set<CustomerStage>(groupStages);
+    return list.filter((c) => allowed.has(c.currentStage));
+  }, [data, groupStages]);
 
   return (
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="customers-page">
@@ -233,7 +315,7 @@ export function CustomersPage() {
             <p className="text-xs text-gray-500 mt-0.5">
               {isLoading
                 ? 'Loading…'
-                : `${customers.length} customer${customers.length === 1 ? '' : 's'} visible`}
+                : `${visibleCustomers.length} customer${visibleCustomers.length === 1 ? '' : 's'} visible`}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -282,12 +364,44 @@ export function CustomersPage() {
           </div>
         </header>
 
+        {/* Phase 75.6 — Lead / Prospect / Customer group tabs.
+            Scope the query + the chip row to a lifecycle bucket. The
+            "All" tab keeps the original behaviour of showing every
+            stage including LOST/CHURNED. */}
+        <div
+          className="mb-3 flex items-center gap-1 border-b border-gray-200"
+          data-testid="customers-group-tabs"
+          role="tablist"
+        >
+          {GROUP_TABS.map((t) => {
+            const active = group === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setGroup(t.key)}
+                data-testid={`customers-group-tab-${t.key}`}
+                className={cn(
+                  'inline-flex items-center px-3 py-1.5 -mb-px border-b-2 text-sm font-semibold transition-colors',
+                  active
+                    ? 'border-brand-600 text-brand-700'
+                    : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300',
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Filter chips row */}
         <div className="mb-4 flex flex-wrap items-center gap-2" data-testid="customers-filter-row">
           <span className="text-[11px] uppercase tracking-wider font-semibold text-gray-400">
             Stage
           </span>
-          {STAGE_DETAILS_ORDERED.map((s) => {
+          {visibleChipStages.map((s) => {
             const active = stages.includes(s.key);
             return (
               <button
@@ -363,7 +477,7 @@ export function CustomersPage() {
           >
             <p className="text-sm text-gray-500">Loading customers…</p>
           </div>
-        ) : customers.length === 0 ? (
+        ) : visibleCustomers.length === 0 ? (
           <div
             className="bg-white border border-gray-200 rounded-lg px-4 py-16 text-center"
             data-testid="customers-empty"
@@ -374,10 +488,14 @@ export function CustomersPage() {
             </p>
           </div>
         ) : viewMode === 'kanban' ? (
-          <CustomerKanbanView customers={customers} onMove={handleMove} />
+          <CustomerKanbanView
+            customers={visibleCustomers}
+            onMove={handleMove}
+            stages={groupStages ?? undefined}
+          />
         ) : (
           <CustomerListView
-            customers={customers}
+            customers={visibleCustomers}
             sortField={sortField}
             sortOrder={sortOrder}
             onSortChange={setSortField}

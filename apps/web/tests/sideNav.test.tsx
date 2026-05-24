@@ -63,8 +63,10 @@ describe('SideNav — primary navigation', () => {
   });
 
   it('marks the active route via aria-current=page', () => {
-    // Phase 56.2 — Customers nav now points at /accounts.
-    const html = render('/accounts');
+    // Phase 75.6 — Customers nav lands on /customers (the
+    // categorized Leads / Prospects / Customers tabs). Accounts is
+    // still reachable directly at /accounts.
+    const html = render('/customers');
     expect(html).toMatch(
       /<a[^>]*data-testid="side-nav-link-customers"[^>]*aria-current="page"/,
     );
