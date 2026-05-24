@@ -114,13 +114,13 @@ export function AssistantTrigger({ collapsed = false }: { collapsed?: boolean })
       onClick={() => setOpen(true)}
       data-testid="assistant-trigger"
       title="Open AI assistant (Ctrl+J)"
-      className="w-full group relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+      className="w-full group relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
     >
-      <Bot className="h-4 w-4 flex-shrink-0 text-brand-600" />
+      <Bot className="h-4 w-4 flex-shrink-0 text-teal-400" />
       {!collapsed && (
         <>
           <span className="flex-1 text-left">Assistant</span>
-          <span className="text-[10px] text-gray-400 font-mono">⌘J</span>
+          <span className="text-[10px] text-slate-500 font-mono">⌘J</span>
         </>
       )}
     </button>

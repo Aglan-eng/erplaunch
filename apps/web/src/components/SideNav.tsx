@@ -143,14 +143,15 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
       data-collapsed={effectiveCollapsed}
       data-drawer={drawer ? 'true' : 'false'}
       className={cn(
-        'h-screen border-r border-gray-200 bg-white flex flex-col transition-[width] duration-150',
+        // Phase 75.1 — dark Edarjy chrome.
+        'h-screen border-r border-slate-700 bg-slate-800 flex flex-col transition-[width] duration-150',
         // Desktop in-flow: sticky inside the AppShell flex row.
         !drawer && 'sticky top-0 flex-shrink-0',
         effectiveCollapsed ? 'w-16' : 'w-64',
       )}
     >
       {/* ── Brand + collapse ─────────────────────────────────────── */}
-      <div className="flex items-center justify-between h-14 px-3 border-b border-gray-100">
+      <div className="flex items-center justify-between h-14 px-3 border-b border-slate-700">
         <Link
           to="/dashboard"
           data-testid="side-nav-brand"
@@ -161,7 +162,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
             <span className="text-white text-sm font-bold">E</span>
           </div>
           {!effectiveCollapsed && (
-            <span className="text-sm font-semibold text-gray-900 truncate">ERPLaunch</span>
+            <span className="text-sm font-semibold text-white truncate">ERPLaunch</span>
           )}
         </Link>
         {!drawer && (
@@ -170,7 +171,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
             onClick={() => setCollapsed((v) => !v)}
             data-testid="side-nav-collapse-toggle"
             aria-label={effectiveCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
+            className="text-slate-400 hover:text-white hover:bg-white/10 rounded p-1 transition-colors"
           >
             <ChevronLeft
               className={cn(
@@ -186,7 +187,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
             onClick={onNavigate}
             data-testid="side-nav-drawer-close"
             aria-label="Close menu"
-            className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded p-1 transition-colors"
+            className="text-slate-400 hover:text-white hover:bg-white/10 rounded p-1 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -195,16 +196,16 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
 
       {/* ── Search ───────────────────────────────────────────────── */}
       {!effectiveCollapsed && (
-        <div className="px-3 py-3 border-b border-gray-100">
+        <div className="px-3 py-3 border-b border-slate-700">
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
             <input
               type="search"
               placeholder="Search…"
               disabled
               data-testid="side-nav-search"
               aria-label="Search"
-              className="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg border border-gray-200 bg-gray-50 text-gray-500 placeholder:text-gray-400 cursor-not-allowed"
+              className="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg border border-slate-600 bg-slate-700/50 text-slate-300 placeholder:text-slate-500 cursor-not-allowed"
             />
           </div>
         </div>
@@ -230,7 +231,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
         ))}
 
         {/* Divider */}
-        <div className="my-2 border-t border-gray-100" />
+        <div className="my-2 border-t border-slate-700" />
 
         {/* Settings — expandable group */}
         <div>
@@ -240,30 +241,30 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
             data-testid="side-nav-link-settings"
             aria-expanded={settingsOpen}
             className={cn(
-              'w-full group relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors',
+              'w-full group relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
               isSettingsActive
-                ? 'bg-brand-50 text-brand-700'
-                : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
+                ? 'bg-white/10 text-white'
+                : 'text-slate-300 hover:bg-white/5 hover:text-white',
             )}
             title={effectiveCollapsed ? 'Settings' : undefined}
           >
             {isSettingsActive && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-brand-600" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-teal-400" />
             )}
             <SettingsIcon className="h-4 w-4 flex-shrink-0" />
             {!effectiveCollapsed && (
               <>
                 <span className="flex-1 text-left">Settings</span>
                 {settingsOpen ? (
-                  <ChevronDown className="h-3.5 w-3.5 text-gray-400" />
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
                 ) : (
-                  <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+                  <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
                 )}
               </>
             )}
           </button>
           {!effectiveCollapsed && settingsOpen && (
-            <div className="mt-1 ml-2 pl-3 border-l border-gray-100 space-y-0.5" data-testid="side-nav-settings-group">
+            <div className="mt-1 ml-2 pl-3 border-l border-slate-700 space-y-0.5" data-testid="side-nav-settings-group">
               {SETTINGS_GROUP.map((g) => {
                 const active = location.pathname + location.search === g.to;
                 const Icon = g.icon;
@@ -276,8 +277,8 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
                     className={cn(
                       'flex items-center gap-2 px-2 py-1 rounded-md text-xs font-medium transition-colors',
                       active
-                        ? 'text-brand-700 bg-brand-50'
-                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
+                        ? 'text-white bg-white/10'
+                        : 'text-slate-400 hover:bg-white/5 hover:text-white',
                     )}
                   >
                     <Icon className="h-3 w-3 flex-shrink-0" />
@@ -305,7 +306,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
       </nav>
 
       {/* ── User card ────────────────────────────────────────────── */}
-      <div className="border-t border-gray-100 p-3">
+      <div className="border-t border-slate-700 p-3">
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex-shrink-0 h-8 w-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-xs font-bold">
             {(user?.name ?? '?').slice(0, 1).toUpperCase()}
@@ -313,15 +314,15 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
           {!effectiveCollapsed && (
             <>
               <div className="flex-1 min-w-0" data-testid="side-nav-user">
-                <p className="text-xs font-semibold text-gray-900 truncate">{user?.name ?? ''}</p>
-                <p className="text-[10px] text-gray-500 truncate">{user?.role ?? ''}</p>
+                <p className="text-xs font-semibold text-white truncate">{user?.name ?? ''}</p>
+                <p className="text-[10px] text-slate-400 truncate">{user?.role ?? ''}</p>
               </div>
               <button
                 type="button"
                 onClick={logout}
                 data-testid="side-nav-logout"
                 title="Sign out"
-                className="text-gray-400 hover:text-rose-600 p-1 rounded transition-colors"
+                className="text-slate-400 hover:text-rose-400 p-1 rounded transition-colors"
               >
                 <LogOut className="h-3.5 w-3.5" />
               </button>
@@ -352,14 +353,15 @@ function SideNavLink({ to, label, icon: Icon, active, collapsed, testid, onNavig
       title={collapsed ? label : undefined}
       onClick={onNavigate}
       className={cn(
-        'group relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors',
+        // Phase 75.1 — roomier rows + dark Edarjy palette.
+        'group relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
         active
-          ? 'bg-brand-50 text-brand-700'
-          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
+          ? 'bg-white/10 text-white'
+          : 'text-slate-300 hover:bg-white/5 hover:text-white',
       )}
     >
       {active && (
-        <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-brand-600" />
+        <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-teal-400" />
       )}
       <Icon className="h-4 w-4 flex-shrink-0" />
       {!collapsed && <span className="flex-1 truncate">{label}</span>}
@@ -430,7 +432,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Mobile top bar — only renders below lg, so it never
             competes with the desktop sidebar. */}
         <div
-          className="lg:hidden flex items-center gap-2 h-12 px-3 border-b border-gray-200 bg-white sticky top-0 z-30"
+          className="lg:hidden flex items-center gap-2 h-12 px-3 border-b border-slate-700 bg-slate-800 sticky top-0 z-30"
           data-testid="side-nav-mobile-topbar"
         >
           <button
@@ -439,7 +441,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             data-testid="side-nav-mobile-toggle"
             aria-label="Open menu"
             aria-expanded={drawerOpen}
-            className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded p-1.5 transition-colors"
+            className="text-slate-300 hover:text-white hover:bg-white/10 rounded p-1.5 transition-colors"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -447,7 +449,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="h-6 w-6 rounded-md bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center flex-shrink-0">
               <span className="text-white text-xs font-bold">E</span>
             </div>
-            <span className="text-sm font-semibold text-gray-900 truncate">ERPLaunch</span>
+            <span className="text-sm font-semibold text-white truncate">ERPLaunch</span>
           </Link>
         </div>
 
