@@ -65,9 +65,13 @@ async function resolveDemoOwners(firmId: string): Promise<OwnerMap> {
   // Read owner ids off the seeded LEAD/DISCOVERY/HYPERCARE demos.
   const db = getDb();
   const grab = async (stage: string, col: 'salesOwnerUserId' | 'projectLeadUserId' | 'csmUserId' | 'arOwnerUserId') => {
+    // Phase 76.1 — find seeded customers via metadata.seedBatch
+    // instead of the old [DEMO] name prefix.
     const r = await db.execute({
       sql: `SELECT ${col} AS uid FROM Customer
-            WHERE firmId = ? AND name LIKE '[DEMO]%' AND currentStage = ? LIMIT 1`,
+            WHERE firmId = ?
+              AND json_extract(metadata, '$.seedBatch') = 'xelerate-demo-2026'
+              AND currentStage = ? LIMIT 1`,
       args: [firmId, stage],
     });
     const row = r.rows[0] as { uid?: string | null } | undefined;
@@ -166,14 +170,36 @@ export async function verifyPersonasForFirm(firmId: string): Promise<VerifyResul
     `managed=${health.totalManagedCustomers}`,
   );
   const renewals = await buildRenewalsReport(firmId);
-  const mikeInList = renewals.next90Days.some((r) => r.customerName.includes('Mike Renewal Due'));
-  record('CSM', 'Renewals next-90 includes Mike', mikeInList, `next90=${renewals.next90Days.length}`);
+  // Phase 76.1 — look up the seeded RENEWAL_DUE customer by name so
+  // the assertion follows the realistic cohort instead of pinning a
+  // placeholder ("Mike Renewal Due").
+  const db = getDb();
+  const renewalDueRow = await db.execute({
+    sql: `SELECT name FROM Customer
+          WHERE firmId = ?
+            AND json_extract(metadata, '$.seedBatch') = 'xelerate-demo-2026'
+            AND currentStage = 'RENEWAL_DUE' LIMIT 1`,
+    args: [firmId],
+  });
+  const renewalDueName = String(
+    (renewalDueRow.rows[0] as { name?: string } | undefined)?.name ?? '',
+  );
+  const renewalInList =
+    !!renewalDueName &&
+    renewals.next90Days.some((r) => r.customerName === renewalDueName);
+  record(
+    'CSM',
+    'Renewals next-90 includes the seeded RENEWAL_DUE customer',
+    renewalInList,
+    `next90=${renewals.next90Days.length} dueName=${renewalDueName || '(none)'}`,
+  );
 
   // ─── AR owner ─────────────────────────────────────────────────────
-  const db = getDb();
   const arRows = await db.execute({
     sql: `SELECT COUNT(*) AS c FROM Customer
-          WHERE firmId = ? AND name LIKE '[DEMO]%' AND arOwnerUserId IS NULL`,
+          WHERE firmId = ?
+            AND json_extract(metadata, '$.seedBatch') = 'xelerate-demo-2026'
+            AND arOwnerUserId IS NULL`,
     args: [firmId],
   });
   const missingAr = Number((arRows.rows[0] as { c?: number | string } | undefined)?.c ?? 0);

@@ -47,8 +47,22 @@ interface EngagementUserSpec {
   assignedModules?: ReadonlyArray<string>;
 }
 
-const FIRM_USERS: ReadonlyArray<FirmUserSpec> = [
-  { email: 'essam@unitedofoq.com', name: 'Essam (CEO)', role: 'CEO' },
+interface FirmUserSpecExtended extends FirmUserSpec {
+  /** Phase 76.1 — when false, mustResetPassword is NOT set on this
+   *  user so first-login is frictionless (used for the live demo
+   *  admin). Other seeded users still force a reset. */
+  forcePasswordReset?: boolean;
+}
+
+const FIRM_USERS: ReadonlyArray<FirmUserSpecExtended> = [
+  // Phase 76.1 — Essam is the live-demo admin. Frictionless login
+  // (mustResetPassword=0) so the password '12345678' works directly.
+  {
+    email: 'essam@unitedofoq.com',
+    name: 'Essam Hassan',
+    role: 'APP_ADMIN',
+    forcePasswordReset: false,
+  },
   { email: 'demo-admin@unitedofoq.com', name: 'Demo Admin', role: 'APP_ADMIN' },
   { email: 'demo-salesmgr@unitedofoq.com', name: 'Demo Sales Manager', role: 'SALES_MANAGER' },
   { email: 'demo-supportlead@unitedofoq.com', name: 'Demo Support Lead', role: 'SUPPORT_LEAD' },
@@ -164,10 +178,14 @@ interface ExistingUserRow {
 
 async function upsertUser(
   firmId: string,
-  spec: FirmUserSpec | EngagementUserSpec,
+  spec: FirmUserSpecExtended | EngagementUserSpec,
   hashedPassword: string,
 ): Promise<{ userId: string; created: boolean }> {
   const db = getDb();
+  // Phase 76.1 — forcePasswordReset defaults to true; the demo admin
+  // (Essam) opts out so first login is frictionless.
+  const mustReset =
+    (spec as FirmUserSpecExtended).forcePasswordReset === false ? 0 : 1;
   const existing = await db.execute({
     sql: `SELECT id FROM User WHERE email = ? AND firmId = ? LIMIT 1`,
     args: [spec.email, firmId],
@@ -175,19 +193,27 @@ async function upsertUser(
   const row = existing.rows[0] as unknown as ExistingUserRow | undefined;
   if (row?.id) {
     // Existing row — refresh password + mustResetPassword so re-running
-    // the seed leaves every demo account ready for first-login reset.
+    // the seed leaves every demo account in the right reset posture.
     const id = String(row.id);
     await db.execute({
-      sql: `UPDATE User SET passwordHash = ?, mustResetPassword = 1 WHERE id = ?`,
-      args: [hashedPassword, id],
+      sql: `UPDATE User SET passwordHash = ?, mustResetPassword = ? WHERE id = ?`,
+      args: [hashedPassword, mustReset, id],
     });
     return { userId: id, created: false };
   }
   const userId = createId();
   await db.execute({
     sql: `INSERT INTO User (id, firmId, email, name, passwordHash, role, mustResetPassword, createdAt)
-          VALUES (?, ?, ?, ?, ?, 'CONSULTANT', 1, ?)`,
-    args: [userId, firmId, spec.email, spec.name, hashedPassword, new Date().toISOString()],
+          VALUES (?, ?, ?, ?, ?, 'CONSULTANT', ?, ?)`,
+    args: [
+      userId,
+      firmId,
+      spec.email,
+      spec.name,
+      hashedPassword,
+      mustReset,
+      new Date().toISOString(),
+    ],
   });
   return { userId, created: true };
 }
@@ -198,6 +224,28 @@ async function findDemoCustomersAtStages(
 ): Promise<string[]> {
   const db = getDb();
   const placeholders = stages.map(() => '?').join(',');
+  // Phase 76.1 — find demo customers via metadata.seedBatch instead
+  // of the old [DEMO] name prefix. Fall back to the prefix lookup
+  // when the metadata column doesn't exist (older test DBs).
+  let metaCol = false;
+  try {
+    const info = await db.execute({ sql: `PRAGMA table_info(Customer)` });
+    metaCol = info.rows.some(
+      (row) => String((row as unknown as { name?: unknown }).name ?? '') === 'metadata',
+    );
+  } catch {
+    /* default false */
+  }
+  if (metaCol) {
+    const r = await db.execute({
+      sql: `SELECT id FROM Customer
+            WHERE firmId = ?
+              AND json_extract(metadata, '$.seedBatch') = 'xelerate-demo-2026'
+              AND currentStage IN (${placeholders})`,
+      args: [firmId, ...stages],
+    });
+    return r.rows.map((row) => String((row as unknown as { id: unknown }).id));
+  }
   const r = await db.execute({
     sql: `SELECT id FROM Customer
           WHERE firmId = ? AND name LIKE '[DEMO]%'

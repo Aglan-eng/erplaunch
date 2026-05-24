@@ -1,11 +1,19 @@
 /**
- * Phase 52.9.1 — clean-lifecycle tests.
+ * Phase 76.1 — clean-lifecycle tests (seedBatch-keyed cleanup).
+ *
+ * The old contract matched on the `[DEMO]` name prefix; the new
+ * contract matches on `metadata.seedBatch`. Tests verify the cohort
+ * is fully removed (customer + ticket family + activity log) and
+ * that non-cohort customers in the same firm stay put.
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { createId } from '@paralleldrive/cuid2';
 import { setupTestDb } from '../_helpers/testDb.js';
 import { getDb, insertCustomer } from '../../src/db/index.js';
-import { seedLifecycleForFirm } from '../../scripts/seed-lifecycle.js';
+import {
+  seedLifecycleForFirm,
+  SEED_BATCH_MARKER,
+} from '../../scripts/seed-lifecycle.js';
 import { cleanLifecycleDemoCustomers } from '../../scripts/clean-lifecycle.js';
 
 let cleanupDb: () => void;
@@ -48,6 +56,17 @@ async function seedNonDemoCustomer(firmIdArg: string, name: string): Promise<str
   return id;
 }
 
+async function countSeededCustomers(firmIdArg: string): Promise<number> {
+  const db = getDb();
+  const r = await db.execute({
+    sql: `SELECT COUNT(*) AS c FROM Customer
+          WHERE firmId = ?
+            AND json_extract(metadata, '$.seedBatch') = ?`,
+    args: [firmIdArg, SEED_BATCH_MARKER],
+  });
+  return Number((r.rows[0] as unknown as { c: number }).c);
+}
+
 beforeAll(async () => {
   const setup = await setupTestDb();
   cleanupDb = setup.cleanup;
@@ -57,6 +76,9 @@ afterAll(() => cleanupDb());
 
 beforeEach(async () => {
   const db = getDb();
+  await db.execute(`DELETE FROM TicketMessage`);
+  await db.execute(`DELETE FROM TicketStatusChange`);
+  await db.execute(`DELETE FROM Ticket`);
   await db.execute(`DELETE FROM ActivityLog`);
   await db.execute(`DELETE FROM IssueItem`);
   await db.execute(`DELETE FROM DecisionItem`);
@@ -69,16 +91,13 @@ beforeEach(async () => {
 });
 
 describe('cleanLifecycleDemoCustomers', () => {
-  it('deletes every [DEMO]-prefixed customer in the firm', async () => {
-    await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
+  it('deletes every seeded customer (matched by metadata.seedBatch)', async () => {
+    const seed = await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
+    expect(await countSeededCustomers(firmId)).toBe(seed.created);
+
     const result = await cleanLifecycleDemoCustomers(firmId);
-    expect(result.deleted).toBe(16);
-    const db = getDb();
-    const r = await db.execute({
-      sql: `SELECT COUNT(*) AS c FROM Customer WHERE firmId = ? AND name LIKE '[DEMO]%'`,
-      args: [firmId],
-    });
-    expect(Number((r.rows[0] as unknown as { c: number }).c)).toBe(0);
+    expect(result.deleted).toBe(seed.created);
+    expect(await countSeededCustomers(firmId)).toBe(0);
   });
 
   it('leaves non-demo customers in the same firm untouched', async () => {
@@ -96,28 +115,30 @@ describe('cleanLifecycleDemoCustomers', () => {
     expect(row.name).toBe('Real Customer LLC');
   });
 
-  it('cascades child rows (ActivityLog / IssueItem / DecisionItem / BusinessProfile)', async () => {
+  it('cascades child rows (ActivityLog / IssueItem / DecisionItem / BusinessProfile / Tickets)', async () => {
     await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
     const db = getDb();
-    // Pre-flight: confirm the seed actually produced child rows.
-    const beforeIssues = await db.execute({
-      sql: `SELECT COUNT(*) AS c FROM IssueItem`,
-    });
+    const beforeIssues = await db.execute({ sql: `SELECT COUNT(*) AS c FROM IssueItem` });
     expect(Number((beforeIssues.rows[0] as unknown as { c: number }).c)).toBeGreaterThan(0);
+    const beforeTickets = await db.execute({ sql: `SELECT COUNT(*) AS c FROM Ticket` });
+    expect(Number((beforeTickets.rows[0] as unknown as { c: number }).c)).toBeGreaterThan(0);
 
     await cleanLifecycleDemoCustomers(firmId);
 
-    // Every IssueItem / DecisionItem / BusinessProfile in this firm
-    // belongs to a demo customer (we seeded nothing else), so all
-    // should be gone.
-    for (const table of ['IssueItem', 'DecisionItem', 'BusinessProfile']) {
+    for (const table of [
+      'IssueItem',
+      'DecisionItem',
+      'BusinessProfile',
+      'Ticket',
+      'TicketMessage',
+      'TicketStatusChange',
+    ]) {
       const r = await db.execute({ sql: `SELECT COUNT(*) AS c FROM ${table}` });
       expect(
         Number((r.rows[0] as unknown as { c: number }).c),
         `${table} should have no rows after cleanup`,
       ).toBe(0);
     }
-    // ActivityLog transitions for demo customers should be gone too.
     const al = await db.execute({
       sql: `SELECT COUNT(*) AS c FROM ActivityLog WHERE firmId = ?`,
       args: [firmId],
@@ -126,9 +147,9 @@ describe('cleanLifecycleDemoCustomers', () => {
   });
 
   it('is idempotent — running twice with nothing to delete returns 0', async () => {
-    await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
+    const seed = await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
     const first = await cleanLifecycleDemoCustomers(firmId);
-    expect(first.deleted).toBe(16);
+    expect(first.deleted).toBe(seed.created);
     const second = await cleanLifecycleDemoCustomers(firmId);
     expect(second.deleted).toBe(0);
   });
@@ -138,22 +159,15 @@ describe('cleanLifecycleDemoCustomers', () => {
   });
 
   it('does not touch a different firm\'s demo customers', async () => {
-    await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
+    const firstSeed = await seedLifecycleForFirm(firmId, { includeDeadEnds: true });
     const otherFirmId = await seedFirmWithUsers();
-    await seedLifecycleForFirm(otherFirmId, { includeDeadEnds: true });
+    const secondSeed = await seedLifecycleForFirm(otherFirmId, { includeDeadEnds: true });
 
     await cleanLifecycleDemoCustomers(firmId);
 
-    const db = getDb();
-    const other = await db.execute({
-      sql: `SELECT COUNT(*) AS c FROM Customer WHERE firmId = ? AND name LIKE '[DEMO]%'`,
-      args: [otherFirmId],
-    });
-    expect(Number((other.rows[0] as unknown as { c: number }).c)).toBe(16);
-    const target = await db.execute({
-      sql: `SELECT COUNT(*) AS c FROM Customer WHERE firmId = ? AND name LIKE '[DEMO]%'`,
-      args: [firmId],
-    });
-    expect(Number((target.rows[0] as unknown as { c: number }).c)).toBe(0);
+    expect(await countSeededCustomers(otherFirmId)).toBe(secondSeed.created);
+    expect(await countSeededCustomers(firmId)).toBe(0);
+    // Sanity — counts came out as expected at the start of the test.
+    expect(firstSeed.created).toBeGreaterThan(0);
   });
 });
