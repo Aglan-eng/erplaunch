@@ -5,7 +5,6 @@ import { ChevronLeft, FileText, Plus } from 'lucide-react';
 import { engagementsApi } from '@/lib/api';
 import { EngagementDocumentsList } from '@/components/EngagementDocumentsList';
 import { GenerateFromTemplateModal } from '@/components/GenerateFromTemplateModal';
-import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 50.9.4 — pure helper for the auto-open contract. Extracted so
@@ -60,7 +59,6 @@ export function EngagementDocumentsPage() {
   const clientName = (engagementQuery.data as { clientName?: string } | undefined)?.clientName;
 
   return (
-    <AppShell>
       <div data-testid="engagement-documents-page" className="px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to={`/customers/${engagementId}?tab=implementation`}
@@ -98,6 +96,5 @@ export function EngagementDocumentsPage() {
           onClose={() => setModalOpen(false)}
         />
       </div>
-    </AppShell>
   );
 }

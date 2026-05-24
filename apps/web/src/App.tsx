@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AssistantProvider } from './components/assistant/AssistantPanel';
+import { AppLayout } from './components/SideNav';
 
 // Lazy-loaded pages — each becomes its own JS chunk
 const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m.LoginPage })));
@@ -93,219 +94,58 @@ function AppRoutes() {
         <Route path="/reset-password" element={<ErrorBoundary><ResetPasswordPage /></ErrorBoundary>} />
         <Route path="/verify-email" element={<ErrorBoundary><VerifyEmailPage /></ErrorBoundary>} />
 
-        {/* ── Phase 52 unified-IA primary surfaces ───────────────────── */}
+        {/* Phase 75.4 — every authenticated route now lives under a
+            single layout route that mounts the persistent app frame
+            (sidebar, mobile top bar, FAB) once. Navigating between
+            child routes swaps only the content area, not the entire
+            chrome. Each child page no longer wraps itself in
+            <AppShell>; the frame is supplied here by AppLayout. */}
         <Route
-          path="/inbox"
           element={
             <RequireAuth>
-              <ErrorBoundary><InboxPage /></ErrorBoundary>
+              <AppLayout />
             </RequireAuth>
           }
-        />
-        <Route
-          path="/accounts"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><AccountsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/accounts/:id"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><AccountDetailPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        {/* Phase 56.2 — the legacy "Customers" flat-list lives under
-            /customers/list so users can still reach the project-level
-            kanban + list view. The sidebar's "Customers" link now
-            points at /accounts (the company-level view). */}
-        <Route
-          path="/customers/list"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><CustomersPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/customers"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><CustomersPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/customers/:id"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><CustomerDetailPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/reports"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><ReportsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/help"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><HelpPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><DashboardPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/projects"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><ProjectsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
+        >
+          {/* ── Phase 52 unified-IA primary surfaces ───────────────── */}
+          <Route path="/inbox" element={<ErrorBoundary><InboxPage /></ErrorBoundary>} />
+          <Route path="/accounts" element={<ErrorBoundary><AccountsPage /></ErrorBoundary>} />
+          <Route path="/accounts/:id" element={<ErrorBoundary><AccountDetailPage /></ErrorBoundary>} />
+          {/* Phase 56.2 — the legacy "Customers" flat-list lives under
+              /customers/list so users can still reach the project-level
+              kanban + list view. The sidebar's "Customers" link now
+              points at /accounts (the company-level view). */}
+          <Route path="/customers/list" element={<ErrorBoundary><CustomersPage /></ErrorBoundary>} />
+          <Route path="/customers" element={<ErrorBoundary><CustomersPage /></ErrorBoundary>} />
+          <Route path="/customers/:id" element={<ErrorBoundary><CustomerDetailPage /></ErrorBoundary>} />
+          <Route path="/reports" element={<ErrorBoundary><ReportsPage /></ErrorBoundary>} />
+          <Route path="/help" element={<ErrorBoundary><HelpPage /></ErrorBoundary>} />
+          <Route path="/dashboard" element={<ErrorBoundary><DashboardPage /></ErrorBoundary>} />
+          <Route path="/projects" element={<ErrorBoundary><ProjectsPage /></ErrorBoundary>} />
+          {/* Phase 57 — Tickets is a top-level page. */}
+          <Route path="/tickets" element={<ErrorBoundary><SlaTicketsPage /></ErrorBoundary>} />
+
+          {/* ── Settings ──────────────────────────────────────────── */}
+          <Route path="/settings" element={<ErrorBoundary><SettingsPage /></ErrorBoundary>} />
+          <Route path="/settings/email-domain" element={<ErrorBoundary><EmailDomainPage /></ErrorBoundary>} />
+          <Route path="/settings/team" element={<ErrorBoundary><TeamPage /></ErrorBoundary>} />
+          <Route path="/settings/sales-templates" element={<ErrorBoundary><SalesTemplatesPage /></ErrorBoundary>} />
+          <Route path="/settings/templates" element={<ErrorBoundary><SettingsTemplatesPage /></ErrorBoundary>} />
+
+          {/* ── Per-customer drill-downs ──────────────────────────── */}
+          <Route path="/engagements/:id/wizard" element={<ErrorBoundary><WizardPage /></ErrorBoundary>} />
+          <Route path="/engagements/:id/jobs/:jobId" element={<ErrorBoundary><JobBrowserPage /></ErrorBoundary>} />
+          <Route path="/engagements/:id/status-report" element={<ErrorBoundary><StatusReportPage /></ErrorBoundary>} />
+          <Route path="/engagements/:id/documents" element={<ErrorBoundary><EngagementDocumentsPage /></ErrorBoundary>} />
+          <Route path="/engagements/:id/vertical" element={<ErrorBoundary><VerticalWorkspacePage /></ErrorBoundary>} />
+          <Route path="/engagements/:id/data-collection" element={<ErrorBoundary><WizardPage /></ErrorBoundary>} />
+          <Route path="/sales/prospects/:id/discovery-lite" element={<ErrorBoundary><SalesDiscoveryLitePage /></ErrorBoundary>} />
+          <Route path="/sales/prospects/:id/proposal" element={<ErrorBoundary><SalesProposalPage /></ErrorBoundary>} />
+          <Route path="/sales/prospects/:id/sow" element={<ErrorBoundary><SalesSowPage /></ErrorBoundary>} />
+        </Route>
+
         {/* Phase 55.1 — /executive is folded into /dashboard. */}
         <Route path="/executive" element={<Navigate to="/dashboard" replace />} />
-
-        {/* Phase 57 — Tickets is now a top-level page (not under Settings). */}
-        <Route
-          path="/tickets"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SlaTicketsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-
-        {/* ── Settings (tabbed in Phase 52.8: firm/brand-pack/adaptors/email) ─ */}
-        <Route
-          path="/settings"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SettingsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/settings/email-domain"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><EmailDomainPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/settings/team"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><TeamPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/settings/sales-templates"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SalesTemplatesPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/settings/templates"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SettingsTemplatesPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-
-        {/* ── Per-customer drill-downs (still routed by id) ──────────── */}
-        <Route
-          path="/engagements/:id/wizard"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><WizardPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/engagements/:id/jobs/:jobId"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><JobBrowserPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/engagements/:id/status-report"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><StatusReportPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/engagements/:id/documents"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><EngagementDocumentsPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/engagements/:id/vertical"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><VerticalWorkspacePage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/engagements/:id/data-collection"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><WizardPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/sales/prospects/:id/discovery-lite"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SalesDiscoveryLitePage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/sales/prospects/:id/proposal"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SalesProposalPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/sales/prospects/:id/sow"
-          element={
-            <RequireAuth>
-              <ErrorBoundary><SalesSowPage /></ErrorBoundary>
-            </RequireAuth>
-          }
-        />
 
         {/* ── Public portal routes ───────────────────────────────────── */}
         <Route path="/portal/:token" element={<ErrorBoundary><ClientPortalPage /></ErrorBoundary>} />

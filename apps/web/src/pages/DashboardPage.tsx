@@ -36,7 +36,6 @@ import {
   Activity as ActivityIcon,
 } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import { reportsApi, inboxApi } from '../lib/api';
 import { cn } from '@/lib/utils';
 
@@ -117,7 +116,6 @@ export function DashboardPage() {
   const forYouCount = (inbox.data?.forYou ?? []).length;
 
   return (
-    <AppShell>
       <main className="px-6 lg:px-8 py-8" data-testid="dashboard-page">
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
@@ -342,7 +340,6 @@ export function DashboardPage() {
           </DashboardCard>
         </section>
       </main>
-    </AppShell>
   );
 }
 

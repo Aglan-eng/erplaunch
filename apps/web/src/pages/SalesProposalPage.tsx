@@ -11,7 +11,6 @@ import {
   PermissionDeniedState,
   extractPermissionDenied,
 } from '@/components/rbac/PermissionDeniedState';
-import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 46.8.3 — Proposal management UI.
@@ -131,21 +130,17 @@ export function SalesProposalPage() {
   const denied = extractPermissionDenied(jobsQuery.error);
   if (denied) {
     return (
-      <AppShell>
         <PermissionDeniedState
           requiredRole={denied.requiredRole}
           verb="edit"
           resourceLabel="this prospect's proposal"
         />
-      </AppShell>
     );
   }
 
   if (!engagementId) {
     return (
-      <AppShell>
         <p className="p-8 text-sm text-slate-500">Missing prospect id.</p>
-      </AppShell>
     );
   }
 
@@ -153,7 +148,6 @@ export function SalesProposalPage() {
   const latestStatus = deriveProposalStatus(jobs[0], activityQuery.data ?? []);
 
   return (
-    <AppShell>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-5">
@@ -234,7 +228,6 @@ export function SalesProposalPage() {
           </div>
         )}
       </div>
-    </AppShell>
   );
 }
 

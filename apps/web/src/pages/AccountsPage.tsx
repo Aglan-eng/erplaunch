@@ -9,7 +9,6 @@ import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Users, Briefcase, AlertTriangle } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import { accountsApi, type AccountSummary } from '../lib/api';
 import { NewMenu } from '../components/accounts/NewMenu';
 import { cn } from '@/lib/utils';
@@ -30,7 +29,6 @@ export function AccountsPage() {
   };
 
   return (
-    <AppShell>
       <main className="px-6 lg:px-8 py-8" data-testid="accounts-page">
         <header className="mb-6 flex items-start justify-between gap-4">
           <div>
@@ -121,6 +119,5 @@ export function AccountsPage() {
           )}
         </div>
       </main>
-    </AppShell>
   );
 }

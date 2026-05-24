@@ -21,7 +21,6 @@ import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Briefcase, LayoutGrid, List, Search, X } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import {
   customersApi,
   type CustomerStage,
@@ -193,7 +192,6 @@ export function ProjectsPage() {
   };
 
   return (
-    <AppShell>
       <main
         className="px-4 sm:px-6 lg:px-8 py-6"
         data-testid="projects-page"
@@ -348,6 +346,5 @@ export function ProjectsPage() {
           />
         )}
       </main>
-    </AppShell>
   );
 }

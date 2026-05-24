@@ -29,7 +29,6 @@ import {
   Crown,
 } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import {
   inboxApi,
   type InboxItem,
@@ -151,7 +150,6 @@ export function InboxPage() {
   );
 
   return (
-    <AppShell>
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="inbox-page">
         <header className="mb-4">
           <h1 className="text-xl font-bold text-gray-900">Inbox</h1>
@@ -246,7 +244,6 @@ export function InboxPage() {
           </div>
         )}
       </main>
-    </AppShell>
   );
 }
 

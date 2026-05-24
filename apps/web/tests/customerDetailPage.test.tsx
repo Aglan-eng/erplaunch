@@ -145,7 +145,9 @@ describe('CustomerDetailPage — loading + error', () => {
   it('renders the loading state when no data is in the cache', () => {
     const html = render({ loading: true });
     expect(html).toContain('data-testid="customer-detail-loading"');
-    expect(html).toContain('data-testid="side-nav"');
+    // Phase 75.4 — the page no longer mounts AppShell itself; the
+    // chrome (sidebar + topbar + FAB) is supplied by the AppLayout
+    // route. Sidebar coverage lives in sideNav.test.tsx now.
   });
 });
 

@@ -10,7 +10,6 @@ import { Link, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Briefcase, ChevronLeft, Mail, Phone, MapPin } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import { accountsApi, type AccountSummary, type ProjectInAccount } from '../lib/api';
 import { NewMenu } from '../components/accounts/NewMenu';
 import { cn } from '@/lib/utils';
@@ -85,7 +84,6 @@ export function AccountDetailPage() {
   const summaryList: AccountSummary[] = accounts.data?.accounts ?? [];
 
   return (
-    <AppShell>
       <main className="px-6 lg:px-8 py-8" data-testid="account-detail-page">
         <Link
           to="/accounts"
@@ -197,7 +195,6 @@ export function AccountDetailPage() {
           </>
         )}
       </main>
-    </AppShell>
   );
 }
 

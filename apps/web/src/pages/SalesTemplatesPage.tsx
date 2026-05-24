@@ -7,7 +7,6 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 46.8.6 — Firm sales templates + pricing editor.
@@ -104,7 +103,6 @@ export function SalesTemplatesPage() {
 
   if (permissionDenied) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center px-6 py-24">
           <div className="max-w-md text-center">
             <div className="mx-auto w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
@@ -117,22 +115,18 @@ export function SalesTemplatesPage() {
             </p>
           </div>
         </div>
-      </AppShell>
     );
   }
 
   if (query.isLoading || !form) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center py-24">
           <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
         </div>
-      </AppShell>
     );
   }
 
   return (
-    <AppShell>
       <div className="px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to="/settings"
@@ -232,7 +226,6 @@ export function SalesTemplatesPage() {
           </div>
         </div>
       </div>
-    </AppShell>
   );
 }
 

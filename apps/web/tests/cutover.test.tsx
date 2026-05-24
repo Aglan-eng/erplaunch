@@ -191,9 +191,11 @@ describe('Phase 52.8 — Settings tabbed shell', () => {
     expect(html).toContain('data-testid="settings-tab-body-email"');
   });
 
-  it('renders the unified AppNav (Phase 52.2 chrome)', () => {
+  it('renders the settings page body (Phase 75.4 — chrome moved to AppLayout)', () => {
     const html = renderSettings('/settings');
-    expect(html).toContain('data-testid="side-nav"');
+    // Phase 75.4 — chrome is supplied by AppLayout; the page renders
+    // bare content. Sidebar coverage lives in sideNav.test.tsx.
+    expect(html).toContain('data-testid="settings-page"');
   });
 });
 
@@ -222,9 +224,11 @@ describe('Phase 57.1 — /tickets page keeps the sidebar', () => {
     );
   }
 
-  it('renders app-shell (SideNav frame) on the /tickets route', () => {
+  it('renders the tickets page body on the /tickets route', () => {
     const html = renderTickets();
-    expect(html).toContain('data-testid="app-shell"');
-    expect(html).toContain('data-testid="side-nav"');
+    // Phase 75.4 — chrome (app-shell/side-nav) moved to AppLayout;
+    // SlaTicketsPage now renders bare content under the layout
+    // route. Sidebar coverage lives in sideNav.test.tsx.
+    expect(html).toMatch(/Ticket queue|ticket-list|projects-loading|tab-implementation/);
   });
 });

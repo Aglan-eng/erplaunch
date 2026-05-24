@@ -111,7 +111,8 @@ describe('CustomersPage — layout + chrome (Phase 52.3)', () => {
   it('renders the page shell with AppNav + page title', () => {
     const html = render({ customers: [] });
     expect(html).toContain('data-testid="customers-page"');
-    expect(html).toContain('data-testid="side-nav"');
+    // Phase 75.4 — chrome is supplied by AppLayout; the page renders
+    // bare content. Sidebar coverage lives in sideNav.test.tsx.
     expect(html).toContain('Customers');
   });
 

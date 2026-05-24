@@ -126,11 +126,11 @@ function render(node: React.ReactElement, initialEntry = '/dashboard'): string {
 }
 
 describe('DashboardPage', () => {
-  it('renders the AppShell + dashboard wrapper', () => {
+  it('renders the dashboard wrapper', () => {
     const html = render(<DashboardPage />);
-    expect(html).toContain('data-testid="app-shell"');
+    // Phase 75.4 — chrome (app-shell, side-nav) moved to AppLayout;
+    // pages render bare content. Sidebar coverage in sideNav.test.tsx.
     expect(html).toContain('data-testid="dashboard-page"');
-    expect(html).toContain('data-testid="side-nav"');
   });
 
   it('renders the 6-tile KPI row', () => {
@@ -161,9 +161,8 @@ describe('DashboardPage', () => {
 });
 
 describe('ProjectsPage', () => {
-  it('renders the AppShell + projects list view for delivery-stage customers', () => {
+  it('renders the projects list view for delivery-stage customers', () => {
     const html = render(<ProjectsPage />, '/projects');
-    expect(html).toContain('data-testid="app-shell"');
     expect(html).toContain('data-testid="projects-page"');
     // Default view = list. CustomerListView mounts with its own
     // hardcoded testid; the row carries the customer id.

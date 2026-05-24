@@ -26,7 +26,6 @@ import {
   stripNonThemeHexLiterals,
 } from '@/lib/templateThemeLock';
 import { cn } from '@/lib/utils';
-import { AppShell } from '../components/SideNav';
 // Phase 50.5 — variable palette so authors don't have to memorise
 // the {{token}} vocabulary while writing templates.
 import { TemplateVariablePalette } from '@/components/TemplateVariablePalette';
@@ -133,16 +132,13 @@ export function SettingsTemplatesPage() {
 
   if (tplQuery.isLoading) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center py-24">
           <p className="text-sm text-slate-400">Loading templates…</p>
         </div>
-      </AppShell>
     );
   }
   if (tplQuery.error) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center px-6 py-24">
           <div className="max-w-md text-center">
             <CircleAlert className="h-7 w-7 text-slate-400 mx-auto mb-3" />
@@ -154,12 +150,10 @@ export function SettingsTemplatesPage() {
             </p>
           </div>
         </div>
-      </AppShell>
     );
   }
 
   return (
-    <AppShell>
       <div data-testid="settings-templates-page" className="px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to="/settings"
@@ -250,7 +244,6 @@ export function SettingsTemplatesPage() {
         <h2 className="mt-8 mb-3 text-base font-bold text-slate-900">Custom templates</h2>
         <CustomTemplateList templates={customs} />
       </div>
-    </AppShell>
   );
 }
 

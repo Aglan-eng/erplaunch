@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { engagementsApi, verticalsApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { AppShell } from '../components/SideNav';
 import {
   ArrowLeft, Bird, ShoppingCart, Factory, Package, Briefcase, Heart,
   TriangleAlert, CheckCircle2, Clock, Layers, Database, ChevronRight,
@@ -180,11 +179,9 @@ export function VerticalWorkspacePage() {
 
   if (verticalLoading || !vertical) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center h-96">
           <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full" />
         </div>
-      </AppShell>
     );
   }
 
@@ -208,7 +205,7 @@ export function VerticalWorkspacePage() {
   }).length;
 
   return (
-    <AppShell>
+    <>
       {/* Top bar */}
       <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-10">
         <div className="px-6 py-4 flex items-center justify-between">
@@ -425,6 +422,6 @@ export function VerticalWorkspacePage() {
           )}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

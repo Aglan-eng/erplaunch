@@ -13,7 +13,6 @@ import {
   type DiscoveryLiteResponse,
 } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { AppShell } from '../components/SideNav';
 import {
   PermissionDeniedState,
   extractPermissionDenied,
@@ -136,31 +135,25 @@ export function SalesDiscoveryLitePage() {
   const denied = extractPermissionDenied(error);
   if (denied) {
     return (
-      <AppShell>
         <PermissionDeniedState
           requiredRole={denied.requiredRole}
           verb="edit"
           resourceLabel="this prospect's Discovery Lite"
         />
-      </AppShell>
     );
   }
 
   if (!engagementId) {
     return (
-      <AppShell>
         <p className="p-8 text-sm text-slate-500">Missing prospect id.</p>
-      </AppShell>
     );
   }
   if (isLoading || !data) {
     return (
-      <AppShell>
         <div className="p-12 flex items-center justify-center text-slate-500">
           <Loader2 className="h-5 w-5 animate-spin mr-2" />
           Loading Discovery Lite…
         </div>
-      </AppShell>
     );
   }
 
@@ -175,7 +168,6 @@ export function SalesDiscoveryLitePage() {
   }
 
   return (
-    <AppShell>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-5">
@@ -329,7 +321,6 @@ export function SalesDiscoveryLitePage() {
           />
         )}
       </div>
-    </AppShell>
   );
 }
 

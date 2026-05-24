@@ -36,7 +36,6 @@ import {
   Folder,
 } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import {
   CUSTOMER_STAGES,
   customersApi,
@@ -119,7 +118,6 @@ export function CustomerDetailPage() {
   };
 
   return (
-    <AppShell>
       <main
         className="px-4 sm:px-6 lg:px-8 py-6"
         data-testid="customer-detail-page"
@@ -215,7 +213,6 @@ export function CustomerDetailPage() {
           </div>
         )}
       </main>
-    </AppShell>
   );
 }
 

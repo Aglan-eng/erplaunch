@@ -1,13 +1,13 @@
 /**
- * Phase 68.2 — every previously-orphan signed-in page imports + wraps
- * its return in <AppShell>.
+ * Phase 75.4 — every signed-in page renders bare content; the chrome
+ * comes from the AppLayout route in App.tsx.
  *
- * The actual SSR of these pages is heavy — they each fan out into
- * useQuery + custom modals — so we keep the assertion textual: every
- * file imports AppShell from `../components/SideNav`, and every file
- * contains `<AppShell>` somewhere in its top-level JSX. That's enough
- * to prove the menu mounts on every signed-in screen without forcing
- * a full DOM render for twelve disparate pages.
+ * The Phase 68.2 contract — every orphan page wrapping itself in
+ * <AppShell> — has been replaced. Now we pin the opposite: no page
+ * should mount its own <AppShell> (that would double-mount the
+ * frame). The presence-of-sidebar guarantee is supplied by App.tsx
+ * grouping every authenticated route under <AppLayout />, which is
+ * covered separately by sideNav.test.tsx and sideNavResponsive.test.tsx.
  */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
@@ -19,34 +19,48 @@ const __dirname = path.dirname(__filename);
 
 const PAGES_DIR = path.resolve(__dirname, '../src/pages');
 
-const ORPHAN_PAGES = [
+const AUTHED_PAGES = [
+  'AccountDetailPage.tsx',
+  'AccountsPage.tsx',
+  'CustomerDetailPage.tsx',
+  'CustomersPage.tsx',
+  'DashboardPage.tsx',
   'EmailDomainPage.tsx',
-  'TeamPage.tsx',
-  'SalesTemplatesPage.tsx',
-  'SettingsTemplatesPage.tsx',
-  'WizardPage.tsx',
-  'JobBrowserPage.tsx',
-  'StatusReportPage.tsx',
   'EngagementDocumentsPage.tsx',
-  'VerticalWorkspacePage.tsx',
+  'HelpPage.tsx',
+  'InboxPage.tsx',
+  'JobBrowserPage.tsx',
+  'ProjectsPage.tsx',
+  'ReportsPage.tsx',
   'SalesDiscoveryLitePage.tsx',
   'SalesProposalPage.tsx',
   'SalesSowPage.tsx',
+  'SalesTemplatesPage.tsx',
+  'SettingsPage.tsx',
+  'SettingsTemplatesPage.tsx',
+  'SlaTicketsPage.tsx',
+  'StatusReportPage.tsx',
+  'TeamPage.tsx',
+  'VerticalWorkspacePage.tsx',
+  'WizardPage.tsx',
 ] as const;
 
-describe('Phase 68.2 — twelve orphan pages now wrap in <AppShell>', () => {
-  for (const file of ORPHAN_PAGES) {
-    it(`${file} imports and uses <AppShell>`, () => {
+describe('Phase 75.4 — signed-in pages render bare content (no per-page AppShell)', () => {
+  for (const file of AUTHED_PAGES) {
+    it(`${file} does not import or render <AppShell>`, () => {
       const src = fs.readFileSync(path.join(PAGES_DIR, file), 'utf8');
-      expect(src, `${file} should import AppShell`).toMatch(
-        /import\s*\{[^}]*\bAppShell\b[^}]*\}\s*from\s*['"]\.\.\/components\/SideNav['"]/,
+      // No import of AppShell — the frame is supplied by AppLayout.
+      expect(src, `${file} must not import AppShell`).not.toMatch(
+        /import\s*\{[^}]*\bAppShell\b[^}]*\}\s*from\s*['"][^'"]+SideNav[^'"]*['"]/,
       );
-      expect(src, `${file} should render <AppShell>`).toContain('<AppShell>');
-      // Sanity: no orphan page should still own a top-level
-      // `<div className="min-h-screen ...">` immediately under its
-      // page-component return — that would mean we missed converting
-      // the outer wrapper.
-      expect(src).not.toMatch(/return\s*\(\s*<div\s+className="min-h-screen/);
+      // No JSX usage either.
+      expect(src, `${file} must not render <AppShell>`).not.toContain('<AppShell');
     });
   }
+
+  it('App.tsx wraps every authenticated route under a single <AppLayout /> layout route', () => {
+    const appTsx = fs.readFileSync(path.resolve(PAGES_DIR, '../App.tsx'), 'utf8');
+    expect(appTsx).toMatch(/<AppLayout\s*\/>/);
+    expect(appTsx).toMatch(/import\s+\{\s*AppLayout\s*\}\s+from\s+['"]\.\/components\/SideNav['"]/);
+  });
 });

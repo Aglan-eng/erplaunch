@@ -9,7 +9,6 @@ import { engagementsApi } from '@/lib/api';
 import {
   classifyFile, formatBytes, countFiles, type FileTreeNode, type PreviewKind,
 } from './jobBrowser';
-import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 39.3 — deliverable browser. Sidebar shows the file tree the API
@@ -285,14 +284,12 @@ export function JobBrowserPage() {
 
   if (!id || !jobId) {
     return (
-      <AppShell>
         <div className="p-8 text-sm text-red-600">Missing engagement or job id.</div>
-      </AppShell>
     );
   }
 
   return (
-    <AppShell>
+    <>
       <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-20 flex-shrink-0">
         <div className="max-w-[1600px] mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -364,6 +361,6 @@ export function JobBrowserPage() {
           <Preview engagementId={id} jobId={jobId} selectedPath={selectedPath} selectedNode={selectedNode} />
         </section>
       </main>
-    </AppShell>
+    </>
   );
 }

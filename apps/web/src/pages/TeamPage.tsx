@@ -7,7 +7,6 @@ import {
 import { teamApi, engagementsApi, type TeamMember, type RoleAuditEntry } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
-import { AppShell } from '../components/SideNav';
 
 /**
  * Phase 43.4 — Settings → Team page (App Admin only).
@@ -97,17 +96,14 @@ export function TeamPage() {
 
   if (guardLoading) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center py-24">
           <div className="animate-spin h-8 w-8 border-2 border-brand-600 border-t-transparent rounded-full" />
         </div>
-      </AppShell>
     );
   }
 
   if (!isAppAdmin) {
     return (
-      <AppShell>
         <div className="flex items-center justify-center py-24">
           <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-md text-center">
             <AlertCircle className="h-10 w-10 text-amber-500 mx-auto mb-3" />
@@ -120,12 +116,11 @@ export function TeamPage() {
             </Link>
           </div>
         </div>
-      </AppShell>
     );
   }
 
   return (
-    <AppShell>
+    <>
       <header className="bg-white border-b border-slate-200">
         <div className="px-6 py-4">
           <Link to="/settings" className="text-sm text-slate-500 hover:text-slate-700">← Settings</Link>
@@ -231,7 +226,7 @@ export function TeamPage() {
           </ul>
         </section>
       </main>
-    </AppShell>
+    </>
   );
 }
 

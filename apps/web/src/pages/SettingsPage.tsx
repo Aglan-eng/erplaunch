@@ -25,7 +25,6 @@ import {
   Mail,
 } from 'lucide-react';
 
-import { AppShell } from '../components/SideNav';
 import { api, authApi } from '../lib/api';
 import { PortalPreviewPanel } from '../components/settings/PortalPreviewPanel';
 import { CustomAdaptorsPage } from './CustomAdaptorsPage';
@@ -65,7 +64,6 @@ export function SettingsPage() {
   };
 
   return (
-    <AppShell>
       <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="settings-page">
         <header className="mb-4">
           <h1 className="text-xl font-bold text-gray-900">Settings</h1>
@@ -116,7 +114,6 @@ export function SettingsPage() {
           </div>
         )}
       </main>
-    </AppShell>
   );
 }
 

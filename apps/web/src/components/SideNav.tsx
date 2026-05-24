@@ -19,8 +19,8 @@
  * truth. Persistence on localStorage stays for `collapsed`
  * (desktop) and `settingsOpen`; it is *not* used for the drawer.
  */
-import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { Suspense, useEffect, useState } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Home,
   Inbox,
@@ -449,5 +449,42 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           signed-in screen. Hides itself when the panel is open. */}
       <AssistantFab />
     </div>
+  );
+}
+
+/**
+ * Phase 75.4 — Persistent app frame as a react-router layout route.
+ *
+ * Before this phase every page wrapped itself in <AppShell>, which
+ * meant navigating from /inbox to /customers tore down the entire
+ * chrome (sidebar, mobile top bar, FAB) and rebuilt it. The visible
+ * flicker on every menu click came from that unmount/remount cycle.
+ *
+ * AppLayout is the same chrome mounted ONCE inside a parent layout
+ * route. Child routes render into <Outlet />, wrapped in a small
+ * content-area <Suspense /> so a lazy-loaded page chunk's loader
+ * shows only in the content region while the sidebar stays put.
+ *
+ * AppShell is kept as a thin compatibility wrapper so existing tests
+ * + any direct callers continue to work.
+ */
+function ContentLoader() {
+  return (
+    <div className="flex-1 flex items-center justify-center py-24">
+      <div className="text-center">
+        <div className="animate-spin h-7 w-7 border-2 border-brand-600 border-t-transparent rounded-full mx-auto" />
+        <p className="text-sm text-gray-400 mt-3">Loading…</p>
+      </div>
+    </div>
+  );
+}
+
+export function AppLayout() {
+  return (
+    <AppShell>
+      <Suspense fallback={<ContentLoader />}>
+        <Outlet />
+      </Suspense>
+    </AppShell>
   );
 }

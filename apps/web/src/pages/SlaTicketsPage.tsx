@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { AppShell } from '../components/SideNav';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Inbox,
@@ -123,7 +122,6 @@ export function SlaTicketsPage() {
   const selectedRow = filteredTickets.find((t) => t.id === selectedId) ?? null;
 
   return (
-    <AppShell>
       <div className="px-4 sm:px-6 lg:px-8 py-6">
         <header className="mb-5">
           <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
@@ -206,7 +204,6 @@ export function SlaTicketsPage() {
           </section>
         </div>
       </div>
-    </AppShell>
   );
 }
 
