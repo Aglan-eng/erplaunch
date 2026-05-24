@@ -57,8 +57,8 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
       data-testid="portal-open-ticket"
     >
       <div className="flex items-start gap-3">
-        <div className="h-9 w-9 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
-          <LifeBuoy className="h-4 w-4 text-blue-600" />
+        <div className="h-9 w-9 rounded-xl bg-brand-50 flex items-center justify-center flex-shrink-0">
+          <LifeBuoy className="h-4 w-4 text-brand-600" />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-bold text-slate-900">Need help?</h2>
@@ -82,7 +82,7 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
           {!open ? (
             <button
               onClick={() => setOpen(true)}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700"
               data-testid="portal-open-ticket-cta"
             >
               <LifeBuoy className="h-4 w-4" />
@@ -109,7 +109,7 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
                   required
                   maxLength={200}
                   placeholder="Brief description of the issue"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
 
@@ -123,7 +123,7 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
                       key={o.value}
                       className={`flex items-start gap-2 rounded-lg border px-3 py-2 cursor-pointer transition-colors ${
                         severity === o.value
-                          ? 'border-blue-300 bg-blue-50'
+                          ? 'border-brand-300 bg-brand-50'
                           : 'border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -154,7 +154,7 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
                   rows={4}
                   maxLength={5000}
                   placeholder="What happened? When did it start? Any error messages?"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
                 />
               </div>
 
@@ -171,7 +171,7 @@ export function PortalOpenTicket({ authenticated }: { authenticated: boolean }) 
                 <button
                   type="submit"
                   disabled={title.trim().length === 0 || submit.isPending}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                   {submit.isPending ? 'Submitting…' : 'Submit ticket'}
                 </button>

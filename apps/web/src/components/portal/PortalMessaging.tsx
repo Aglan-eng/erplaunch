@@ -62,14 +62,14 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
         data-testid="portal-messaging-empty"
       >
         <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
-          <div className="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0">
+          <div className="h-8 w-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 flex-shrink-0">
             <MessageCircle className="h-4 w-4" />
           </div>
           <h2 className="text-sm font-bold text-gray-900 flex-1">Messages</h2>
           <button
             type="button"
             onClick={() => setShowCompose(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition-colors"
             data-testid="portal-messaging-new-button"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -103,14 +103,14 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
       data-testid="portal-messaging"
     >
       <div className="px-6 py-4 border-b border-gray-50 flex items-center gap-3">
-        <div className="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0">
+        <div className="h-8 w-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 flex-shrink-0">
           <MessageCircle className="h-4 w-4" />
         </div>
         <h2 className="text-sm font-bold text-gray-900 flex-1">Messages</h2>
         <button
           type="button"
           onClick={() => setShowCompose(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition-colors"
           data-testid="portal-messaging-new-button"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -133,7 +133,7 @@ export function PortalMessaging({ token, authenticated }: { token: string; authe
                 type="button"
                 key={t.id}
                 onClick={() => setActiveThreadId(t.id)}
-                className="w-full text-left rounded-xl border border-gray-100 bg-white p-3 hover:border-blue-300 hover:bg-blue-50/30 transition-colors"
+                className="w-full text-left rounded-xl border border-gray-100 bg-white p-3 hover:border-brand-300 hover:bg-brand-50/30 transition-colors"
                 data-testid={`portal-thread-${t.id}`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -176,28 +176,28 @@ function PortalNewThread({ onSent, onCancel }: { onSent: () => void; onCancel: (
   const canSubmit = subject.trim().length > 0 && body.trim().length > 0 && !mut.isPending;
 
   return (
-    <div className="rounded-xl border border-blue-200 bg-blue-50/30 p-3 mb-3" data-testid="portal-messaging-new-inline">
-      <p className="text-xs font-bold text-blue-900 mb-2">New thread</p>
+    <div className="rounded-xl border border-brand-200 bg-brand-50/30 p-3 mb-3" data-testid="portal-messaging-new-inline">
+      <p className="text-xs font-bold text-brand-900 mb-2">New thread</p>
       <input
         type="text"
         placeholder="Subject"
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 mb-2"
+        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
       />
       <textarea
         placeholder="Your question"
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={3}
-        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 mb-2"
+        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
       />
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => mut.mutate()}
           disabled={!canSubmit}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 disabled:opacity-50"
         >
           <Send className="h-3 w-3" />
           {submittedTick ? 'Sent — awaiting review' : 'Send'}
@@ -254,7 +254,7 @@ function PortalThreadDetail({
   if (isLoading || !data) {
     return (
       <div className="p-6 text-center">
-        <div className="animate-spin h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
+        <div className="animate-spin h-6 w-6 border-2 border-brand-600 border-t-transparent rounded-full mx-auto" />
       </div>
     );
   }
@@ -290,12 +290,12 @@ function PortalThreadDetail({
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Reply&hellip;"
             rows={2}
-            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 mb-2"
+            className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 mb-2"
             data-testid="portal-thread-detail-composer"
           />
           <div className="flex items-center justify-between">
             {submittedTick && (
-              <p className="text-[10px] text-blue-600 inline-flex items-center gap-1">
+              <p className="text-[10px] text-brand-600 inline-flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 Sent — awaiting consultant review
               </p>
@@ -304,7 +304,7 @@ function PortalThreadDetail({
               type="button"
               onClick={() => sendMut.mutate()}
               disabled={draft.trim().length === 0 || sendMut.isPending}
-              className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50"
+              className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 disabled:opacity-50"
               data-testid="portal-thread-detail-send"
             >
               <Send className="h-3 w-3" />
@@ -325,7 +325,7 @@ function PortalMessageBubble({ message }: { message: MessageRow }) {
         className={cn(
           'max-w-[80%] rounded-2xl px-3 py-2',
           isClient
-            ? 'bg-blue-600 text-white rounded-tr-sm'
+            ? 'bg-brand-600 text-white rounded-tr-sm'
             : 'bg-gray-100 text-gray-800 rounded-tl-sm',
         )}
       >

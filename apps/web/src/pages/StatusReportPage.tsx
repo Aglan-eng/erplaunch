@@ -218,7 +218,7 @@ export function StatusReportPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
               {clientMembers.length > 0 && (
                 <div>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Client Team</div>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: '#0f766e', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Client Team</div>
                   <table>
                     <thead><tr><th>Name</th><th>Role</th></tr></thead>
                     <tbody>

@@ -5,17 +5,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Phase 75.5 — Edarjy accent ramp. The middle value
+        // (brand-600 = #0f766e) matches Edarjy's --color-accent;
+        // brand-700 is the hover shade, brand-50 the subtle active
+        // background.
         brand: {
-          50:  '#f0f7ff',
-          100: '#e0effe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#2563eb',
-          600: '#1d4ed8',
-          700: '#1e40af',
-          800: '#1e3a8a',
-          900: '#172554',
+          50:  '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2dd4bf',
+          500: '#14b8a6',
+          600: '#0f766e',
+          700: '#115e59',
+          800: '#134e4a',
+          900: '#0f3d3a',
         },
       },
       fontFamily: {

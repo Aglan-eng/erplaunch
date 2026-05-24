@@ -90,7 +90,7 @@ function DataFileCard({ submission, onAccept, onReject, isReviewing }: CardRende
             href={downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:text-brand-600 hover:border-brand-200 transition-colors"
             data-testid={`data-file-download-${submission.id}`}
           >
             <Download className="h-3.5 w-3.5" />

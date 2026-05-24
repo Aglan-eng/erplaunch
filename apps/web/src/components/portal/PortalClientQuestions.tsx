@@ -178,7 +178,7 @@ function PortalQuestionCard({
               onClick={handleSubmit}
               className={cn(
                 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors',
-                'bg-blue-600 text-white hover:bg-blue-700',
+                'bg-brand-600 text-white hover:bg-brand-700',
                 'disabled:opacity-50 disabled:cursor-not-allowed',
               )}
               data-testid={`portal-question-submit-${question.id}`}
@@ -216,7 +216,7 @@ function QuestionInput({
               className={cn(
                 'px-4 py-2 text-sm font-semibold transition-colors',
                 value === v
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-brand-600 text-white'
                   : 'bg-white text-slate-600 hover:bg-slate-50',
               )}
             >
@@ -235,8 +235,8 @@ function QuestionInput({
               className={cn(
                 'flex items-start gap-3 rounded-lg border p-2.5 cursor-pointer transition-colors',
                 value === opt.value
-                  ? 'border-blue-500 bg-blue-50/50'
-                  : 'border-gray-200 bg-white hover:border-blue-300',
+                  ? 'border-brand-500 bg-brand-50/50'
+                  : 'border-gray-200 bg-white hover:border-brand-300',
               )}
             >
               <input
@@ -268,7 +268,7 @@ function QuestionInput({
                 key={opt.value}
                 className={cn(
                   'flex items-start gap-3 rounded-lg border p-2.5 cursor-pointer transition-colors',
-                  checked ? 'border-blue-500 bg-blue-50/50' : 'border-gray-200 bg-white hover:border-blue-300',
+                  checked ? 'border-brand-500 bg-brand-50/50' : 'border-gray-200 bg-white hover:border-brand-300',
                 )}
               >
                 <input
@@ -308,7 +308,7 @@ function QuestionInput({
               ? 'One item per line — your consultant will refine this during review.'
               : 'Your answer'
           }
-          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -318,7 +318,7 @@ function QuestionInput({
           type="number"
           value={typeof value === 'number' ? value : (value === '' ? '' : value as number)}
           onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))}
-          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -328,7 +328,7 @@ function QuestionInput({
           type="date"
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(e.target.value)}
-          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+          className="w-48 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
 
@@ -339,7 +339,7 @@ function QuestionInput({
           type="text"
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
         />
       );
   }
