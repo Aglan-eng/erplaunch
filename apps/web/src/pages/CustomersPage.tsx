@@ -235,7 +235,9 @@ export function CustomersPage() {
     transition.mutate({ id, toStage });
   };
 
-  const customers = data?.customers ?? [];
+  // Phase 75.6 — the render path now derives its list via
+  // visibleCustomers (defensive bucket filter). The bare `customers`
+  // local that used to live here is dead.
 
   // ─── Filter chip handlers ────────────────────────────────────────────────
 
