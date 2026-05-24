@@ -289,6 +289,11 @@ async function createTables(db: Client) {
   // Phase 53.3 — flag for demo / seeded users so the first login can
   // force a password reset. Non-demo users carry 0/null and bypass.
   try { await db.execute(`ALTER TABLE User ADD COLUMN mustResetPassword INTEGER DEFAULT 0`); } catch { /* idempotent */ }
+  // Phase 76.4 — optional human-readable job title shown on the
+  // Team page next to the user's name. Free-text; null means "no
+  // title set", in which case the UI falls back to the firm role
+  // label. Independent of the FirmRole / EngagementRole enums.
+  try { await db.execute(`ALTER TABLE User ADD COLUMN title TEXT`); } catch { /* idempotent */ }
 
   await db.execute(`
     CREATE TABLE IF NOT EXISTS Engagement (
