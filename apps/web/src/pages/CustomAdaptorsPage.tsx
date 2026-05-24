@@ -40,7 +40,7 @@ export function CustomAdaptorsPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white border-b border-gray-100 sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
+        <div className="px-6 py-3.5 flex items-center justify-between">
           <Link to="/settings" className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
             <ArrowLeft className="h-4 w-4" />
             Back to Settings
@@ -53,7 +53,7 @@ export function CustomAdaptorsPage() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-8">
+      <main className="px-6 py-8">
         <div className="mb-7 max-w-2xl">
           <h2 className="text-2xl font-bold text-gray-900">Bring your own ERP</h2>
           <p className="text-sm text-gray-500 mt-1.5 leading-relaxed">

@@ -211,7 +211,7 @@ export function VerticalWorkspacePage() {
     <AppShell>
       {/* Top bar */}
       <header className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
               to={`/customers/${id}?tab=implementation`}
@@ -253,7 +253,7 @@ export function VerticalWorkspacePage() {
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-6 py-8 grid grid-cols-3 gap-6">
+      <div className="px-6 py-8 grid grid-cols-3 gap-6">
 
         {/* ── Left column: questions ── */}
         <div className="col-span-2 space-y-5">

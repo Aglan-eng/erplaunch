@@ -61,7 +61,7 @@ export function EngagementDocumentsPage() {
 
   return (
     <AppShell>
-      <div data-testid="engagement-documents-page" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div data-testid="engagement-documents-page" className="px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to={`/customers/${engagementId}?tab=implementation`}
           data-testid="engagement-documents-back-to-customer"

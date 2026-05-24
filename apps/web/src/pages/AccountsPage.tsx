@@ -31,7 +31,7 @@ export function AccountsPage() {
 
   return (
     <AppShell>
-      <main className="max-w-7xl mx-auto px-6 lg:px-8 py-8" data-testid="accounts-page">
+      <main className="px-6 lg:px-8 py-8" data-testid="accounts-page">
         <header className="mb-6 flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">

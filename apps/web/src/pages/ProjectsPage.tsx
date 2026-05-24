@@ -195,7 +195,7 @@ export function ProjectsPage() {
   return (
     <AppShell>
       <main
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+        className="px-4 sm:px-6 lg:px-8 py-6"
         data-testid="projects-page"
       >
         <header className="mb-4 flex items-center justify-between gap-4 flex-wrap">

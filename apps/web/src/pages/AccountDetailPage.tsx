@@ -86,7 +86,7 @@ export function AccountDetailPage() {
 
   return (
     <AppShell>
-      <main className="max-w-5xl mx-auto px-6 lg:px-8 py-8" data-testid="account-detail-page">
+      <main className="px-6 lg:px-8 py-8" data-testid="account-detail-page">
         <Link
           to="/accounts"
           className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-900 mb-3"

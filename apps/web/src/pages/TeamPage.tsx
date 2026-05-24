@@ -127,7 +127,7 @@ export function TeamPage() {
   return (
     <AppShell>
       <header className="bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-6 py-4">
+        <div className="px-6 py-4">
           <Link to="/settings" className="text-sm text-slate-500 hover:text-slate-700">← Settings</Link>
           <h1 className="text-xl font-semibold text-slate-900 mt-1 flex items-center gap-2">
             <Users className="h-5 w-5 text-brand-600" />
@@ -139,7 +139,7 @@ export function TeamPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-8 space-y-8">
+      <main className="px-6 py-8 space-y-8">
         {/* ─── Firm-level roles ────────────────────────────────────────── */}
         <section className="bg-white border border-slate-200 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-4">

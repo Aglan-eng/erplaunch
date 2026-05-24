@@ -228,7 +228,7 @@ export function CustomersPage() {
 
   return (
     <AppShell>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" data-testid="customers-page">
+      <main className="px-4 sm:px-6 lg:px-8 py-6" data-testid="customers-page">
         <header className="mb-4 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-gray-900">Customers</h1>

@@ -133,7 +133,7 @@ export function SalesTemplatesPage() {
 
   return (
     <AppShell>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="px-4 sm:px-6 lg:px-8 py-8">
         <Link
           to="/settings"
           className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 mb-3"

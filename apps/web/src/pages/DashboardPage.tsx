@@ -118,7 +118,7 @@ export function DashboardPage() {
 
   return (
     <AppShell>
-      <main className="max-w-7xl mx-auto px-6 lg:px-8 py-8" data-testid="dashboard-page">
+      <main className="px-6 lg:px-8 py-8" data-testid="dashboard-page">
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Dashboard</h1>
           <p className="text-sm text-gray-500 mt-0.5">
