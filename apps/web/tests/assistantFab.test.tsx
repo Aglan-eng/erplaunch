@@ -88,13 +88,16 @@ describe('Phase 72 — AssistantFab', () => {
     expect(html).toContain('data-testid="page-body"');
   });
 
-  it('keeps the existing sidebar trigger as well — the FAB is additive', () => {
+  it('AppShell mounts the FAB; Phase 75.3 retired the sidebar AssistantTrigger', () => {
     const html = render(
       <AppShell>
         <div />
       </AppShell>,
     );
-    expect(html).toContain('data-testid="assistant-trigger"');
+    // Phase 75.3 — the sidebar entry was removed in favour of the
+    // floating FAB. AssistantTrigger remains a named export so the
+    // assistantPanel.test.tsx unit tests still cover it directly.
+    expect(html).not.toContain('data-testid="assistant-trigger"');
     expect(html).toContain('data-testid="assistant-fab"');
   });
 

@@ -37,9 +37,11 @@ describe('SideNav — primary navigation', () => {
   it('renders every primary nav link with stable test ids', () => {
     const html = render();
     // Phase 57 — tickets is now a top-level item alongside projects.
-    for (const id of ['dashboard', 'inbox', 'customers', 'projects', 'tickets', 'reports', 'help']) {
+    // Phase 75.3 — 'help' was removed from the sidebar; route stays.
+    for (const id of ['dashboard', 'inbox', 'customers', 'projects', 'tickets', 'reports']) {
       expect(html).toContain(`data-testid="side-nav-link-${id}"`);
     }
+    expect(html).not.toContain('data-testid="side-nav-link-help"');
   });
 
   it('Tickets link points at /tickets (top-level, not Settings)', () => {

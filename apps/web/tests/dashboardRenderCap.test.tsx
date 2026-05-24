@@ -82,11 +82,16 @@ function seedQc(): QueryClient {
 describe('Phase 55.2 hotfix — /dashboard structural safeguards', () => {
   it('AssistantProvider lives at the App root, not inside AppShell or DashboardPage', () => {
     // App.tsx must render AssistantProvider; SideNav.tsx must NOT
-    // import AssistantProvider (only the trigger).
+    // import AssistantProvider (the FAB lives in AppShell and uses
+    // useAssistantPanel via context).
     expect(APP_TSX).toMatch(/<AssistantProvider>/);
     expect(SIDENAV_TSX).not.toMatch(/import\s+\{\s*[^}]*AssistantProvider[^}]*\}\s+from/);
-    // The trigger is still imported by SideNav.
-    expect(SIDENAV_TSX).toMatch(/AssistantTrigger/);
+    // Phase 75.3 — the AssistantTrigger was un-mounted from the
+    // sidebar; AppShell now mounts AssistantFab instead. Component
+    // export stays so assistantPanel.test.tsx can still test the
+    // trigger in isolation.
+    expect(SIDENAV_TSX).not.toMatch(/AssistantTrigger/);
+    expect(SIDENAV_TSX).toMatch(/AssistantFab/);
   });
 
   it('AppShell uses a stable per-render snapshot of `collapsed` (not a raw localStorage read)', () => {

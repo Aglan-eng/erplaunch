@@ -85,7 +85,11 @@ describe('Phase 68.1 — AppShell flex layout', () => {
     expect(html).toContain('data-testid="side-nav-link-tickets"');
     expect(html).toContain('data-testid="side-nav-link-reports"');
     expect(html).toContain('data-testid="side-nav-link-settings"');
-    expect(html).toContain('data-testid="side-nav-link-help"');
+    // Phase 75.3 — Help link was removed from the sidebar (still
+    // reachable at /help by URL). The Assistant entry was likewise
+    // removed in favour of the floating AssistantFab.
+    expect(html).not.toContain('data-testid="side-nav-link-help"');
+    expect(html).not.toContain('data-testid="assistant-trigger"');
     expect(html).toContain('data-testid="side-nav-user"');
     expect(html).toContain('data-testid="side-nav-logout"');
   });

@@ -28,7 +28,6 @@ import {
   Briefcase,
   BarChart3,
   Settings as SettingsIcon,
-  HelpCircle,
   LogOut,
   Search,
   ChevronLeft,
@@ -45,7 +44,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { OnboardingTour } from './guidance/OnboardingTour';
-import { AssistantTrigger, AssistantFab } from './assistant/AssistantPanel';
+import { AssistantFab } from './assistant/AssistantPanel';
 import { cn } from '../lib/utils';
 
 const COLLAPSE_KEY = 'erplaunch.sidenav.collapsed';
@@ -131,7 +130,6 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
   const effectiveCollapsed = drawer ? false : collapsed;
 
   const isSettingsActive = location.pathname.startsWith('/settings');
-  const isHelpActive = location.pathname.startsWith('/help');
 
   const handleNavigate = (): void => {
     if (drawer && onNavigate) onNavigate();
@@ -290,19 +288,10 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
           )}
         </div>
 
-        {/* Help */}
-        <SideNavLink
-          to="/help"
-          label="Help"
-          icon={HelpCircle}
-          active={isHelpActive}
-          collapsed={effectiveCollapsed}
-          testid="side-nav-link-help"
-          onNavigate={handleNavigate}
-        />
-
-        {/* Phase 55.2 — AI assistant trigger. */}
-        <AssistantTrigger collapsed={effectiveCollapsed} />
+        {/* Phase 75.3 — Help and the AI assistant sidebar entry were
+            removed: /help is still reachable by URL, and the floating
+            AssistantFab in AppShell is the entry point for the
+            assistant on every screen. */}
       </nav>
 
       {/* ── User card ────────────────────────────────────────────── */}
