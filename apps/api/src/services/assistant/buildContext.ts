@@ -55,6 +55,14 @@ interface FirmContext {
   renewalsNext90: number;
   totalArrAtRisk: number;
   ownersOverloaded: number;
+  // Phase 74 — pipeline headline figures so the Assistant can answer
+  // questions about the $X shown on Reports → Pipeline. The data is
+  // already returned by buildPipelineReport via the funnel array; we
+  // just surface it instead of discarding everything except
+  // stalledCount.
+  pipelineValue: number;
+  activePreWonCount: number;
+  funnelByStage: ReadonlyArray<{ stage: string; count: number; totalArr: number }>;
 }
 
 interface RowMeta {
@@ -133,12 +141,26 @@ async function loadFirmContext(firmId: string): Promise<FirmContext> {
     buildRenewalsReport(firmId),
     buildUtilizationReport(firmId),
   ]);
+  // Phase 74 — pre-won funnel headline figures. pipeline.funnel is
+  // an array of { stage, count, totalArr }; sum across stages for
+  // the totals and pass the array through for the per-stage view.
+  const funnel = pipeline.funnel as ReadonlyArray<{ stage: string; count: number; totalArr: number }>;
+  const pipelineValue = funnel.reduce((acc, row) => acc + (Number(row.totalArr) || 0), 0);
+  const activePreWonCount = funnel.reduce((acc, row) => acc + (Number(row.count) || 0), 0);
+
   return {
     pipelineStalled: pipeline.stalledCount,
     customersAtRisk: health.distribution.red,
     renewalsNext90: renewals.next90Days.length,
     totalArrAtRisk: renewals.totalArrAtRisk,
     ownersOverloaded: util.overloadedUsers,
+    pipelineValue,
+    activePreWonCount,
+    funnelByStage: funnel.map((row) => ({
+      stage: row.stage,
+      count: row.count,
+      totalArr: row.totalArr,
+    })),
   };
 }
 
