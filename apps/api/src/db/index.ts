@@ -1161,6 +1161,27 @@ async function createTables(db: Client) {
   await db.execute(`CREATE INDEX IF NOT EXISTS idx_firmrole_user ON FirmRole(userId)`);
   await db.execute(`CREATE INDEX IF NOT EXISTS idx_firmrole_firm ON FirmRole(firmId)`);
 
+  // Phase 76.3 — one-time backfill. The /auth/register handler used
+  // to insert the firm creator with the legacy User.role = 'CONSULTANT'
+  // even though bootstrapFirmAdmin then granted them the APP_ADMIN
+  // firm role. The sidebar reads User.role, so those users showed
+  // up as "Consultant" despite holding admin power. Promote every
+  // User who genuinely holds APP_ADMIN on any firm to role='ADMIN',
+  // matching what the Google-OAuth firm-creator path already wrote.
+  // Idempotent (only updates rows whose role is not already 'ADMIN')
+  // and wrapped so a fresh DB without FirmRole rows can't break
+  // startup.
+  try {
+    await db.execute(`
+      UPDATE User
+         SET role = 'ADMIN'
+       WHERE role <> 'ADMIN'
+         AND id IN (SELECT userId FROM FirmRole WHERE role = 'APP_ADMIN')
+    `);
+  } catch {
+    /* swallow — fresh DB / migration ordering race */
+  }
+
   // EngagementRole holds the eleven per-engagement roles. assignedModules
   // is a JSON array of module ids (e.g. ["r2r","p2p"]) for the
   // module-scoped roles (FUNCTIONAL_CONSULTANT, TECHNICAL_CONSULTANT,

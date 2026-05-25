@@ -244,7 +244,13 @@ export async function authRoutes(fastify: FastifyInstance) {
         email: normalizedEmail,
         name: adminName.trim(),
         passwordHash,
-        role: 'CONSULTANT',
+        // Phase 76.3 — the firm creator is granted APP_ADMIN via
+        // bootstrapFirmAdmin below, so the legacy User.role column
+        // should also read 'ADMIN' (matching the Google-OAuth firm-
+        // creator path in createGoogleUserAndFirm). 'CONSULTANT' was
+        // a stale default that made the sidebar mislabel the firm's
+        // own admin.
+        role: 'ADMIN',
       });
     } catch (err) {
       // Race with another registration that took the email between our

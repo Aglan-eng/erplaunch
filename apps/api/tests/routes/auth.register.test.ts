@@ -56,7 +56,11 @@ describe('POST /api/v1/auth/register — happy path', () => {
 
     const body = res.json() as { data: { user: { id: string; email: string; role: string; firmId: string; firm: { id: string; name: string; slug: string } } } };
     expect(body.data.user.email).toBe('happy@example.com');
-    expect(body.data.user.role).toBe('CONSULTANT');
+    // Phase 76.3 — firm creator now lands with role='ADMIN' to
+    // match the sidebar label and the Google-OAuth firm-creator
+    // path. The firm-level APP_ADMIN grant is added separately by
+    // bootstrapFirmAdmin.
+    expect(body.data.user.role).toBe('ADMIN');
     expect(body.data.user.firm.name).toBe('Acme Advisory');
     expect(body.data.user.firm.slug).toBe('happy-firm');
     expect(body.data.user.firmId).toBe(body.data.user.firm.id);
