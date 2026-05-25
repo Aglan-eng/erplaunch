@@ -17,6 +17,8 @@ import { LayoutGrid, List, Search, X } from 'lucide-react';
 import {
   CUSTOMER_STAGES,
   customersApi,
+  accountsApi,
+  type AccountSummary,
   type CustomerStage,
   type CustomerSummary,
 } from '@/lib/api';
@@ -24,6 +26,7 @@ import { cn } from '@/lib/utils';
 import { CustomerListView, type ListSortField, type ListSortOrder } from '@/components/customers/CustomerListView';
 import { CustomerKanbanView } from '@/components/customers/CustomerKanbanView';
 import { STAGE_DETAILS_ORDERED, stageDetail } from '@/components/customers/stageMetadata';
+import { NewMenu } from '@/components/accounts/NewMenu';
 
 type ViewMode = 'list' | 'kanban';
 type HealthBand = 'red' | 'yellow' | 'green';
@@ -184,6 +187,15 @@ export function CustomersPage() {
         archived: showArchived,
       }),
   });
+
+  // Phase 76.7 — accounts list feeds the NewMenu's lead/project
+  // account selectors. NewMenu only reads the array; it does not
+  // need a tight refetch loop here.
+  const accountsQuery = useQuery({
+    queryKey: ['accounts'],
+    queryFn: () => accountsApi.list(),
+  });
+  const accounts: AccountSummary[] = accountsQuery.data?.accounts ?? [];
 
   // Optimistic stage transition for the kanban drag-drop. On
   // success we patch the cached list in place; on error we roll
@@ -363,6 +375,20 @@ export function CustomersPage() {
                 Kanban
               </button>
             </div>
+            {/* Phase 76.7 — + New menu surfaces the lead / customer /
+                project creation flows. Sidebar Customers link now
+                lands on this page (Phase 75.6), so NewMenu must live
+                here as well as on /accounts. On a create, invalidate
+                ['customers'] (this page's source) and ['accounts']
+                (NewMenu's own dropdown) so the new row appears
+                without a manual refresh. */}
+            <NewMenu
+              accounts={accounts}
+              onSuccess={() => {
+                queryClient.invalidateQueries({ queryKey: ['customers'] });
+                queryClient.invalidateQueries({ queryKey: ['accounts'] });
+              }}
+            />
           </div>
         </header>
 
