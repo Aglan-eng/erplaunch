@@ -49,18 +49,23 @@ export function RenewalsDashboard() {
           value={formatArr(data.totalArrAtRisk)}
           tone={data.totalArrAtRisk > 0 ? 'red' : 'green'}
           testid="renewals-callout-arr"
+          link="/customers?stage=RENEWAL_DUE"
         />
         <Callout
           label="Renewals next 90d"
           value={data.next90Days.length}
           tone="brand"
           testid="renewals-callout-count"
+          link="/customers?stage=RENEWAL_DUE"
         />
         <Callout
           label="At-risk renewals"
           value={data.riskBreakdown.atRiskRenewals}
           tone={data.riskBreakdown.atRiskRenewals > 0 ? 'red' : 'green'}
           testid="renewals-callout-atrisk"
+          // The at-risk renewals are red-band customers in
+          // RENEWAL_DUE — intersect both filters.
+          link="/customers?stage=RENEWAL_DUE&health=red"
         />
       </div>
 

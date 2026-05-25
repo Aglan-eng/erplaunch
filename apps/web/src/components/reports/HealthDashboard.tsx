@@ -38,6 +38,9 @@ export function HealthDashboard() {
           value={data.totalManagedCustomers}
           tone="brand"
           testid="health-callout-total"
+          // 'Managed' = the post-Won customer set; the Customers tab
+          // is the right drill-down.
+          link="/customers?group=customer"
         />
         <Callout
           label="Churn risk"
@@ -50,12 +53,16 @@ export function HealthDashboard() {
                 : 'green'
           }
           testid="health-callout-churn"
+          // Churn risk is the share of managed customers in the red
+          // health band — narrow the drill-down to those.
+          link="/customers?group=customer&health=red"
         />
         <Callout
           label="Red customers"
           value={data.distribution.red}
           tone={data.distribution.red > 0 ? 'red' : 'green'}
           testid="health-callout-red"
+          link="/customers?health=red"
         />
       </div>
 

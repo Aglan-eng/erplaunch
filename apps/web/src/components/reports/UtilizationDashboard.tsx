@@ -45,12 +45,18 @@ export function UtilizationDashboard() {
           value={data.byUser.length}
           tone="brand"
           testid="utilization-callout-owners"
+          // The customer list groups owner workload across all
+          // stages; the all-tab is the right default landing.
+          link="/customers"
         />
         <Callout
           label="Overloaded (> 15 active)"
           value={data.overloadedUsers}
           tone={data.overloadedUsers > 0 ? 'red' : 'green'}
           testid="utilization-callout-overloaded"
+          // No per-user filter on /customers yet — the user-level
+          // breakdown lives in the table below; no meaningful drill-
+          // down target, leave non-clickable per spec.
         />
         <Callout
           label="Most-skewed role"

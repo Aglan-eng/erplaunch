@@ -7,6 +7,7 @@
  * series colour.
  */
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
 export const CHART_COLORS = {
@@ -60,9 +61,17 @@ interface CalloutProps {
   value: string | number;
   tone?: 'neutral' | 'red' | 'yellow' | 'green' | 'brand';
   testid?: string;
+  /**
+   * Phase 76.6 — when set, the whole callout renders as a <Link>
+   * to the filtered list it summarises (e.g. /customers?health=red).
+   * Mirrors the Dashboard KpiCard treatment from Phase 73: subtle
+   * lift + brand-tinted border on hover; no decoration without a
+   * link prop. Absent = plain non-clickable tile, unchanged.
+   */
+  link?: string;
 }
 
-export function Callout({ label, value, tone = 'neutral', testid }: CalloutProps) {
+export function Callout({ label, value, tone = 'neutral', testid, link }: CalloutProps) {
   const toneClasses =
     tone === 'red'
       ? 'bg-rose-50 text-rose-700 border-rose-200'
@@ -73,13 +82,29 @@ export function Callout({ label, value, tone = 'neutral', testid }: CalloutProps
           : tone === 'brand'
             ? 'bg-brand-50 text-brand-700 border-brand-200'
             : 'bg-slate-50 text-slate-700 border-slate-200';
-  return (
-    <div
-      className={cn('rounded-lg border px-4 py-3', toneClasses)}
-      data-testid={testid}
-    >
+  const baseClass = cn(
+    'block rounded-lg border px-4 py-3 transition-all',
+    toneClasses,
+    link
+      ? 'cursor-pointer hover:shadow-md hover:border-brand-300 hover:-translate-y-0.5'
+      : '',
+  );
+  const body = (
+    <>
       <p className="text-[10px] uppercase tracking-wider font-semibold opacity-70">{label}</p>
       <p className="text-2xl font-bold tabular-nums mt-0.5">{value}</p>
+    </>
+  );
+  if (link) {
+    return (
+      <Link to={link} data-testid={testid} className={baseClass}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <div data-testid={testid} className={baseClass}>
+      {body}
     </div>
   );
 }

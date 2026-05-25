@@ -43,18 +43,27 @@ export function PipelineDashboard() {
           value={data.stalledCount}
           tone={data.stalledCount > 0 ? 'red' : 'neutral'}
           testid="pipeline-callout-stalled"
+          // Stalled customers all live somewhere in the pre-Won funnel
+          // (LEAD/QUALIFIED + PROPOSAL/NEGOTIATION); /customers default
+          // 'all' tab carries the chip set and the stalled badge.
+          link="/customers"
         />
         <Callout
           label="Active pre-Won"
           value={data.funnel.reduce((acc, s) => acc + s.count, 0)}
           tone="brand"
           testid="pipeline-callout-active"
+          // Pre-Won spans Leads + Prospects buckets — link to the
+          // Leads tab as the entry point; the user can flip to
+          // Prospects from there.
+          link="/customers?group=lead"
         />
         <Callout
           label="Pipeline value"
           value={formatArr(data.funnel.reduce((acc, s) => acc + s.totalArr, 0))}
           tone="brand"
           testid="pipeline-callout-arr"
+          link="/customers?group=lead"
         />
       </div>
 

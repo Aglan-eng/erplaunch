@@ -35,18 +35,25 @@ export function DeliveryDashboard() {
           value={data.activeProjects}
           tone="brand"
           testid="delivery-callout-active"
+          link="/projects"
         />
         <Callout
           label="Slipping"
           value={slippingTotal}
           tone={slippingTotal > 0 ? 'red' : 'green'}
           testid="delivery-callout-slipping"
+          // Slipping = red-band projects; intersect with the project
+          // board's customer-level health chip.
+          link="/projects?health=red"
         />
         <Callout
           label="Forecasted go-lives"
           value={data.forecastedGoLives.length}
           tone="neutral"
           testid="delivery-callout-forecast"
+          // Customers currently in GOLIVE — narrow the board to that
+          // stage so a user can scan upcoming cutovers.
+          link="/projects?stage=GOLIVE"
         />
       </div>
 
