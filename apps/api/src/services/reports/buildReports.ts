@@ -190,17 +190,45 @@ export async function buildPipelineReport(firmId: string): Promise<PipelineRepor
     };
   });
 
-  // Conversion rate from STAGE_A → STAGE_B = (# transitions that
-  // landed on STAGE_B from STAGE_A) / (total customers who ever
-  // sat in STAGE_A in the window). We approximate "sat in" by
-  // counting any transition INTO STAGE_A.
-  const cohortInto: Record<string, Set<string>> = {};
+  // Phase 76.5 — Conversion rate from STAGE_A → STAGE_B.
+  //
+  // Numerator: customers with a recorded A → B transition.
+  // Denominator (cohort[A]): customers who were EVER in stage A,
+  // defined as the union of three sets so the numerator is always
+  // a subset (no more impossible >100% rates):
+  //   1. customers with a transition INTO A    (t.to   === A)
+  //   2. customers with a transition OUT OF A  (t.from === A)
+  //   3. customers currently sitting in A      (from the customer list)
+  //
+  // Pre-fix: cohort was only (1), so a customer seeded directly at A
+  // (no into-A row recorded) but with a real A → B transition appeared
+  // in `advanced` without appearing in `cohort` — producing ratios
+  // above 100% (the observed 150% LEAD → QUALIFIED on the demo).
+  //
+  // Also: skip no-op self-transitions (from === to). The lifecycle
+  // seed records a LEAD → LEAD "New lead created" pseudo-event that
+  // isn't a real stage change; ignoring from === to here keeps the
+  // counts honest regardless of what the seed writes.
+  const cohortIn: Record<string, Set<string>> = {};
   const advancedTo: Record<string, Set<string>> = {};
   for (const t of transitions) {
-    if (!cohortInto[t.to]) cohortInto[t.to] = new Set();
-    cohortInto[t.to]!.add(t.customerId);
+    if (t.from === t.to) continue;
+    // (1) into A — customer is now sitting in `to`.
+    if (!cohortIn[t.to]) cohortIn[t.to] = new Set();
+    cohortIn[t.to]!.add(t.customerId);
+    // (2) out of A — every transition out is evidence the customer
+    // was in `from` at some point.
+    if (!cohortIn[t.from]) cohortIn[t.from] = new Set();
+    cohortIn[t.from]!.add(t.customerId);
+    // Numerator: pair-keyed set of customers that made the jump.
     if (!advancedTo[`${t.from}->${t.to}`]) advancedTo[`${t.from}->${t.to}`] = new Set();
     advancedTo[`${t.from}->${t.to}`]!.add(t.customerId);
+  }
+  // (3) currently in A — covers customers seeded directly at a stage
+  // with no transitions yet (LEAD/QUALIFIED rows on a fresh demo).
+  for (const c of customers) {
+    if (!cohortIn[c.currentStage]) cohortIn[c.currentStage] = new Set();
+    cohortIn[c.currentStage]!.add(c.id);
   }
   const conversionPairs: Array<[CustomerStage, CustomerStage]> = [
     ['LEAD', 'QUALIFIED'],
@@ -209,7 +237,7 @@ export async function buildPipelineReport(firmId: string): Promise<PipelineRepor
     ['NEGOTIATION', 'WON'],
   ];
   const conversionRates: PipelineReport['conversionRates'] = conversionPairs.map(([from, to]) => {
-    const cohort = cohortInto[from]?.size ?? 0;
+    const cohort = cohortIn[from]?.size ?? 0;
     const advanced = advancedTo[`${from}->${to}`]?.size ?? 0;
     const ratePct = cohort === 0 ? 0 : Math.round((advanced / cohort) * 100);
     return { from, to, ratePct };
@@ -222,6 +250,10 @@ export async function buildPipelineReport(firmId: string): Promise<PipelineRepor
   const enterTimes: Record<string, Record<string, string>> = {}; // customerId → stage → ISO
   const intervals: Record<string, number[]> = {};
   for (const t of transitions.sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+    // Phase 76.5 — same no-op skip as the conversion-rate pass; a
+    // LEAD → LEAD pseudo-event would otherwise create a zero-day
+    // interval the moment it overwrote the enter-time entry.
+    if (t.from === t.to) continue;
     if (!enterTimes[t.customerId]) enterTimes[t.customerId] = {};
     // The transition's `from` was exited; if we recorded when they
     // entered `from`, record the interval.
