@@ -375,6 +375,13 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
       .enum(['WITHIN_3M', 'THREE_TO_6M', 'SIX_TO_12M', 'BEYOND_12M', 'UNKNOWN'])
       .nullable()
       .optional(),
+    nextStepText: z.string().max(500).nullable().optional(),
+    nextStepDueAt: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .nullable()
+      .optional(),
+    nextStepOwnerUserId: z.string().nullable().optional(),
   });
 
   fastify.patch('/customers/:id', async (request, reply) => {

@@ -1437,6 +1437,8 @@ export interface CustomerSummary {
   lastActivityAt: string | null;
   arr: number | null;
   qualScore: number | null;
+  nextStepText: string | null;
+  nextStepDueAt: string | null;
 }
 
 export type BantBudget = 'CONFIRMED' | 'ESTIMATED' | 'UNKNOWN';
@@ -1614,6 +1616,7 @@ export interface CustomerDetail extends CustomerSummary {
   bantAuthority: BantAuthority | null;
   bantNeed: BantNeed | null;
   bantTimeline: BantTimeline | null;
+  nextStepOwnerUserId: string | null;
 }
 
 export interface CustomerActivity {
@@ -1644,6 +1647,9 @@ export interface CustomerPatch {
   bantAuthority?: BantAuthority | null;
   bantNeed?: BantNeed | null;
   bantTimeline?: BantTimeline | null;
+  nextStepText?: string | null;
+  nextStepDueAt?: string | null;
+  nextStepOwnerUserId?: string | null;
 }
 
 // ─── Phase 53.2 — per-stage document catalog ───────────────────────────────

@@ -84,6 +84,9 @@ export interface CustomerDetail extends CustomerSummary {
   bantNeed: BantNeed | null;
   bantTimeline: BantTimeline | null;
   qualScore: number | null;
+  nextStepText: string | null;
+  nextStepDueAt: string | null;
+  nextStepOwnerUserId: string | null;
 }
 
 // ─── Schema extension (idempotent) ─────────────────────────────────────────
@@ -111,6 +114,9 @@ export async function ensureCustomerDetailColumns(): Promise<void> {
     ['bantNeed', 'TEXT'],
     ['bantTimeline', 'TEXT'],
     ['qualScore', 'INTEGER'],
+    ['nextStepText', 'TEXT'],
+    ['nextStepDueAt', 'TEXT'],
+    ['nextStepOwnerUserId', 'TEXT'],
   ];
   for (const [col, type] of adds) {
     try {
@@ -336,6 +342,9 @@ export async function assembleDetail(customer: Customer): Promise<CustomerDetail
     bantNeed: customer.bantNeed,
     bantTimeline: customer.bantTimeline,
     qualScore: customer.qualScore,
+    nextStepText: customer.nextStepText,
+    nextStepDueAt: customer.nextStepDueAt,
+    nextStepOwnerUserId: customer.nextStepOwnerUserId,
   };
 }
 
@@ -356,6 +365,9 @@ export interface CustomerEditableFields {
   bantAuthority?: BantAuthority | null;
   bantNeed?: BantNeed | null;
   bantTimeline?: BantTimeline | null;
+  nextStepText?: string | null;
+  nextStepDueAt?: string | null;
+  nextStepOwnerUserId?: string | null;
 }
 
 /**
@@ -434,6 +446,11 @@ export async function updateCustomerEditableFields(
     args.push(nextQualScore);
     changes.qualScore = { from: existing.qualScore, to: nextQualScore };
   }
+
+  // Phase 77.2 — next-step follow-up.
+  setIf('nextStepText', existing.nextStepText, patch.nextStepText);
+  setIf('nextStepDueAt', existing.nextStepDueAt, patch.nextStepDueAt);
+  setIf('nextStepOwnerUserId', existing.nextStepOwnerUserId, patch.nextStepOwnerUserId);
 
   if (sets.length === 0) {
     const detail = await assembleDetail(existing);

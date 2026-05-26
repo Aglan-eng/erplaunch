@@ -367,6 +367,62 @@ describe('GET /api/v1/inbox — item types', () => {
     const items = (r.json() as { forYou: Array<{ itemType: string }> }).forYou;
     expect(items.some((i) => i.itemType === 'RENEWAL_DUE_SOON')).toBe(false);
   });
+
+  it('emits NEXT_STEP_OVERDUE when nextStepDueAt is today or earlier (Phase 77.2)', async () => {
+    const u = await seedUser();
+    const cid = await seedCustomerWithEngagement({
+      firmId: u.firmId,
+      stage: 'QUALIFIED',
+      salesOwnerUserId: u.userId,
+      name: 'Acme Lead',
+    });
+    const db = getDb();
+    // Ensure the Phase 77.2 columns exist, then set a yesterday-due next step.
+    const { ensureCustomerDetailColumns } = await import('../../src/db/customerDetail.js');
+    await ensureCustomerDetailColumns();
+    const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    await db.execute({
+      sql: `UPDATE Customer SET nextStepText = ?, nextStepDueAt = ? WHERE id = ?`,
+      args: ['Call Ahmed re: pricing', yesterday, cid],
+    });
+    const r = await app.inject({
+      method: 'GET',
+      url: '/api/v1/inbox',
+      cookies: { token: u.token },
+    });
+    const items = (r.json() as {
+      forYou: Array<{ itemType: string; summary: string; severity: string }>;
+    }).forYou;
+    const hit = items.find((i) => i.itemType === 'NEXT_STEP_OVERDUE');
+    expect(hit).toBeDefined();
+    expect(hit?.severity).toBe('critical');
+    expect(hit?.summary).toContain('Call Ahmed re: pricing');
+    expect(hit?.summary).toContain('yesterday');
+  });
+
+  it('does NOT emit NEXT_STEP_OVERDUE when the due date is in the future', async () => {
+    const u = await seedUser();
+    const cid = await seedCustomerWithEngagement({
+      firmId: u.firmId,
+      stage: 'QUALIFIED',
+      salesOwnerUserId: u.userId,
+    });
+    const db = getDb();
+    const { ensureCustomerDetailColumns } = await import('../../src/db/customerDetail.js');
+    await ensureCustomerDetailColumns();
+    const future = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10);
+    await db.execute({
+      sql: `UPDATE Customer SET nextStepText = ?, nextStepDueAt = ? WHERE id = ?`,
+      args: ['Follow up later', future, cid],
+    });
+    const r = await app.inject({
+      method: 'GET',
+      url: '/api/v1/inbox',
+      cookies: { token: u.token },
+    });
+    const items = (r.json() as { forYou: Array<{ itemType: string }> }).forYou;
+    expect(items.some((i) => i.itemType === 'NEXT_STEP_OVERDUE')).toBe(false);
+  });
 });
 
 // ─── Bucketing ────────────────────────────────────────────────────────────

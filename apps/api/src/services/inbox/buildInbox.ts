@@ -37,6 +37,7 @@ import {
   effectiveOwnerUserId,
   isCustomerStage,
 } from '../../db/customer.js';
+import { ensureCustomerDetailColumns } from '../../db/customerDetail.js';
 import { STAGE_TARGET_DAYS } from '../customer/health.js';
 
 // ─── Public types ──────────────────────────────────────────────────────────
@@ -47,7 +48,8 @@ export type InboxItemType =
   | 'DECISION_PENDING'
   | 'QUESTIONNAIRE_INCOMPLETE'
   | 'HANDOFF_INCOMING'
-  | 'RENEWAL_DUE_SOON';
+  | 'RENEWAL_DUE_SOON'
+  | 'NEXT_STEP_OVERDUE';
 
 export type InboxSeverity = 'critical' | 'warning' | 'info';
 
@@ -123,6 +125,8 @@ interface CustomerRow {
   sourceEngagementId: unknown;
   contractEndDate: unknown;
   isArchived: unknown;
+  nextStepText: unknown;
+  nextStepDueAt: unknown;
 }
 
 interface ParsedCustomer {
@@ -138,6 +142,8 @@ interface ParsedCustomer {
   sourceEngagementId: string | null;
   contractEndDate: string | null;
   isArchived: boolean;
+  nextStepText: string | null;
+  nextStepDueAt: string | null;
 }
 
 function parseCustomer(row: CustomerRow): ParsedCustomer {
@@ -157,6 +163,51 @@ function parseCustomer(row: CustomerRow): ParsedCustomer {
     sourceEngagementId: orNull(row.sourceEngagementId),
     contractEndDate: orNull(row.contractEndDate),
     isArchived: Number(row.isArchived ?? 0) === 1,
+    nextStepText: orNull(row.nextStepText),
+    nextStepDueAt: orNull(row.nextStepDueAt),
+  };
+}
+
+/**
+ * Phase 77.2 — human-relative description of a YYYY-MM-DD date
+ * compared to today (UTC date math). Returns "today", "yesterday",
+ * "N days ago", "in N days", or the ISO date when the gap is
+ * unusual (e.g. more than 30 days in either direction).
+ */
+function humanRelativeDate(iso: string, today: Date = new Date()): string {
+  const target = new Date(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(target.getTime())) return iso;
+  const todayUtc = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const diff = Math.round((target.getTime() - todayUtc) / 86_400_000);
+  if (diff === 0) return 'today';
+  if (diff === -1) return 'yesterday';
+  if (diff < 0 && diff >= -30) return `${Math.abs(diff)} days ago`;
+  if (diff > 0 && diff <= 30) return `in ${diff} days`;
+  return iso;
+}
+
+async function checkNextStepOverdue(
+  customer: ParsedCustomer,
+): Promise<InboxItem | null> {
+  if (customer.isArchived) return null;
+  if (!customer.nextStepText || !customer.nextStepDueAt) return null;
+  // Compare YYYY-MM-DD strings — lexicographic order is correct for ISO dates.
+  const today = new Date().toISOString().slice(0, 10);
+  if (customer.nextStepDueAt > today) return null;
+  const ageDays = daysBetween(
+    new Date().toISOString(),
+    `${customer.nextStepDueAt}T00:00:00Z`,
+  );
+  return {
+    id: `${customer.id}:NEXT_STEP_OVERDUE`,
+    itemType: 'NEXT_STEP_OVERDUE',
+    customerId: customer.id,
+    customerName: customer.name,
+    currentStage: customer.currentStage,
+    severity: 'critical',
+    summary: `Next step due ${humanRelativeDate(customer.nextStepDueAt)} — ${customer.nextStepText}`,
+    ageDays,
+    createdAt: `${customer.nextStepDueAt}T00:00:00Z`,
   };
 }
 
@@ -431,11 +482,17 @@ export interface BuildInboxOptions {
 }
 
 export async function buildInbox(opts: BuildInboxOptions): Promise<InboxResponse> {
+  // Phase 77.2 — the SELECT below references next-step columns that
+  // are added lazily by `ensureCustomerDetailColumns()`. Run it here
+  // so freshly-minted firms (and test DBs) don't 500 with "no such
+  // column".
+  await ensureCustomerDetailColumns();
   const db = getDb();
   const customersRaw = await db.execute({
     sql: `SELECT id, firmId, name, currentStage,
                  salesOwnerUserId, projectLeadUserId, csmUserId, arOwnerUserId,
-                 createdAt, sourceEngagementId, contractEndDate, isArchived
+                 createdAt, sourceEngagementId, contractEndDate, isArchived,
+                 nextStepText, nextStepDueAt
           FROM Customer WHERE firmId = ? AND isArchived = 0`,
     args: [opts.firmId],
   });
@@ -469,6 +526,7 @@ export async function buildInbox(opts: BuildInboxOptions): Promise<InboxResponse
       checkQuestionnaire(customer),
       checkHandoffIncoming(customer, opts.userId),
       checkRenewalDueSoon(customer),
+      checkNextStepOverdue(customer),
     ]);
 
     for (const item of candidates) {

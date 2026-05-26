@@ -9,7 +9,7 @@ import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('consultant@test.erplaunch.app');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -104,11 +104,6 @@ export function LoginPage() {
             </Link>
           </p>
 
-          {import.meta.env.DEV && (
-            <p className="mt-2 text-center text-xs text-slate-400">
-              Demo: consultant@test.erplaunch.app / password123
-            </p>
-          )}
         </div>
       </div>
     </div>

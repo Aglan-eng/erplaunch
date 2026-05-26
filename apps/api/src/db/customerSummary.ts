@@ -39,6 +39,9 @@ export interface CustomerSummary {
   arr: number | null;
   /** Phase 77.1 — BANT qual score (0–100), null when no BANT data set. */
   qualScore: number | null;
+  /** Phase 77.2 — single next-step follow-up. */
+  nextStepText: string | null;
+  nextStepDueAt: string | null;
 }
 
 /**
@@ -129,6 +132,8 @@ export async function buildCustomerSummary(customer: Customer): Promise<Customer
     lastActivityAt,
     arr: customer.dealValue == null ? null : customer.dealValue / 100,
     qualScore: customer.qualScore,
+    nextStepText: customer.nextStepText,
+    nextStepDueAt: customer.nextStepDueAt,
   };
 }
 

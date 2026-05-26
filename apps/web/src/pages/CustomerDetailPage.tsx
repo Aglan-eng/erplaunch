@@ -421,6 +421,7 @@ function OverviewTab({ customer }: { customer: CustomerDetail }) {
       {QUAL_STAGES.includes(customer.currentStage) && (
         <QualificationCard customer={customer} />
       )}
+      <NextStepCard customer={customer} />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-1">
           <HealthCard breakdown={customer.healthBreakdown} />
@@ -654,6 +655,157 @@ function QualificationCard({ customer }: { customer: CustomerDetail }) {
               </option>
             ))}
           </select>
+        </label>
+      </div>
+    </div>
+  );
+}
+
+// ─── Next-step card (Phase 77.2) ──────────────────────────────────────────
+
+function todayIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function nextStepRelative(due: string, today: string = todayIsoDate()): string {
+  const a = new Date(`${due}T00:00:00Z`).getTime();
+  const b = new Date(`${today}T00:00:00Z`).getTime();
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return due;
+  const diff = Math.round((a - b) / 86_400_000);
+  if (diff === 0) return 'today';
+  if (diff === 1) return 'tomorrow';
+  if (diff === -1) return 'yesterday';
+  if (diff > 1 && diff <= 30) return `in ${diff} days`;
+  if (diff < -1 && diff >= -30) return `${Math.abs(diff)} days ago`;
+  return due;
+}
+
+function NextStepCard({ customer }: { customer: CustomerDetail }) {
+  const queryClient = useQueryClient();
+  const [text, setText] = useState(customer.nextStepText ?? '');
+  const [dueAt, setDueAt] = useState(customer.nextStepDueAt ?? '');
+  const [ownerId, setOwnerId] = useState(customer.nextStepOwnerUserId ?? '');
+
+  useEffect(() => {
+    setText(customer.nextStepText ?? '');
+    setDueAt(customer.nextStepDueAt ?? '');
+    setOwnerId(customer.nextStepOwnerUserId ?? '');
+  }, [customer.nextStepText, customer.nextStepDueAt, customer.nextStepOwnerUserId]);
+
+  const mutation = useMutation({
+    mutationFn: (patch: CustomerPatch) => customersApi.update(customer.id, patch),
+    onSuccess: (resp) => {
+      queryClient.setQueryData(['customer-detail', customer.id], { customer: resp.customer });
+      queryClient.invalidateQueries({ queryKey: ['customers'] });
+      queryClient.invalidateQueries({ queryKey: ['inbox'] });
+    },
+  });
+
+  const inputCls =
+    'w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60';
+
+  const today = todayIsoDate();
+  const badge = (() => {
+    if (!customer.nextStepDueAt) return null;
+    if (customer.nextStepDueAt < today) {
+      return (
+        <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-800">
+          Overdue
+        </span>
+      );
+    }
+    if (customer.nextStepDueAt === today) {
+      return (
+        <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+          Due today
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+        Due {nextStepRelative(customer.nextStepDueAt)}
+      </span>
+    );
+  })();
+
+  const handleSave = (): void => {
+    const patch: CustomerPatch = {};
+    const trimmedText = text.trim();
+    const nextText = trimmedText === '' ? null : trimmedText;
+    const nextDue = dueAt === '' ? null : dueAt;
+    const nextOwner = ownerId.trim() === '' ? null : ownerId.trim();
+    if (nextText !== (customer.nextStepText ?? null)) patch.nextStepText = nextText;
+    if (nextDue !== (customer.nextStepDueAt ?? null)) patch.nextStepDueAt = nextDue;
+    if (nextOwner !== (customer.nextStepOwnerUserId ?? null))
+      patch.nextStepOwnerUserId = nextOwner;
+    if (Object.keys(patch).length === 0) return;
+    mutation.mutate(patch);
+  };
+
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl p-5" data-testid="next-step-card">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Next step</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            What&rsquo;s the next thing that needs to happen, and when?
+          </p>
+        </div>
+        {badge}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-6 gap-3">
+        <label className="block sm:col-span-3">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            What&rsquo;s next
+          </span>
+          <input
+            type="text"
+            className={inputCls}
+            value={text}
+            placeholder="Call Ahmed re: pricing"
+            disabled={mutation.isPending}
+            onChange={(e) => setText(e.target.value)}
+            onBlur={handleSave}
+            data-testid="next-step-text"
+          />
+        </label>
+        <label className="block sm:col-span-1">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Due
+          </span>
+          <input
+            type="date"
+            className={inputCls}
+            value={dueAt}
+            disabled={mutation.isPending}
+            onChange={(e) => {
+              setDueAt(e.target.value);
+              // Date pickers fire onChange immediately — save right away
+              // instead of waiting for blur.
+              const patch: CustomerPatch = {
+                nextStepDueAt: e.target.value === '' ? null : e.target.value,
+              };
+              if (patch.nextStepDueAt !== (customer.nextStepDueAt ?? null)) {
+                mutation.mutate(patch);
+              }
+            }}
+            data-testid="next-step-due"
+          />
+        </label>
+        <label className="block sm:col-span-2">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Owner (userId)
+          </span>
+          <input
+            type="text"
+            className={inputCls}
+            value={ownerId}
+            placeholder="u-…"
+            disabled={mutation.isPending}
+            onChange={(e) => setOwnerId(e.target.value)}
+            onBlur={handleSave}
+            data-testid="next-step-owner"
+          />
         </label>
       </div>
     </div>

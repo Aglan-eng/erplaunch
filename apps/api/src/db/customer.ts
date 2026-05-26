@@ -261,6 +261,10 @@ export interface Customer {
   bantTimeline: BantTimeline | null;
   /** 0–100, recomputed on every BANT update. Null until any BANT is set. */
   qualScore: number | null;
+  /** Phase 77.2 — single next-step follow-up. */
+  nextStepText: string | null;
+  nextStepDueAt: string | null;
+  nextStepOwnerUserId: string | null;
   isArchived: boolean;
   /** Tracks which Engagement (if any) this Customer was backfilled
    *  from. NULL for customers created natively at Phase 52.2+. */
@@ -295,6 +299,9 @@ interface CustomerRow {
   bantNeed: unknown;
   bantTimeline: unknown;
   qualScore: unknown;
+  nextStepText: unknown;
+  nextStepDueAt: unknown;
+  nextStepOwnerUserId: unknown;
   isArchived: unknown;
   sourceEngagementId: unknown;
   createdAt: unknown;
@@ -345,6 +352,10 @@ function rowToCustomer(row: CustomerRow): Customer {
       return isBantTimeline(s) ? s : null;
     })(),
     qualScore: row.qualScore == null ? null : Number(row.qualScore),
+    nextStepText: row.nextStepText == null ? null : String(row.nextStepText),
+    nextStepDueAt: row.nextStepDueAt == null ? null : String(row.nextStepDueAt),
+    nextStepOwnerUserId:
+      row.nextStepOwnerUserId == null ? null : String(row.nextStepOwnerUserId),
     isArchived: Number(row.isArchived ?? 0) === 1,
     sourceEngagementId: row.sourceEngagementId == null ? null : String(row.sourceEngagementId),
     createdAt: String(row.createdAt ?? ''),
