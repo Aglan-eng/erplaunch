@@ -43,6 +43,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { usePermissions } from '../hooks/usePermissions';
 import { OnboardingTour } from './guidance/OnboardingTour';
 import { AssistantFab } from './assistant/AssistantPanel';
 import { cn } from '../lib/utils';
@@ -55,24 +56,51 @@ interface NavItem {
   to: string;
   matchPrefix: string;
   icon: React.ComponentType<{ className?: string }>;
+  /**
+   * Phase 76.2 — When set, the item only renders for users who hold
+   * at least one of these firm- or engagement-level roles.
+   * APP_ADMIN bypasses this filter (see canSeeItem in SideNav).
+   * Undefined means "visible to everyone".
+   */
+  roles?: ReadonlyArray<string>;
 }
 
 const NAV_ITEMS: ReadonlyArray<NavItem> = [
   { label: 'Dashboard', to: '/dashboard', matchPrefix: '/dashboard', icon: Home },
   { label: 'Inbox', to: '/inbox', matchPrefix: '/inbox', icon: Inbox },
-  // Phase 56.2 — Customers nav lands on the Accounts list (companies).
-  // The matchPrefix covers both /accounts and the project-detail
-  // pages at /customers/* so the link stays highlighted across the
-  // company → project drill-down.
   // Phase 75.6 — Customers nav lands on the categorized
   // Leads/Prospects/Customers tabs at /customers. The company-level
   // Accounts page is still reachable at /accounts directly.
-  { label: 'Customers', to: '/customers', matchPrefix: '/customers', icon: Users },
-  { label: 'Projects', to: '/projects', matchPrefix: '/projects', icon: Briefcase },
+  {
+    label: 'Customers',
+    to: '/customers',
+    matchPrefix: '/customers',
+    icon: Users,
+    roles: ['CEO', 'SALES_MANAGER', 'SALES_REP', 'PROJECT_MANAGER', 'PROJECT_LEAD', 'ACCOUNT_MANAGER'],
+  },
+  {
+    label: 'Projects',
+    to: '/projects',
+    matchPrefix: '/projects',
+    icon: Briefcase,
+    roles: ['CEO', 'PROJECT_MANAGER', 'PROJECT_LEAD', 'FUNCTIONAL_CONSULTANT', 'TECHNICAL_CONSULTANT'],
+  },
   // Phase 57 — Tickets is operational work, not configuration; promoted
   // from Settings to a standalone top-level item.
-  { label: 'Tickets', to: '/tickets', matchPrefix: '/tickets', icon: LifeBuoy },
-  { label: 'Reports', to: '/reports', matchPrefix: '/reports', icon: BarChart3 },
+  {
+    label: 'Tickets',
+    to: '/tickets',
+    matchPrefix: '/tickets',
+    icon: LifeBuoy,
+    roles: ['CEO', 'SUPPORT_LEAD', 'SUPPORT_ENGINEER'],
+  },
+  {
+    label: 'Reports',
+    to: '/reports',
+    matchPrefix: '/reports',
+    icon: BarChart3,
+    roles: ['CEO', 'SALES_MANAGER', 'PROJECT_MANAGER', 'INTERNAL_ACCOUNTANT'],
+  },
 ];
 
 const SETTINGS_GROUP: ReadonlyArray<{ label: string; to: string; icon: React.ComponentType<{ className?: string }> }> = [
@@ -120,6 +148,18 @@ interface SideNavProps {
 export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
   const location = useLocation();
   const { user, logout } = useAuth();
+  const { hasRole } = usePermissions();
+
+  // Phase 76.2 — Role-scoped nav. APP_ADMIN sees the full menu.
+  // Otherwise, an item without a `roles` list is visible to everyone;
+  // an item with one is visible only when the user holds at least one
+  // of those roles. Same gate applies to the Settings expandable group.
+  const isAdmin = hasRole('APP_ADMIN');
+  const canSeeItem = (item: NavItem): boolean =>
+    isAdmin || !item.roles || item.roles.length === 0 || hasRole(...item.roles);
+  const visibleNavItems = NAV_ITEMS.filter(canSeeItem);
+  const canSeeSettings = isAdmin;
+
   const [collapsed, setCollapsed] = useState(() => readBool(COLLAPSE_KEY, false));
   const [settingsOpen, setSettingsOpen] = useState(() =>
     readBool(SETTINGS_OPEN_KEY, location.pathname.startsWith('/settings')),
@@ -218,7 +258,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
         aria-label="Primary"
         data-testid="side-nav-primary"
       >
-        {NAV_ITEMS.map((item) => (
+        {visibleNavItems.map((item) => (
           <SideNavLink
             key={item.to}
             to={item.to}
@@ -234,7 +274,11 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
         {/* Divider */}
         <div className="my-2 border-t border-slate-700" />
 
-        {/* Settings — expandable group */}
+        {/* Phase 76.2 — Settings is admin-only; hide the entire
+            expandable group for non-APP_ADMIN users. Divider above
+            stays so the spacing between primary nav and the Help /
+            Assistant block (when present) remains consistent. */}
+        {canSeeSettings && (
         <div>
           <button
             type="button"
@@ -290,6 +334,7 @@ export function SideNav({ drawer = false, onNavigate }: SideNavProps = {}) {
             </div>
           )}
         </div>
+        )}
 
         {/* Phase 75.3 — Help and the AI assistant sidebar entry were
             removed: /help is still reachable by URL, and the floating

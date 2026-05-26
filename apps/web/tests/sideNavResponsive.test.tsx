@@ -18,9 +18,25 @@ import { describe, it, expect } from 'vitest';
 import React, { useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { AppShell, SideNav } from '../src/components/SideNav';
 import { AuthContext } from '../src/contexts/AuthContext';
+
+// Phase 76.2 — SideNav now calls usePermissions() (a useQuery), so
+// every render path needs a QueryClient. Seed the cache with an
+// APP_ADMIN identity so the existing assertions about the full menu
+// remain valid.
+function makeQc(): QueryClient {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  qc.setQueryData(['me-permissions', null], {
+    firmRoles: ['APP_ADMIN'],
+    engagementRoles: [],
+    effective: {},
+    assignedModulesByRole: {},
+  });
+  return qc;
+}
 
 function fakeAuth() {
   return {
@@ -41,9 +57,11 @@ function fakeAuth() {
 function renderShell(children: React.ReactNode): string {
   return renderToStaticMarkup(
     <AuthContext.Provider value={fakeAuth()}>
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <AppShell>{children}</AppShell>
-      </MemoryRouter>
+      <QueryClientProvider client={makeQc()}>
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <AppShell>{children}</AppShell>
+        </MemoryRouter>
+      </QueryClientProvider>
     </AuthContext.Provider>,
   );
 }
@@ -150,9 +168,11 @@ describe('Phase 68.1 — drawer SSR shape', () => {
     // Initial render: drawer hidden.
     const closed = renderToStaticMarkup(
       <AuthContext.Provider value={fakeAuth()}>
-        <MemoryRouter initialEntries={['/dashboard']}>
-          <ControlledDrawerHarness />
-        </MemoryRouter>
+        <QueryClientProvider client={makeQc()}>
+          <MemoryRouter initialEntries={['/dashboard']}>
+            <ControlledDrawerHarness />
+          </MemoryRouter>
+        </QueryClientProvider>
       </AuthContext.Provider>,
     );
     expect(closed).toContain('data-testid="side-nav-mobile-toggle"');
@@ -163,9 +183,11 @@ describe('Phase 68.1 — drawer SSR shape', () => {
   it('SideNav with drawer prop drops collapse toggle and adds a close button', () => {
     const html = renderToStaticMarkup(
       <AuthContext.Provider value={fakeAuth()}>
-        <MemoryRouter initialEntries={['/dashboard']}>
-          <SideNav drawer onNavigate={() => {}} />
-        </MemoryRouter>
+        <QueryClientProvider client={makeQc()}>
+          <MemoryRouter initialEntries={['/dashboard']}>
+            <SideNav drawer onNavigate={() => {}} />
+          </MemoryRouter>
+        </QueryClientProvider>
       </AuthContext.Provider>,
     );
     // Drawer mode swaps the collapse chevron for an explicit close (X).

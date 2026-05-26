@@ -22,6 +22,16 @@ function fakeAuth(role = 'APP_ADMIN') {
 
 function render(initialEntry = '/dashboard', role = 'APP_ADMIN'): string {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // Phase 76.2 — SideNav now filters NAV_ITEMS by role via
+  // usePermissions(). Seed the permissions query so the existing
+  // "renders every primary nav link" assertion stays meaningful
+  // for an APP_ADMIN test user.
+  qc.setQueryData(['me-permissions', null], {
+    firmRoles: [role],
+    engagementRoles: [],
+    effective: {},
+    assignedModulesByRole: {},
+  });
   return renderToStaticMarkup(
     <AuthContext.Provider value={fakeAuth(role)}>
       <QueryClientProvider client={qc}>

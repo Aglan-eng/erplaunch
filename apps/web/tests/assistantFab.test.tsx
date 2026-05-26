@@ -37,6 +37,15 @@ function fakeAuth() {
 
 function render(node: React.ReactElement, route = '/dashboard'): string {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // Phase 76.2 — SideNav (mounted by AppShell) now reads roles via
+  // usePermissions(). Seed APP_ADMIN so the existing assertions
+  // about chrome presence stay intact.
+  qc.setQueryData(['me-permissions', null], {
+    firmRoles: ['APP_ADMIN'],
+    engagementRoles: [],
+    effective: {},
+    assignedModulesByRole: {},
+  });
   return renderToStaticMarkup(
     <AuthContext.Provider value={fakeAuth()}>
       <QueryClientProvider client={qc}>
