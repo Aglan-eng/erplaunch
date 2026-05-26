@@ -37,6 +37,8 @@ export interface CustomerSummary {
    *  cents and this field divides by 100 at the boundary so the
    *  UI doesn't have to know. */
   arr: number | null;
+  /** Phase 77.1 — BANT qual score (0–100), null when no BANT data set. */
+  qualScore: number | null;
 }
 
 /**
@@ -126,6 +128,7 @@ export async function buildCustomerSummary(customer: Customer): Promise<Customer
     renewalCount: customer.renewalCount,
     lastActivityAt,
     arr: customer.dealValue == null ? null : customer.dealValue / 100,
+    qualScore: customer.qualScore,
   };
 }
 

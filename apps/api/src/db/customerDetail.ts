@@ -42,6 +42,13 @@ import {
   type StageWidget,
 } from '../services/customer/stageWidget.js';
 import type { CustomerSummary } from './customerSummary.js';
+import {
+  computeQualScore,
+  type BantBudget,
+  type BantAuthority,
+  type BantNeed,
+  type BantTimeline,
+} from '../services/customer/qualification.js';
 
 // ─── Detail row types ──────────────────────────────────────────────────────
 
@@ -72,6 +79,11 @@ export interface CustomerDetail extends CustomerSummary {
   healthBreakdown: HealthBreakdown;
   stageHistory: StageHistoryEntry[];
   stageWidget: StageWidget;
+  bantBudget: BantBudget | null;
+  bantAuthority: BantAuthority | null;
+  bantNeed: BantNeed | null;
+  bantTimeline: BantTimeline | null;
+  qualScore: number | null;
 }
 
 // ─── Schema extension (idempotent) ─────────────────────────────────────────
@@ -94,6 +106,11 @@ export async function ensureCustomerDetailColumns(): Promise<void> {
     ['primaryContactName', 'TEXT'],
     ['primaryContactEmail', 'TEXT'],
     ['primaryContactPhone', 'TEXT'],
+    ['bantBudget', 'TEXT'],
+    ['bantAuthority', 'TEXT'],
+    ['bantNeed', 'TEXT'],
+    ['bantTimeline', 'TEXT'],
+    ['qualScore', 'INTEGER'],
   ];
   for (const [col, type] of adds) {
     try {
@@ -314,6 +331,11 @@ export async function assembleDetail(customer: Customer): Promise<CustomerDetail
     healthBreakdown: breakdown,
     stageHistory,
     stageWidget,
+    bantBudget: customer.bantBudget,
+    bantAuthority: customer.bantAuthority,
+    bantNeed: customer.bantNeed,
+    bantTimeline: customer.bantTimeline,
+    qualScore: customer.qualScore,
   };
 }
 
@@ -330,6 +352,10 @@ export interface CustomerEditableFields {
   projectLeadUserId?: string | null;
   csmUserId?: string | null;
   arOwnerUserId?: string | null;
+  bantBudget?: BantBudget | null;
+  bantAuthority?: BantAuthority | null;
+  bantNeed?: BantNeed | null;
+  bantTimeline?: BantTimeline | null;
 }
 
 /**
@@ -382,6 +408,32 @@ export async function updateCustomerEditableFields(
   setIf('projectLeadUserId', existing.projectLeadUserId, patch.projectLeadUserId);
   setIf('csmUserId', existing.csmUserId, patch.csmUserId);
   setIf('arOwnerUserId', existing.arOwnerUserId, patch.arOwnerUserId);
+
+  // Phase 77.1 — BANT fields + auto-recomputed qualScore.
+  setIf('bantBudget', existing.bantBudget, patch.bantBudget);
+  setIf('bantAuthority', existing.bantAuthority, patch.bantAuthority);
+  setIf('bantNeed', existing.bantNeed, patch.bantNeed);
+  setIf('bantTimeline', existing.bantTimeline, patch.bantTimeline);
+
+  const effectiveBant = {
+    bantBudget: patch.bantBudget === undefined ? existing.bantBudget : patch.bantBudget,
+    bantAuthority:
+      patch.bantAuthority === undefined ? existing.bantAuthority : patch.bantAuthority,
+    bantNeed: patch.bantNeed === undefined ? existing.bantNeed : patch.bantNeed,
+    bantTimeline:
+      patch.bantTimeline === undefined ? existing.bantTimeline : patch.bantTimeline,
+  };
+  const anyBantSet =
+    effectiveBant.bantBudget != null ||
+    effectiveBant.bantAuthority != null ||
+    effectiveBant.bantNeed != null ||
+    effectiveBant.bantTimeline != null;
+  const nextQualScore = anyBantSet ? computeQualScore(effectiveBant) : null;
+  if (nextQualScore !== existing.qualScore) {
+    sets.push(`qualScore = ?`);
+    args.push(nextQualScore);
+    changes.qualScore = { from: existing.qualScore, to: nextQualScore };
+  }
 
   if (sets.length === 0) {
     const detail = await assembleDetail(existing);

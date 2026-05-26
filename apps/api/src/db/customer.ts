@@ -23,6 +23,16 @@
  */
 
 import { getDb } from './index.js';
+import {
+  isBantBudget,
+  isBantAuthority,
+  isBantNeed,
+  isBantTimeline,
+  type BantBudget,
+  type BantAuthority,
+  type BantNeed,
+  type BantTimeline,
+} from '../services/customer/qualification.js';
 
 // ─── The 14-stage lifecycle ─────────────────────────────────────────────────
 
@@ -244,6 +254,13 @@ export interface Customer {
   renewalCount: number;
   /** Set when stage transitions to LOST or CHURNED. Free-text. */
   lostReason: string | null;
+  /** Phase 77.1 — BANT qualification fields. */
+  bantBudget: BantBudget | null;
+  bantAuthority: BantAuthority | null;
+  bantNeed: BantNeed | null;
+  bantTimeline: BantTimeline | null;
+  /** 0–100, recomputed on every BANT update. Null until any BANT is set. */
+  qualScore: number | null;
   isArchived: boolean;
   /** Tracks which Engagement (if any) this Customer was backfilled
    *  from. NULL for customers created natively at Phase 52.2+. */
@@ -273,6 +290,11 @@ interface CustomerRow {
   health: unknown;
   renewalCount: unknown;
   lostReason: unknown;
+  bantBudget: unknown;
+  bantAuthority: unknown;
+  bantNeed: unknown;
+  bantTimeline: unknown;
+  qualScore: unknown;
   isArchived: unknown;
   sourceEngagementId: unknown;
   createdAt: unknown;
@@ -302,6 +324,27 @@ function rowToCustomer(row: CustomerRow): Customer {
     health: row.health == null ? null : Number(row.health),
     renewalCount: Number(row.renewalCount ?? 0),
     lostReason: row.lostReason == null ? null : String(row.lostReason),
+    bantBudget: (() => {
+      if (row.bantBudget == null) return null;
+      const s = String(row.bantBudget);
+      return isBantBudget(s) ? s : null;
+    })(),
+    bantAuthority: (() => {
+      if (row.bantAuthority == null) return null;
+      const s = String(row.bantAuthority);
+      return isBantAuthority(s) ? s : null;
+    })(),
+    bantNeed: (() => {
+      if (row.bantNeed == null) return null;
+      const s = String(row.bantNeed);
+      return isBantNeed(s) ? s : null;
+    })(),
+    bantTimeline: (() => {
+      if (row.bantTimeline == null) return null;
+      const s = String(row.bantTimeline);
+      return isBantTimeline(s) ? s : null;
+    })(),
+    qualScore: row.qualScore == null ? null : Number(row.qualScore),
     isArchived: Number(row.isArchived ?? 0) === 1,
     sourceEngagementId: row.sourceEngagementId == null ? null : String(row.sourceEngagementId),
     createdAt: String(row.createdAt ?? ''),

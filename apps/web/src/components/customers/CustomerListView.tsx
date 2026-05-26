@@ -34,6 +34,19 @@ interface CustomerListViewProps {
    * overview tab; the Projects board passes '?tab=implementation'.
    */
   linkSuffix?: string;
+  /**
+   * Phase 77.1 — when true, render an extra "Score: NN" pill on each
+   * row, coloured by qualification band. Used by the Leads + Prospects
+   * group tabs; suppressed on the Customers + All tabs.
+   */
+  showQualScore?: boolean;
+}
+
+function qualBandClass(score: number | null): string {
+  if (score == null) return 'bg-slate-100 text-slate-500 border-slate-200';
+  if (score < 30) return 'bg-slate-100 text-slate-700 border-slate-200';
+  if (score < 70) return 'bg-amber-100 text-amber-800 border-amber-200';
+  return 'bg-emerald-100 text-emerald-800 border-emerald-200';
 }
 
 interface Column {
@@ -59,7 +72,11 @@ export function CustomerListView({
   sortOrder,
   onSortChange,
   linkSuffix = '',
+  showQualScore = false,
 }: CustomerListViewProps) {
+  const columns = showQualScore
+    ? [...COLUMNS, { key: 'qual' as const, label: 'Score', sortable: false, align: 'right' as const }]
+    : COLUMNS;
   return (
     <div
       className="overflow-x-auto rounded-lg border border-slate-200 bg-white"
@@ -68,7 +85,7 @@ export function CustomerListView({
       <table className="min-w-full text-sm">
         <thead className="border-b border-slate-200 bg-slate-50">
           <tr>
-            {COLUMNS.map((col) => {
+            {columns.map((col) => {
               const isActive = col.sortable && col.key === sortField;
               return (
                 <th
@@ -157,6 +174,20 @@ export function CustomerListView({
               <td className="px-3 py-2.5 text-right tabular-nums text-slate-700">
                 {formatArr(c.arr)}
               </td>
+              {showQualScore && (
+                <td className="px-3 py-2.5 text-right">
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold tabular-nums',
+                      qualBandClass(c.qualScore),
+                    )}
+                    data-testid={`customers-list-qual-${c.id}`}
+                  >
+                    <span className="uppercase tracking-wider text-[9px] opacity-70">Score</span>
+                    <span>{c.qualScore == null ? '—' : c.qualScore}</span>
+                  </span>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

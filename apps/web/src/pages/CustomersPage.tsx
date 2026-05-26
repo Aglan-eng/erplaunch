@@ -527,6 +527,7 @@ export function CustomersPage() {
             sortField={sortField}
             sortOrder={sortOrder}
             onSortChange={setSortField}
+            showQualScore={group === 'lead' || group === 'prospect'}
           />
         )}
 

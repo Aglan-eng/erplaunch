@@ -141,6 +141,16 @@ export async function initAccountSchema(): Promise<void> {
   } catch {
     /* duplicate */
   }
+
+  // Phase 56.2 — customerId column on ActivityLog lets the accounts
+  // routes write audit rows keyed to the project (Customer) id while
+  // the legacy engagementId FK still resolves via the Phase 52.1
+  // invariant Customer.id === Engagement.id.
+  try {
+    await db.execute(`ALTER TABLE ActivityLog ADD COLUMN customerId TEXT`);
+  } catch {
+    /* idempotent */
+  }
 }
 
 // ─── Backfill ────────────────────────────────────────────────────────────

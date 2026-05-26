@@ -1436,7 +1436,13 @@ export interface CustomerSummary {
   renewalCount: number;
   lastActivityAt: string | null;
   arr: number | null;
+  qualScore: number | null;
 }
+
+export type BantBudget = 'CONFIRMED' | 'ESTIMATED' | 'UNKNOWN';
+export type BantAuthority = 'DECISION_MAKER' | 'INFLUENCER' | 'USER' | 'UNKNOWN';
+export type BantNeed = 'CRITICAL' | 'IMPORTANT' | 'NICE_TO_HAVE' | 'UNKNOWN';
+export type BantTimeline = 'WITHIN_3M' | 'THREE_TO_6M' | 'SIX_TO_12M' | 'BEYOND_12M' | 'UNKNOWN';
 
 export interface CustomersListFilters {
   stages?: CustomerStage[];
@@ -1604,6 +1610,10 @@ export interface CustomerDetail extends CustomerSummary {
   healthBreakdown: CustomerHealthBreakdown;
   stageHistory: StageHistoryEntry[];
   stageWidget: StageWidget;
+  bantBudget: BantBudget | null;
+  bantAuthority: BantAuthority | null;
+  bantNeed: BantNeed | null;
+  bantTimeline: BantTimeline | null;
 }
 
 export interface CustomerActivity {
@@ -1630,6 +1640,10 @@ export interface CustomerPatch {
   projectLeadUserId?: string | null;
   csmUserId?: string | null;
   arOwnerUserId?: string | null;
+  bantBudget?: BantBudget | null;
+  bantAuthority?: BantAuthority | null;
+  bantNeed?: BantNeed | null;
+  bantTimeline?: BantTimeline | null;
 }
 
 // ─── Phase 53.2 — per-stage document catalog ───────────────────────────────

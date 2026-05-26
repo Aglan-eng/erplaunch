@@ -365,6 +365,16 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
     projectLeadUserId: z.string().nullable().optional(),
     csmUserId: z.string().nullable().optional(),
     arOwnerUserId: z.string().nullable().optional(),
+    bantBudget: z.enum(['CONFIRMED', 'ESTIMATED', 'UNKNOWN']).nullable().optional(),
+    bantAuthority: z
+      .enum(['DECISION_MAKER', 'INFLUENCER', 'USER', 'UNKNOWN'])
+      .nullable()
+      .optional(),
+    bantNeed: z.enum(['CRITICAL', 'IMPORTANT', 'NICE_TO_HAVE', 'UNKNOWN']).nullable().optional(),
+    bantTimeline: z
+      .enum(['WITHIN_3M', 'THREE_TO_6M', 'SIX_TO_12M', 'BEYOND_12M', 'UNKNOWN'])
+      .nullable()
+      .optional(),
   });
 
   fastify.patch('/customers/:id', async (request, reply) => {

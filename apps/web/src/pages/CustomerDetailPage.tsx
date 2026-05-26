@@ -412,10 +412,15 @@ function TabsBar({ tab, onChange }: TabsBarProps) {
 
 // ─── Overview tab ──────────────────────────────────────────────────────────
 
+const QUAL_STAGES: ReadonlyArray<string> = ['LEAD', 'QUALIFIED', 'PROPOSAL', 'NEGOTIATION'];
+
 function OverviewTab({ customer }: { customer: CustomerDetail }) {
   return (
     <div className="space-y-4" data-testid="tab-overview">
       <StageWidget detail={customer} />
+      {QUAL_STAGES.includes(customer.currentStage) && (
+        <QualificationCard customer={customer} />
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-1">
           <HealthCard breakdown={customer.healthBreakdown} />
@@ -459,6 +464,197 @@ function OverviewTab({ customer }: { customer: CustomerDetail }) {
           </div>
         </dl>
         </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Qualification card (Phase 77.1) ──────────────────────────────────────
+
+function qualBandClient(score: number | null): 'cold' | 'warm' | 'hot' | 'unknown' {
+  if (score == null) return 'unknown';
+  if (score < 30) return 'cold';
+  if (score < 70) return 'warm';
+  return 'hot';
+}
+
+const QUAL_BAND_STYLES: Record<'cold' | 'warm' | 'hot' | 'unknown', string> = {
+  cold: 'bg-slate-100 text-slate-700 border-slate-200',
+  warm: 'bg-amber-100 text-amber-800 border-amber-200',
+  hot: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  unknown: 'bg-slate-100 text-slate-500 border-slate-200',
+};
+
+const BUDGET_OPTIONS: ReadonlyArray<{ value: 'CONFIRMED' | 'ESTIMATED' | 'UNKNOWN'; label: string }> = [
+  { value: 'UNKNOWN', label: 'Unknown' },
+  { value: 'ESTIMATED', label: 'Estimated' },
+  { value: 'CONFIRMED', label: 'Confirmed' },
+];
+const AUTHORITY_OPTIONS: ReadonlyArray<{
+  value: 'DECISION_MAKER' | 'INFLUENCER' | 'USER' | 'UNKNOWN';
+  label: string;
+}> = [
+  { value: 'UNKNOWN', label: 'Unknown' },
+  { value: 'USER', label: 'User' },
+  { value: 'INFLUENCER', label: 'Influencer' },
+  { value: 'DECISION_MAKER', label: 'Decision maker' },
+];
+const NEED_OPTIONS: ReadonlyArray<{
+  value: 'CRITICAL' | 'IMPORTANT' | 'NICE_TO_HAVE' | 'UNKNOWN';
+  label: string;
+}> = [
+  { value: 'UNKNOWN', label: 'Unknown' },
+  { value: 'NICE_TO_HAVE', label: 'Nice to have' },
+  { value: 'IMPORTANT', label: 'Important' },
+  { value: 'CRITICAL', label: 'Critical' },
+];
+const TIMELINE_OPTIONS: ReadonlyArray<{
+  value: 'WITHIN_3M' | 'THREE_TO_6M' | 'SIX_TO_12M' | 'BEYOND_12M' | 'UNKNOWN';
+  label: string;
+}> = [
+  { value: 'UNKNOWN', label: 'Unknown' },
+  { value: 'BEYOND_12M', label: 'Beyond 12 months' },
+  { value: 'SIX_TO_12M', label: '6–12 months' },
+  { value: 'THREE_TO_6M', label: '3–6 months' },
+  { value: 'WITHIN_3M', label: 'Within 3 months' },
+];
+
+function QualificationCard({ customer }: { customer: CustomerDetail }) {
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: (patch: CustomerPatch) => customersApi.update(customer.id, patch),
+    onSuccess: (resp) => {
+      queryClient.setQueryData(['customer-detail', customer.id], { customer: resp.customer });
+      queryClient.invalidateQueries({ queryKey: ['customers'] });
+    },
+  });
+
+  const band = qualBandClient(customer.qualScore);
+  const score = customer.qualScore;
+
+  const selectCls =
+    'w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60';
+
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl p-5" data-testid="qualification-card">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Qualification</h2>
+          <p className="text-xs text-slate-500 mt-0.5">BANT — Budget, Authority, Need, Timeline</p>
+        </div>
+        <div
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums',
+            QUAL_BAND_STYLES[band],
+          )}
+          data-testid="qual-score-pill"
+        >
+          <span className="uppercase tracking-wider text-[10px] opacity-70">Score</span>
+          <span>{score == null ? '—' : score}</span>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label className="block">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Budget
+          </span>
+          <select
+            className={selectCls}
+            value={customer.bantBudget ?? 'UNKNOWN'}
+            disabled={mutation.isPending}
+            onChange={(e) =>
+              mutation.mutate({
+                bantBudget: e.target.value as 'CONFIRMED' | 'ESTIMATED' | 'UNKNOWN',
+              })
+            }
+            data-testid="bant-budget"
+          >
+            {BUDGET_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Authority
+          </span>
+          <select
+            className={selectCls}
+            value={customer.bantAuthority ?? 'UNKNOWN'}
+            disabled={mutation.isPending}
+            onChange={(e) =>
+              mutation.mutate({
+                bantAuthority: e.target.value as
+                  | 'DECISION_MAKER'
+                  | 'INFLUENCER'
+                  | 'USER'
+                  | 'UNKNOWN',
+              })
+            }
+            data-testid="bant-authority"
+          >
+            {AUTHORITY_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Need
+          </span>
+          <select
+            className={selectCls}
+            value={customer.bantNeed ?? 'UNKNOWN'}
+            disabled={mutation.isPending}
+            onChange={(e) =>
+              mutation.mutate({
+                bantNeed: e.target.value as
+                  | 'CRITICAL'
+                  | 'IMPORTANT'
+                  | 'NICE_TO_HAVE'
+                  | 'UNKNOWN',
+              })
+            }
+            data-testid="bant-need"
+          >
+            {NEED_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Timeline
+          </span>
+          <select
+            className={selectCls}
+            value={customer.bantTimeline ?? 'UNKNOWN'}
+            disabled={mutation.isPending}
+            onChange={(e) =>
+              mutation.mutate({
+                bantTimeline: e.target.value as
+                  | 'WITHIN_3M'
+                  | 'THREE_TO_6M'
+                  | 'SIX_TO_12M'
+                  | 'BEYOND_12M'
+                  | 'UNKNOWN',
+              })
+            }
+            data-testid="bant-timeline"
+          >
+            {TIMELINE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
     </div>
   );
