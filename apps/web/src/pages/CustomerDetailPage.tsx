@@ -693,6 +693,14 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
   const [ownerId, setOwnerId] = useState(customer.nextStepOwnerUserId ?? '');
   const saveTextTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Phase 77.5 — Track the value we last sent to / received from the
+  // server so the customer-prop resync effect can skip when the local
+  // state is already in sync (typing in progress would otherwise lose
+  // focus on every debounced save).
+  const lastSyncedText = useRef<string>(customer.nextStepText ?? '');
+  const lastSyncedDueAt = useRef<string>(customer.nextStepDueAt ?? '');
+  const lastSyncedOwnerId = useRef<string>(customer.nextStepOwnerUserId ?? '');
+
   const teamQuery = useQuery({
     queryKey: ['team'],
     queryFn: () => teamApi.listTeam(),
@@ -701,10 +709,26 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
   const teamMembers = teamQuery.data ?? [];
 
   useEffect(() => {
-    setText(customer.nextStepText ?? '');
-    setDueAt(customer.nextStepDueAt ?? '');
-    setOwnerId(customer.nextStepOwnerUserId ?? '');
-  }, [customer.nextStepText, customer.nextStepDueAt, customer.nextStepOwnerUserId]);
+    const incoming = customer.nextStepText ?? '';
+    if (incoming !== lastSyncedText.current) {
+      setText(incoming);
+      lastSyncedText.current = incoming;
+    }
+  }, [customer.nextStepText]);
+  useEffect(() => {
+    const incoming = customer.nextStepDueAt ?? '';
+    if (incoming !== lastSyncedDueAt.current) {
+      setDueAt(incoming);
+      lastSyncedDueAt.current = incoming;
+    }
+  }, [customer.nextStepDueAt]);
+  useEffect(() => {
+    const incoming = customer.nextStepOwnerUserId ?? '';
+    if (incoming !== lastSyncedOwnerId.current) {
+      setOwnerId(incoming);
+      lastSyncedOwnerId.current = incoming;
+    }
+  }, [customer.nextStepOwnerUserId]);
 
   const mutation = useMutation({
     mutationFn: (patch: CustomerPatch) => customersApi.update(customer.id, patch),
@@ -722,6 +746,7 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
       const trimmed = nextValue.trim();
       const next = trimmed === '' ? null : trimmed;
       if (next !== (customer.nextStepText ?? null)) {
+        lastSyncedText.current = next ?? '';
         mutation.mutate({ nextStepText: next });
       }
     }, 600);
@@ -806,6 +831,7 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
                 nextStepDueAt: e.target.value === '' ? null : e.target.value,
               };
               if (patch.nextStepDueAt !== (customer.nextStepDueAt ?? null)) {
+                lastSyncedDueAt.current = e.target.value;
                 mutation.mutate(patch);
               }
             }}
@@ -824,6 +850,7 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
               setOwnerId(e.target.value);
               const nextOwner = e.target.value === '' ? null : e.target.value;
               if (nextOwner !== (customer.nextStepOwnerUserId ?? null)) {
+                lastSyncedOwnerId.current = e.target.value;
                 mutation.mutate({ nextStepOwnerUserId: nextOwner });
               }
             }}
@@ -951,12 +978,41 @@ function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
   const [discount, setDiscount] = useState(String(line.discountPct));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Phase 77.5 — per-input "last synced" refs so the prop resync below
+  // skips when local state is already ahead (mid-typing wouldn't lose
+  // focus on every debounced save).
+  const lastSyncedLabel = useRef<string>(line.label);
+  const lastSyncedQty = useRef<string>(String(line.qty));
+  const lastSyncedUnit = useRef<string>(String(line.unitPriceCents / 100));
+  const lastSyncedDiscount = useRef<string>(String(line.discountPct));
+
   useEffect(() => {
-    setLabel(line.label);
-    setQty(String(line.qty));
-    setUnit(String(line.unitPriceCents / 100));
-    setDiscount(String(line.discountPct));
-  }, [line.label, line.qty, line.unitPriceCents, line.discountPct]);
+    if (line.label !== lastSyncedLabel.current) {
+      setLabel(line.label);
+      lastSyncedLabel.current = line.label;
+    }
+  }, [line.label]);
+  useEffect(() => {
+    const incoming = String(line.qty);
+    if (incoming !== lastSyncedQty.current) {
+      setQty(incoming);
+      lastSyncedQty.current = incoming;
+    }
+  }, [line.qty]);
+  useEffect(() => {
+    const incoming = String(line.unitPriceCents / 100);
+    if (incoming !== lastSyncedUnit.current) {
+      setUnit(incoming);
+      lastSyncedUnit.current = incoming;
+    }
+  }, [line.unitPriceCents]);
+  useEffect(() => {
+    const incoming = String(line.discountPct);
+    if (incoming !== lastSyncedDiscount.current) {
+      setDiscount(incoming);
+      lastSyncedDiscount.current = incoming;
+    }
+  }, [line.discountPct]);
 
   useEffect(() => {
     return () => {
@@ -998,6 +1054,7 @@ function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
           value={label}
           onChange={(e) => {
             setLabel(e.target.value);
+            lastSyncedLabel.current = e.target.value;
             scheduleSave({ label: e.target.value });
           }}
           data-testid={`pricing-label-${line.id}`}
@@ -1012,6 +1069,9 @@ function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
           value={qty}
           onChange={(e) => {
             setQty(e.target.value);
+            lastSyncedQty.current = String(
+              Math.max(0, Math.floor(Number(e.target.value) || 0)),
+            );
             scheduleSave({ qty: Math.max(0, Math.floor(Number(e.target.value) || 0)) });
           }}
           data-testid={`pricing-qty-${line.id}`}
@@ -1026,9 +1086,9 @@ function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
           value={unit}
           onChange={(e) => {
             setUnit(e.target.value);
-            scheduleSave({
-              unitPriceCents: Math.max(0, Math.round((Number(e.target.value) || 0) * 100)),
-            });
+            const cents = Math.max(0, Math.round((Number(e.target.value) || 0) * 100));
+            lastSyncedUnit.current = String(cents / 100);
+            scheduleSave({ unitPriceCents: cents });
           }}
           data-testid={`pricing-unit-${line.id}`}
         />
@@ -1043,9 +1103,9 @@ function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
           value={discount}
           onChange={(e) => {
             setDiscount(e.target.value);
-            scheduleSave({
-              discountPct: Math.max(0, Math.min(100, Number(e.target.value) || 0)),
-            });
+            const clamped = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+            lastSyncedDiscount.current = String(clamped);
+            scheduleSave({ discountPct: clamped });
           }}
           data-testid={`pricing-discount-${line.id}`}
         />
