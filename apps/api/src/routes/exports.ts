@@ -22,6 +22,7 @@ import {
   generateRenewalProposal,
   generateRenewalQuote,
 } from '../services/exporters/templates/renewal/index.js';
+import { getCustomer } from '../db/customer.js';
 import { renderSowPdf } from '../services/exporters/templates/sow/index.js';
 import { RenderQueueFullError } from '../services/exporters/puppeteerBrowser.js';
 import { DOCUMENT_CATALOG } from '../services/exporters/documentCatalog.js';
@@ -864,13 +865,16 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
       }
       const firmId = request.jwtUser.firmId;
       const customerId = parsed.data.customerId;
-      const ctx = await loadEngagementContext(customerId);
-      if (!ctx) {
+      // Phase 78.1.1 — renewal docs only need Customer + firm + pricing
+      // lines (the generator queries those directly). The earlier
+      // loadEngagementContext call read a `license` column that doesn't
+      // exist on prod and 500'd the route. Validate the customer
+      // belongs to this firm and pull its display name for the
+      // filename — that's all the route layer needs.
+      const customer = await getCustomer(customerId, firmId);
+      if (!customer) {
         return reply.code(404).send({
-          error: {
-            code: 'NOT_FOUND',
-            message: 'Customer / engagement not found for that id.',
-          },
+          error: { code: 'NOT_FOUND', message: 'Customer not found for that id.' },
         });
       }
       try {
@@ -881,7 +885,7 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
             preparedByName: request.jwtUser.name ?? null,
           }),
         );
-        const filename = pdfFilename(pdfTitle, ctx.clientName);
+        const filename = pdfFilename(pdfTitle, customer.name);
         return reply
           .type('application/pdf')
           .header('Content-Length', String(pdf.byteLength))
