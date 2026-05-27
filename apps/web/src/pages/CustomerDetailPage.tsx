@@ -789,7 +789,17 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
     <div className="bg-white border border-slate-200 rounded-xl p-5" data-testid="next-step-card">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Next step</h2>
+          <h2 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-2">
+            Next step
+            {mutation.isPending && (
+              <span
+                className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500"
+                data-testid="next-step-saving"
+              >
+                Saving…
+              </span>
+            )}
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             What&rsquo;s the next thing that needs to happen, and when?
           </p>
@@ -806,7 +816,6 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
             className={inputCls}
             value={text}
             placeholder="Call Ahmed re: pricing"
-            disabled={mutation.isPending}
             onChange={(e) => {
               setText(e.target.value);
               scheduleTextSave(e.target.value);
@@ -822,7 +831,6 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
             type="date"
             className={inputCls}
             value={dueAt}
-            disabled={mutation.isPending}
             onChange={(e) => {
               setDueAt(e.target.value);
               // Date pickers fire onChange immediately — save right away
@@ -845,7 +853,6 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
           <select
             className={inputCls}
             value={ownerId}
-            disabled={mutation.isPending}
             onChange={(e) => {
               setOwnerId(e.target.value);
               const nextOwner = e.target.value === '' ? null : e.target.value;
