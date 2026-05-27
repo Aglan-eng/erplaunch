@@ -1,23 +1,20 @@
 /**
- * Phase 78.2 — Commercial Comparison renderer.
- *
- * One-page A4 letter showing original (snapshot) vs revised (current)
- * pricing side-by-side, with a signed delta column and totals. If no
- * snapshot has been captured yet, an implicit snapshot is taken on
- * first generation and an inline note flags that the deltas will be
- * meaningful on the next regeneration.
+ * Phase 78.2 + 79.A — Commercial Comparison renderer using the shared
+ * Xelerate chrome. 4-column table (Item / Original / Revised / Δ) with
+ * red/teal/slate delta colouring; implicit snapshot capture on first
+ * generation.
  */
-import { readFileSync } from 'fs';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
 import Handlebars from 'handlebars';
 
 import { withPage } from '../../puppeteerBrowser.js';
+import { buildBrandTokens, formatDate, loadFirmIdentity } from '../_shared/brandPackCss.js';
 import {
-  buildBrandTokens,
-  formatDate,
-  loadFirmIdentity,
-} from '../_shared/brandPackCss.js';
+  XELERATE_CHROME_CSS,
+  XELERATE_CHROME_HTML,
+  renderBrandOverride,
+  renderXelerateFooter,
+  renderXelerateHeader,
+} from '../_shared/xelerateChromeHtml.js';
 import {
   listPricingLines,
   pricingTotalCents,
@@ -26,10 +23,7 @@ import {
 import { loadOrCapturePricingSnapshot } from '../../../../db/customerPricingSnapshot.js';
 import { getCustomer } from '../../../../db/customer.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const TEMPLATE_HTML = readFileSync(join(__dirname, 'template.html'), 'utf8');
-const TEMPLATE_CSS = readFileSync(join(__dirname, 'template.css'), 'utf8');
-const compiledTemplate = Handlebars.compile(TEMPLATE_HTML, { noEscape: false });
+const compiledTemplate = Handlebars.compile(XELERATE_CHROME_HTML, { noEscape: false });
 
 export interface CommercialComparisonInput {
   customerId: string;
@@ -66,16 +60,8 @@ function classify(diff: number): 'up' | 'down' | 'same' {
   return 'same';
 }
 
-function brandRootVars(tokens: Awaited<ReturnType<typeof buildBrandTokens>>): string {
-  return `:root {
-  --brand-primary: ${tokens.primary};
-  --brand-secondary: ${tokens.secondary};
-  --brand-accent: ${tokens.accent};
-  --brand-text: ${tokens.text};
-  --brand-bg: ${tokens.bg};
-  --brand-font-heading: ${tokens.fontHeading};
-  --brand-font-body: ${tokens.fontBody};
-}`;
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function buildRows(
@@ -84,14 +70,9 @@ function buildRows(
 ): Row[] {
   const rows: Row[] = [];
   const usedSnapshotIds = new Set<string>();
-
-  // Align by id; fall back to a label-match for snapshot lines whose
-  // id is no longer in current pricing.
   const snapById = new Map(snapshot.map((l) => [l.id, l]));
   const snapByLabel = new Map<string, CustomerPricingLine>();
-  for (const s of snapshot) {
-    if (!snapByLabel.has(s.label)) snapByLabel.set(s.label, s);
-  }
+  for (const s of snapshot) if (!snapByLabel.has(s.label)) snapByLabel.set(s.label, s);
 
   for (const line of current) {
     let match = snapById.get(line.id);
@@ -109,8 +90,6 @@ function buildRows(
       revisedClass: match ? classify(diff) : 'up',
     });
   }
-
-  // Snapshot lines that have no surviving current line — show as removed.
   for (const s of snapshot) {
     if (usedSnapshotIds.has(s.id)) continue;
     rows.push({
@@ -122,8 +101,49 @@ function buildRows(
       revisedClass: 'down',
     });
   }
-
   return rows;
+}
+
+function renderComparisonTable(
+  rows: Row[],
+  originalTotalLabel: string,
+  revisedTotalLabel: string,
+  grandDeltaLabel: string,
+  grandDeltaClass: 'up' | 'down' | 'same',
+): string {
+  const body = rows.length
+    ? rows
+        .map(
+          (r) => `
+        <tr>
+          <td class="label">${escapeHtml(r.label)}</td>
+          <td class="num">${r.originalLabel}</td>
+          <td class="num ${r.revisedClass}">${r.revisedLabel}</td>
+          <td class="num ${r.deltaClass}">${r.deltaLabel}</td>
+        </tr>`,
+        )
+        .join('')
+    : `<tr><td colspan="4" style="padding:18px;text-align:center;color:#a0aec0;font-style:italic;">No pricing lines yet — add lines first then regenerate.</td></tr>`;
+  return `
+    <table class="xl-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="num">Original</th>
+          <th class="num">Revised</th>
+          <th class="num">&Delta;</th>
+        </tr>
+      </thead>
+      <tbody>${body}</tbody>
+      <tfoot>
+        <tr>
+          <td class="label">Grand total</td>
+          <td class="num">${originalTotalLabel}</td>
+          <td class="num">${revisedTotalLabel}</td>
+          <td class="num ${grandDeltaClass}">${grandDeltaLabel}</td>
+        </tr>
+      </tfoot>
+    </table>`;
 }
 
 export async function generateCommercialComparison(
@@ -146,26 +166,46 @@ export async function generateCommercialComparison(
   const originalTotal = snap.snapshot.lines.reduce((s, l) => s + l.lineTotalCents, 0);
   const revisedTotal = pricingTotalCents(current);
   const grandDelta = revisedTotal - originalTotal;
+  const grandDeltaClass = classify(grandDelta);
+
+  const bodyHtml = renderComparisonTable(
+    rows,
+    formatCurrency(originalTotal),
+    formatCurrency(revisedTotal),
+    formatSignedCurrency(grandDelta),
+    grandDeltaClass,
+  );
 
   const today = new Date().toISOString();
+  const partnerLabel = firm.tagline ?? 'PROFESSIONAL SERVICES PARTNER';
+  const cssText = `${renderBrandOverride(brandTokens)}\n${XELERATE_CHROME_CSS}`;
 
   const ctx = {
-    cssText: `${brandRootVars(brandTokens)}\n${TEMPLATE_CSS}`,
-    firmName: firm.displayName,
-    firmLogoDataUrl: brandTokens.logoUrl ?? null,
-    firmSupportEmail: firm.supportEmail ?? '',
+    cssText,
+    headerHtml: renderXelerateHeader({
+      firmName: firm.displayName,
+      firmLogoUrl: brandTokens.logoUrl ?? null,
+      partnerLabel,
+    }),
+    footerHtml: renderXelerateFooter({ firmName: firm.displayName, partnerLabel }),
+    sectionNum: '02',
+    sectionLabel: 'COMMERCIAL COMPARISON',
     docTitle: 'Commercial Comparison',
     docRef: `CC-${input.customerId.slice(0, 8).toUpperCase()}`,
-    issuedOnLabel: `Issued ${formatDate(today)}`,
-    issuedOnShort: formatDate(today),
+    issuedOnLabel: formatDate(today),
     customerName: customer.name,
-    rows,
-    originalTotalLabel: formatCurrency(originalTotal),
-    revisedTotalLabel: formatCurrency(revisedTotal),
-    grandDeltaLabel: formatSignedCurrency(grandDelta),
-    grandDeltaClass: classify(grandDelta),
-    snapshotTakenLabel: formatDate(snap.snapshot.takenAt),
-    snapshotJustCaptured: snap.wasCaptured,
+    coverHtml:
+      '<p>Side-by-side of the original commercials we proposed and the revised pricing after negotiation. Use this to walk both teams through exactly what moved.</p>',
+    bodyHtml,
+    metaRows: [
+      { label: 'Snapshot taken', value: formatDate(snap.snapshot.takenAt) },
+      { label: 'Generated', value: formatDate(today) },
+      { label: 'Prepared by', value: input.preparedByName ?? firm.displayName },
+      { label: 'Contact', value: firm.supportEmail ?? '' },
+    ],
+    calloutHtml: snap.wasCaptured
+      ? 'Snapshot captured today — regenerate after you change pricing to see the delta.'
+      : null,
     preparedByName: input.preparedByName ?? firm.displayName,
   };
 

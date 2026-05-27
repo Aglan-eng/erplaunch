@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>{{{cssText}}}</style>
+</head>
+<body>
+  <div class="page">
+    {{{headerHtml}}}
+    <div class="xl-body">
+      <div class="xl-section-id">
+        <span class="num">{{sectionNum}}</span>
+        <span class="label">{{sectionLabel}}</span>
+      </div>
+      <h1 class="xl-title">{{docTitle}}{{#if pillLabel}}<span class="xl-pill">{{pillLabel}}</span>{{/if}}</h1>
+      {{#if subtitle}}<p class="xl-subtitle">{{subtitle}}</p>{{/if}}
+
+      <div class="xl-meta-card">
+        <div class="item"><div class="label">Prepared for</div><div class="value">{{customerName}}</div></div>
+        <div class="item"><div class="label">Document ref</div><div class="value">{{docRef}}</div></div>
+        <div class="item"><div class="label">Issued</div><div class="value">{{issuedOnLabel}}</div></div>
+        <div class="item"><div class="label">Prepared by</div><div class="value">{{preparedByName}}</div></div>
+      </div>
+
+      {{#if coverHtml}}<div class="xl-cover-text">{{{coverHtml}}}</div>{{/if}}
+
+      {{{bodyHtml}}}
+
+      {{#if metaRows.length}}
+      <div class="xl-meta-grid">
+        {{#each metaRows}}
+        <div class="item"><div class="label">{{label}}</div><div class="value">{{value}}</div></div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      {{#if calloutHtml}}<div class="xl-callout">{{{calloutHtml}}}</div>{{/if}}
+    </div>
+    {{{footerHtml}}}
+  </div>
+</body>
+</html>

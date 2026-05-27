@@ -1,0 +1,238 @@
+/* Phase 79.A — Xelerate-branded sales-doc chrome.
+   Single-page A4 layout shared by Renewal Quote / Renewal Proposal /
+   Revised Proposal / Commercial Comparison. */
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --xl-navy:    #0A1929;
+  --xl-teal:    #0EAA76;
+  --xl-white:   #FFFFFF;
+  --xl-slate:   #4A5568;
+  --xl-border:  #E2E8F0;
+  --xl-muted:   #718096;
+  --xl-red:     #DC2626;
+  --xl-bg-soft: #F7FAFC;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--xl-navy);
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── Page frame ─────────────────────────────────────────────────────── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ── Top header strip ──────────────────────────────────────────────── */
+.xl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12mm 18mm 8mm;
+  border-bottom: 1px solid var(--xl-border);
+}
+.xl-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.xl-header__brand img.firm-logo {
+  height: 28px;
+  width: auto;
+}
+.xl-header__brand .firm-name {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--xl-teal);
+  letter-spacing: -0.01em;
+}
+.xl-header__partner {
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xl-teal);
+}
+
+/* ── Section indicator + title ─────────────────────────────────────── */
+.xl-body { padding: 8mm 18mm 12mm; }
+.xl-section-id {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.xl-section-id .num {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--xl-teal);
+}
+.xl-section-id .label {
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--xl-slate);
+}
+.xl-title {
+  font-size: 32pt;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 4mm;
+  color: var(--xl-navy);
+}
+.xl-title::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: var(--xl-teal);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+.xl-subtitle {
+  font-size: 11pt;
+  color: var(--xl-slate);
+  margin: -2mm 0 8mm;
+}
+
+/* ── Prepared-for card ─────────────────────────────────────────────── */
+.xl-meta-card {
+  border-left: 6px solid var(--xl-teal);
+  background: var(--xl-bg-soft);
+  padding: 5mm 6mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm 8mm;
+  margin-bottom: 8mm;
+}
+.xl-meta-card .item .label {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xl-slate);
+  margin-bottom: 2px;
+}
+.xl-meta-card .item .value {
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--xl-navy);
+}
+
+/* ── Cover paragraph block ─────────────────────────────────────────── */
+.xl-cover-text { margin-bottom: 8mm; }
+.xl-cover-text p { margin: 0 0 4mm; }
+.xl-cover-text strong { color: var(--xl-teal); }
+
+/* ── Pricing table (single column) ─────────────────────────────────── */
+.xl-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6mm;
+}
+.xl-table thead th {
+  background: var(--xl-navy);
+  color: var(--xl-white);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.xl-table thead th.num { text-align: right; }
+.xl-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--xl-border);
+  vertical-align: top;
+  font-size: 10.5pt;
+}
+.xl-table tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.xl-table tbody td.label { font-weight: 600; color: var(--xl-navy); }
+.xl-table tfoot td {
+  padding: 12px;
+  font-weight: 700;
+  font-size: 12pt;
+  border-top: 2px solid var(--xl-navy);
+}
+.xl-table tfoot td.label { text-align: right; }
+.xl-table tfoot td.total { text-align: right; color: var(--xl-teal); font-variant-numeric: tabular-nums; }
+
+/* Comparison-table variant: red/green delta */
+.xl-table .num.up   { color: var(--xl-red); }
+.xl-table .num.down { color: var(--xl-teal); }
+.xl-table .num.same { color: var(--xl-slate); }
+
+/* ── Two-column meta strip (valid until / cycle / etc.) ────────────── */
+.xl-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm 12mm;
+  margin-top: 6mm;
+  padding-top: 6mm;
+  border-top: 1px solid var(--xl-border);
+}
+.xl-meta-grid .item .label {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xl-slate);
+  margin-bottom: 2px;
+}
+.xl-meta-grid .item .value { font-size: 10.5pt; font-weight: 600; }
+
+/* ── Inline callout (e.g. snapshot captured today) ─────────────────── */
+.xl-callout {
+  margin-top: 6mm;
+  padding: 8px 12px;
+  background: #ECFDF5;
+  border-left: 3px solid var(--xl-teal);
+  font-size: 9.5pt;
+  color: var(--xl-navy);
+}
+
+/* ── Doc-title accessory (REVISED badge etc.) ──────────────────────── */
+.xl-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  background: #FEF3C7;
+  color: #92400E;
+  border-radius: 999px;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────── */
+.xl-footer {
+  position: absolute;
+  bottom: 12mm;
+  left: 18mm;
+  right: 18mm;
+  border-top: 1px solid var(--xl-border);
+  padding-top: 5mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xl-muted);
+}
