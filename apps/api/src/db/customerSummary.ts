@@ -42,6 +42,8 @@ export interface CustomerSummary {
   /** Phase 77.2 — single next-step follow-up. */
   nextStepText: string | null;
   nextStepDueAt: string | null;
+  /** Phase 77.4 — sum of pricing-line totals for this customer, in cents. */
+  pricingTotalCents: number;
 }
 
 /**
@@ -107,9 +109,10 @@ export async function buildCustomerSummary(customer: Customer): Promise<Customer
       projectLeadUserId: customer.projectLeadUserId,
       csmUserId: customer.csmUserId,
     }) ?? '';
-  const [ownerName, lastActivityAt] = await Promise.all([
+  const [ownerName, lastActivityAt, pricingTotal] = await Promise.all([
     resolveUserName(ownerId || null),
     getLastActivityAt(customer.id, customer.sourceEngagementId),
+    getPricingTotalCents(customer.id),
   ]);
   // Phase 52.3.1 — read the persisted column rather than calling
   // the old computeHealth stub. The reconcile worker + the stage-
@@ -134,7 +137,24 @@ export async function buildCustomerSummary(customer: Customer): Promise<Customer
     qualScore: customer.qualScore,
     nextStepText: customer.nextStepText,
     nextStepDueAt: customer.nextStepDueAt,
+    pricingTotalCents: pricingTotal,
   };
+}
+
+/**
+ * Phase 77.4 — sum the pricing-line cents for one customer in a single
+ * subquery. Returns 0 when the customer has no lines.
+ */
+async function getPricingTotalCents(customerId: string): Promise<number> {
+  const db = getDb();
+  const r = await db.execute({
+    sql: `SELECT COALESCE(SUM(qty * unitPriceCents * (1.0 - discountPct / 100.0)), 0) AS total
+          FROM CustomerPricingLine WHERE customerId = ?`,
+    args: [customerId],
+  });
+  const row = r.rows[0] as unknown as { total?: number | string } | undefined;
+  const raw = row?.total ?? 0;
+  return Math.round(Number(raw));
 }
 
 export type CustomerSortField = 'name' | 'stage' | 'health' | 'lastActivity';

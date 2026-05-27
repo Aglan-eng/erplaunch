@@ -49,7 +49,10 @@ export interface ProposalInput {
   // Pulled from Discovery Lite (Phase 46.2). When the prospect skipped
   // Discovery Lite the generator falls back to safe-but-vague defaults.
   pains: ReadonlyArray<string>;
-  modulesOfInterest: ReadonlyArray<{ id: string; label: string }>;
+  // Phase 77.4 — optional per-module `users` overrides estimatedUsers
+  // when computing the extended annual line (so customer-pricing lines
+  // can carry their own qty rather than fanning the global estimate).
+  modulesOfInterest: ReadonlyArray<{ id: string; label: string; users?: number }>;
   estimatedUsers: number;
   estimatedLocations: number;
   geographyMultiEntity: 'single' | 'single-country-multi-entity' | 'multi-country';
@@ -168,11 +171,12 @@ export function computeProposalPricing(input: ProposalInput): ProposalPricingBre
     input.geographyMultiplier ?? DEFAULT_GEO_MULTIPLIER(input.geographyMultiEntity);
   const lineItems = input.modulesOfInterest.map((m) => {
     const perUser = input.perUserPricing[m.id] ?? input.defaultPerUserPrice;
+    const users = m.users ?? input.estimatedUsers;
     return {
       moduleId: m.id,
       label: m.label,
       perUserPrice: perUser,
-      extendedAnnual: perUser * input.estimatedUsers,
+      extendedAnnual: perUser * users,
     };
   });
   const baseAnnualLicense = lineItems.reduce((sum, li) => sum + li.extendedAnnual, 0);

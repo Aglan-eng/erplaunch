@@ -66,6 +66,11 @@ const COLUMNS: ReadonlyArray<Column> = [
   { key: 'arr', label: 'ARR', sortable: false, align: 'right' },
 ];
 
+function fmtPricingTotal(cents: number): string {
+  if (!cents || cents <= 0) return '—';
+  return `$${Math.round(cents / 100).toLocaleString('en-US')}`;
+}
+
 export function CustomerListView({
   customers,
   sortField,
@@ -75,7 +80,11 @@ export function CustomerListView({
   showQualScore = false,
 }: CustomerListViewProps) {
   const columns = showQualScore
-    ? [...COLUMNS, { key: 'qual' as const, label: 'Score', sortable: false, align: 'right' as const }]
+    ? [
+        ...COLUMNS,
+        { key: 'qual' as const, label: 'Score', sortable: false, align: 'right' as const },
+        { key: 'pricing' as const, label: 'Pricing', sortable: false, align: 'right' as const },
+      ]
     : COLUMNS;
   return (
     <div
@@ -186,6 +195,14 @@ export function CustomerListView({
                     <span className="uppercase tracking-wider text-[9px] opacity-70">Score</span>
                     <span>{c.qualScore == null ? '—' : c.qualScore}</span>
                   </span>
+                </td>
+              )}
+              {showQualScore && (
+                <td
+                  className="px-3 py-2.5 text-right tabular-nums text-slate-700"
+                  data-testid={`customers-list-pricing-${c.id}`}
+                >
+                  {fmtPricingTotal(c.pricingTotalCents)}
                 </td>
               )}
             </tr>

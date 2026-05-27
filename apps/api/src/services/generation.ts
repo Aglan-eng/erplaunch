@@ -360,6 +360,31 @@ export async function processJob(jobId: string, db: DbModule) {
       const firm = await db.findFirmById((eng as Record<string, unknown>).firmId as string);
       const firmName = (firm as { name?: string } | null)?.name ?? 'Provider';
 
+      // Phase 77.4 — if the customer has structured pricing lines,
+      // those override the DL/firm-default modulesOfInterest + per-user
+      // pricing. The proposal/SOW will reflect exactly what the user
+      // built on the Pricing card.
+      const { listPricingLines: listPricingLinesSow } = await import('../db/customerPricing.js');
+      const sowPricingLines = await listPricingLinesSow(eng.id as string);
+      let sowModulesOfInterest: ReadonlyArray<{ id: string; label: string; users?: number }> =
+        modulesOfInterest;
+      let sowPerUserPricing: Record<string, number> = {};
+      let sowDefaultPerUserPrice = 1200;
+      if (sowPricingLines.length > 0) {
+        sowModulesOfInterest = sowPricingLines.map((l) => ({
+          id: l.id,
+          label: l.label,
+          users: l.qty,
+        }));
+        sowPerUserPricing = Object.fromEntries(
+          sowPricingLines.map((l) => [
+            l.id,
+            Math.round((l.unitPriceCents * (1 - l.discountPct / 100)) / 100),
+          ]),
+        );
+        sowDefaultPerUserPrice = 0;
+      }
+
       // Re-use proposal pricing math so SOW totals agree with the
       // most-recent proposal generation.
       const pricingInput = {
@@ -367,7 +392,7 @@ export async function processJob(jobId: string, db: DbModule) {
         adaptorId,
         adaptorName: isNetSuite ? 'NetSuite' : adaptorId,
         pains: Array.isArray(dlAnswers['painPoints']) ? (dlAnswers['painPoints'] as string[]) : [],
-        modulesOfInterest,
+        modulesOfInterest: sowModulesOfInterest,
         estimatedUsers:
           typeof dlAnswers['scope.users'] === 'number' ? (dlAnswers['scope.users'] as number) : 25,
         estimatedLocations:
@@ -381,8 +406,8 @@ export async function processJob(jobId: string, db: DbModule) {
           typeof dlAnswers['timeline.targetGoLive'] === 'string'
             ? (dlAnswers['timeline.targetGoLive'] as string)
             : 'tbd',
-        perUserPricing: {} as Record<string, number>,
-        defaultPerUserPrice: 1200,
+        perUserPricing: sowPerUserPricing,
+        defaultPerUserPrice: sowDefaultPerUserPrice,
         firmName,
         preparedAt: new Date().toISOString().slice(0, 10),
       };
@@ -410,7 +435,7 @@ export async function processJob(jobId: string, db: DbModule) {
         adaptorId,
         adaptorName: isNetSuite ? 'NetSuite' : adaptorId,
         firmName,
-        modulesOfInterest,
+        modulesOfInterest: sowModulesOfInterest,
         estimatedUsers: pricingInput.estimatedUsers,
         estimatedLocations: pricingInput.estimatedLocations,
         geographyMultiEntity: pricingInput.geographyMultiEntity,
@@ -499,8 +524,28 @@ export async function processJob(jobId: string, db: DbModule) {
       const salesTemplates = await db.getFirmSalesTemplates(
         (eng as Record<string, unknown>).firmId as string,
       );
-      const defaultPerUserPrice = salesTemplates.defaultPerUserPrice ?? 1200;
-      const perUserPricing = salesTemplates.perModulePricing;
+      let defaultPerUserPrice = salesTemplates.defaultPerUserPrice ?? 1200;
+      let perUserPricing: Record<string, number> = salesTemplates.perModulePricing;
+
+      // Phase 77.4 — customer pricing lines override FirmSettings.
+      const { listPricingLines: listPricingLinesProp } = await import(
+        '../db/customerPricing.js'
+      );
+      const propPricingLines = await listPricingLinesProp(eng.id as string);
+      if (propPricingLines.length > 0) {
+        modulesOfInterest = propPricingLines.map((l) => ({
+          id: l.id,
+          label: l.label,
+          users: l.qty,
+        }));
+        perUserPricing = Object.fromEntries(
+          propPricingLines.map((l) => [
+            l.id,
+            Math.round((l.unitPriceCents * (1 - l.discountPct / 100)) / 100),
+          ]),
+        );
+        defaultPerUserPrice = 0;
+      }
 
       // Phase 49.2 — Brand Pack template fields. When the firm has
       // ingested a Brand Pack the proposal generator picks up the

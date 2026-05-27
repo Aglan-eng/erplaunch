@@ -1048,6 +1048,55 @@ export const closeoutApi = {
     api.patch(`/engagements/${engagementId}/closeout-checklist/${key}`, body).then((r) => r.data.data),
 };
 
+// ─── Phase 77.4 — Customer pricing lines ──────────────────────────────────
+
+export interface CustomerPricingLine {
+  id: string;
+  customerId: string;
+  sortOrder: number;
+  label: string;
+  qty: number;
+  unitPriceCents: number;
+  discountPct: number;
+  moduleId: string | null;
+  lineTotalCents: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreatePricingLineBody {
+  label: string;
+  qty?: number;
+  unitPriceCents?: number;
+  discountPct?: number;
+  moduleId?: string | null;
+  sortOrder?: number;
+}
+
+export interface UpdatePricingLineBody {
+  label?: string;
+  qty?: number;
+  unitPriceCents?: number;
+  discountPct?: number;
+  moduleId?: string | null;
+  sortOrder?: number;
+}
+
+export const customerPricingApi = {
+  list: (customerId: string): Promise<CustomerPricingLine[]> =>
+    api.get(`/customers/${customerId}/pricing-lines`).then((r) => r.data.data),
+  create: (customerId: string, body: CreatePricingLineBody): Promise<CustomerPricingLine> =>
+    api.post(`/customers/${customerId}/pricing-lines`, body).then((r) => r.data.data),
+  update: (
+    customerId: string,
+    lineId: string,
+    body: UpdatePricingLineBody,
+  ): Promise<CustomerPricingLine> =>
+    api.patch(`/customers/${customerId}/pricing-lines/${lineId}`, body).then((r) => r.data.data),
+  remove: (customerId: string, lineId: string): Promise<{ id: string }> =>
+    api.delete(`/customers/${customerId}/pricing-lines/${lineId}`).then((r) => r.data.data),
+};
+
 export const teamApi = {
   listTeam: (): Promise<TeamMember[]> =>
     api.get('/firm/team').then((r) => r.data.data),
@@ -1439,6 +1488,7 @@ export interface CustomerSummary {
   qualScore: number | null;
   nextStepText: string | null;
   nextStepDueAt: string | null;
+  pricingTotalCents: number;
 }
 
 export type BantBudget = 'CONFIRMED' | 'ESTIMATED' | 'UNKNOWN';
@@ -1617,6 +1667,7 @@ export interface CustomerDetail extends CustomerSummary {
   bantNeed: BantNeed | null;
   bantTimeline: BantTimeline | null;
   nextStepOwnerUserId: string | null;
+  pricingLines: ReadonlyArray<CustomerPricingLine>;
 }
 
 export interface CustomerActivity {

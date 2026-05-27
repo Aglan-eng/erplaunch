@@ -44,6 +44,13 @@ import {
   updateCustomerEditableFields,
 } from '../db/customerDetail.js';
 import {
+  createPricingLine,
+  deletePricingLine,
+  getPricingLine,
+  listPricingLines,
+  updatePricingLine,
+} from '../db/customerPricing.js';
+import {
   getDb,
   listIssues,
   createCloseoutChecklist,
@@ -461,5 +468,87 @@ export async function customersRoutes(fastify: FastifyInstance): Promise<void> {
         error: { code: 'UPDATE_FAILED', message },
       });
     }
+  });
+
+  // ── Phase 77.4 — Pricing lines ─────────────────────────────────────────
+  const PricingCreateBody = z.object({
+    label: z.string().min(1).max(200),
+    qty: z.number().int().min(0).optional(),
+    unitPriceCents: z.number().int().min(0).optional(),
+    discountPct: z.number().min(0).max(100).optional(),
+    moduleId: z.string().nullable().optional(),
+    sortOrder: z.number().int().min(0).optional(),
+  });
+  const PricingPatchBody = z.object({
+    label: z.string().min(1).max(200).optional(),
+    qty: z.number().int().min(0).optional(),
+    unitPriceCents: z.number().int().min(0).optional(),
+    discountPct: z.number().min(0).max(100).optional(),
+    moduleId: z.string().nullable().optional(),
+    sortOrder: z.number().int().min(0).optional(),
+  });
+
+  async function ensureCustomerInFirm(
+    customerId: string,
+    firmId: string,
+  ): Promise<boolean> {
+    const c = await getCustomer(customerId, firmId);
+    return c != null;
+  }
+
+  fastify.get('/customers/:id/pricing-lines', async (request, reply) => {
+    const { id } = request.params as { id: string };
+    if (!(await ensureCustomerInFirm(id, request.jwtUser.firmId))) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    const data = await listPricingLines(id);
+    return reply.send({ data });
+  });
+
+  fastify.post('/customers/:id/pricing-lines', async (request, reply) => {
+    const { id } = request.params as { id: string };
+    if (!(await ensureCustomerInFirm(id, request.jwtUser.firmId))) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    const parsed = PricingCreateBody.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.code(400).send({
+        error: { code: 'VALIDATION_ERROR', message: parsed.error.message },
+      });
+    }
+    const data = await createPricingLine({ customerId: id, ...parsed.data });
+    return reply.send({ data });
+  });
+
+  fastify.patch('/customers/:id/pricing-lines/:lineId', async (request, reply) => {
+    const { id, lineId } = request.params as { id: string; lineId: string };
+    if (!(await ensureCustomerInFirm(id, request.jwtUser.firmId))) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    const existing = await getPricingLine(lineId);
+    if (!existing || existing.customerId !== id) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    const parsed = PricingPatchBody.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.code(400).send({
+        error: { code: 'VALIDATION_ERROR', message: parsed.error.message },
+      });
+    }
+    const data = await updatePricingLine(lineId, parsed.data);
+    return reply.send({ data });
+  });
+
+  fastify.delete('/customers/:id/pricing-lines/:lineId', async (request, reply) => {
+    const { id, lineId } = request.params as { id: string; lineId: string };
+    if (!(await ensureCustomerInFirm(id, request.jwtUser.firmId))) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    const existing = await getPricingLine(lineId);
+    if (!existing || existing.customerId !== id) {
+      return reply.code(404).send({ error: { code: 'NOT_FOUND' } });
+    }
+    await deletePricingLine(lineId);
+    return reply.send({ data: { id: lineId } });
   });
 }

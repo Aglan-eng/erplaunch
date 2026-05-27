@@ -49,6 +49,11 @@ import {
   type BantNeed,
   type BantTimeline,
 } from '../services/customer/qualification.js';
+import {
+  listPricingLines,
+  pricingTotalCents,
+  type CustomerPricingLine,
+} from './customerPricing.js';
 
 // ─── Detail row types ──────────────────────────────────────────────────────
 
@@ -87,6 +92,8 @@ export interface CustomerDetail extends CustomerSummary {
   nextStepText: string | null;
   nextStepDueAt: string | null;
   nextStepOwnerUserId: string | null;
+  pricingLines: ReadonlyArray<CustomerPricingLine>;
+  pricingTotalCents: number;
 }
 
 // ─── Schema extension (idempotent) ─────────────────────────────────────────
@@ -279,6 +286,7 @@ export async function assembleDetail(customer: Customer): Promise<CustomerDetail
     lastActivityAt,
     contact,
     stageWidget,
+    pricingLines,
   ] = await Promise.all([
     resolveOwner(customer.salesOwnerUserId),
     resolveOwner(customer.projectLeadUserId),
@@ -289,6 +297,7 @@ export async function assembleDetail(customer: Customer): Promise<CustomerDetail
     lookupLastActivityAt(customer.id, customer.sourceEngagementId),
     loadContactFields(customer.id),
     buildStageWidget(customer),
+    listPricingLines(customer.id),
   ]);
 
   const primaryOwnerId =
@@ -345,6 +354,8 @@ export async function assembleDetail(customer: Customer): Promise<CustomerDetail
     nextStepText: customer.nextStepText,
     nextStepDueAt: customer.nextStepDueAt,
     nextStepOwnerUserId: customer.nextStepOwnerUserId,
+    pricingLines,
+    pricingTotalCents: pricingTotalCents(pricingLines),
   };
 }
 

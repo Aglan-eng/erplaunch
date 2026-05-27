@@ -38,9 +38,11 @@ import {
 
 import {
   CUSTOMER_STAGES,
+  customerPricingApi,
   customersApi,
   exportsApi,
   teamApi,
+  type CustomerPricingLine,
   type CustomerActivity,
   type CustomerDetail,
   type CustomerPatch,
@@ -423,6 +425,9 @@ function OverviewTab({ customer }: { customer: CustomerDetail }) {
         <QualificationCard customer={customer} />
       )}
       <NextStepCard customer={customer} />
+      {QUAL_STAGES.includes(customer.currentStage) && (
+        <PricingCard customer={customer} />
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-1">
           <HealthCard breakdown={customer.healthBreakdown} />
@@ -834,6 +839,232 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
         </label>
       </div>
     </div>
+  );
+}
+
+// ─── Pricing card (Phase 77.4) ─────────────────────────────────────────────
+
+function fmtUsd(cents: number): string {
+  return `$${(cents / 100).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+}
+
+function PricingCard({ customer }: { customer: CustomerDetail }) {
+  const queryClient = useQueryClient();
+  const linesQuery = useQuery({
+    queryKey: ['customer-pricing', customer.id],
+    queryFn: () => customerPricingApi.list(customer.id),
+    initialData: customer.pricingLines as CustomerPricingLine[],
+  });
+  const lines = linesQuery.data ?? [];
+
+  const totalCents = lines.reduce((sum, l) => sum + l.lineTotalCents, 0);
+
+  const refetchAndInvalidate = (): void => {
+    void linesQuery.refetch();
+    queryClient.invalidateQueries({ queryKey: ['customer-detail', customer.id] });
+    queryClient.invalidateQueries({ queryKey: ['customers'] });
+  };
+
+  const addMutation = useMutation({
+    mutationFn: () => customerPricingApi.create(customer.id, { label: 'New line' }),
+    onSuccess: refetchAndInvalidate,
+  });
+  const removeMutation = useMutation({
+    mutationFn: (lineId: string) => customerPricingApi.remove(customer.id, lineId),
+    onSuccess: refetchAndInvalidate,
+  });
+
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl p-5" data-testid="pricing-card">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Pricing</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Build the line items that will roll up into the proposal.
+          </p>
+        </div>
+        <div
+          className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 tabular-nums"
+          data-testid="pricing-grand-total"
+        >
+          <span className="uppercase tracking-wider text-[10px] opacity-70">Grand total</span>
+          <span>{fmtUsd(totalCents)}</span>
+        </div>
+      </div>
+      {lines.length === 0 ? (
+        <p className="text-sm text-slate-500 italic" data-testid="pricing-empty">
+          No pricing lines yet. Add one to start building the proposal.
+        </p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-sm">
+            <thead>
+              <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+                <th className="py-2 pr-3">Label</th>
+                <th className="py-2 px-3 text-right">Qty</th>
+                <th className="py-2 px-3 text-right">Unit ($)</th>
+                <th className="py-2 px-3 text-right">Disc %</th>
+                <th className="py-2 px-3 text-right">Line total</th>
+                <th className="py-2 pl-3" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {lines.map((line) => (
+                <PricingRow
+                  key={line.id}
+                  customerId={customer.id}
+                  line={line}
+                  onRemove={() => removeMutation.mutate(line.id)}
+                  onSaved={refetchAndInvalidate}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => addMutation.mutate()}
+          disabled={addMutation.isPending}
+          data-testid="pricing-add-line"
+          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+        >
+          + Add line
+        </button>
+      </div>
+    </div>
+  );
+}
+
+interface PricingRowProps {
+  customerId: string;
+  line: CustomerPricingLine;
+  onRemove: () => void;
+  onSaved: () => void;
+}
+
+function PricingRow({ customerId, line, onRemove, onSaved }: PricingRowProps) {
+  const [label, setLabel] = useState(line.label);
+  const [qty, setQty] = useState(String(line.qty));
+  const [unit, setUnit] = useState(String(line.unitPriceCents / 100));
+  const [discount, setDiscount] = useState(String(line.discountPct));
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setLabel(line.label);
+    setQty(String(line.qty));
+    setUnit(String(line.unitPriceCents / 100));
+    setDiscount(String(line.discountPct));
+  }, [line.label, line.qty, line.unitPriceCents, line.discountPct]);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  const scheduleSave = (patch: {
+    label?: string;
+    qty?: number;
+    unitPriceCents?: number;
+    discountPct?: number;
+  }): void => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(async () => {
+      try {
+        await customerPricingApi.update(customerId, line.id, patch);
+        onSaved();
+      } catch {
+        // Best-effort save — error states tracked in a future round.
+      }
+    }, 600);
+  };
+
+  const qtyNum = Number(qty) || 0;
+  const unitCents = Math.round((Number(unit) || 0) * 100);
+  const discNum = Math.max(0, Math.min(100, Number(discount) || 0));
+  const lineTotalCents = Math.max(0, Math.round(qtyNum * unitCents * (1 - discNum / 100)));
+
+  const inputCls =
+    'w-full rounded-md border border-slate-200 bg-white px-2 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40';
+
+  return (
+    <tr data-testid={`pricing-row-${line.id}`}>
+      <td className="py-2 pr-3">
+        <input
+          type="text"
+          className={inputCls}
+          value={label}
+          onChange={(e) => {
+            setLabel(e.target.value);
+            scheduleSave({ label: e.target.value });
+          }}
+          data-testid={`pricing-label-${line.id}`}
+        />
+      </td>
+      <td className="py-2 px-3 text-right">
+        <input
+          type="number"
+          min={0}
+          step={1}
+          className={`${inputCls} text-right tabular-nums w-20`}
+          value={qty}
+          onChange={(e) => {
+            setQty(e.target.value);
+            scheduleSave({ qty: Math.max(0, Math.floor(Number(e.target.value) || 0)) });
+          }}
+          data-testid={`pricing-qty-${line.id}`}
+        />
+      </td>
+      <td className="py-2 px-3 text-right">
+        <input
+          type="number"
+          min={0}
+          step={1}
+          className={`${inputCls} text-right tabular-nums w-24`}
+          value={unit}
+          onChange={(e) => {
+            setUnit(e.target.value);
+            scheduleSave({
+              unitPriceCents: Math.max(0, Math.round((Number(e.target.value) || 0) * 100)),
+            });
+          }}
+          data-testid={`pricing-unit-${line.id}`}
+        />
+      </td>
+      <td className="py-2 px-3 text-right">
+        <input
+          type="number"
+          min={0}
+          max={100}
+          step={1}
+          className={`${inputCls} text-right tabular-nums w-16`}
+          value={discount}
+          onChange={(e) => {
+            setDiscount(e.target.value);
+            scheduleSave({
+              discountPct: Math.max(0, Math.min(100, Number(e.target.value) || 0)),
+            });
+          }}
+          data-testid={`pricing-discount-${line.id}`}
+        />
+      </td>
+      <td className="py-2 px-3 text-right tabular-nums text-slate-700">
+        {fmtUsd(lineTotalCents)}
+      </td>
+      <td className="py-2 pl-3">
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label="Remove line"
+          data-testid={`pricing-remove-${line.id}`}
+          className="text-slate-400 hover:text-rose-600 transition-colors px-2"
+        >
+          ✕
+        </button>
+      </td>
+    </tr>
   );
 }
 

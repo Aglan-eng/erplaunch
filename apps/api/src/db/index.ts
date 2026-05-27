@@ -1426,6 +1426,26 @@ async function createTables(db: Client) {
     )
   `);
 
+  // Phase 77.4 — Per-customer pricing lines (line items that roll up
+  // into the proposal and the Customers-list ARR view).
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS CustomerPricingLine (
+      id              TEXT PRIMARY KEY,
+      customerId      TEXT NOT NULL,
+      sortOrder       INTEGER NOT NULL DEFAULT 0,
+      label           TEXT NOT NULL,
+      qty             INTEGER NOT NULL DEFAULT 1,
+      unitPriceCents  INTEGER NOT NULL DEFAULT 0,
+      discountPct     REAL NOT NULL DEFAULT 0,
+      moduleId        TEXT,
+      createdAt       TEXT NOT NULL,
+      updatedAt       TEXT NOT NULL
+    )
+  `);
+  await db.execute(
+    `CREATE INDEX IF NOT EXISTS idx_pricing_line_customer ON CustomerPricingLine(customerId, sortOrder)`,
+  );
+
   // Phase 56.1 — Account → Project schema split. Runs at the end of
   // initDb so the Customer table (which is now also the Project
   // layer) is already in place. Idempotent on every boot.
