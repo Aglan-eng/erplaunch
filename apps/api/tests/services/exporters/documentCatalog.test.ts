@@ -35,13 +35,14 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('twenty-six generators are wired up: previous twenty-four plus the two Phase 78.1 renewal docs', () => {
+  it('twenty-eight generators are wired up: previous twenty-six plus the two Phase 78.2 negotiation docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
         'build-progress-report',
         'business-process-document',
         'capability-statement',
+        'commercial-comparison',
         'configuration-workbook',
         'cutover-plan',
         'data-migration-plan',
@@ -59,6 +60,7 @@ describe('DOCUMENT_CATALOG', () => {
         'renewal-proposal',
         'renewal-quote',
         'requirements-document',
+        'revised-proposal',
         'scope-document',
         'sla-agreement',
         'solution-design',

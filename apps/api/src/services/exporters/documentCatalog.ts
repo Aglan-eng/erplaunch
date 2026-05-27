@@ -98,8 +98,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Updated proposal reflecting negotiation feedback.',
     stage: 'NEGOTIATION',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'revised-proposal',
   },
   {
     id: 'commercial-comparison',
@@ -107,8 +107,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Side-by-side of the original vs revised commercials so both parties see what changed.',
     stage: 'NEGOTIATION',
     category: 'sales',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'commercial-comparison',
   },
   {
     id: 'sow',

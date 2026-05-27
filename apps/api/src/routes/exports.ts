@@ -22,6 +22,8 @@ import {
   generateRenewalProposal,
   generateRenewalQuote,
 } from '../services/exporters/templates/renewal/index.js';
+import { generateRevisedProposal } from '../services/exporters/templates/revised-proposal/index.js';
+import { generateCommercialComparison } from '../services/exporters/templates/commercial-comparison/index.js';
 import { getCustomer } from '../db/customer.js';
 import { renderSowPdf } from '../services/exporters/templates/sow/index.js';
 import { RenderQueueFullError } from '../services/exporters/puppeteerBrowser.js';
@@ -848,7 +850,11 @@ function registerSowRoute(fastify: FastifyInstance): void {
 
 function registerRenewalRoutes(fastify: FastifyInstance): void {
   const handle = (
-    routeId: 'renewal-quote' | 'renewal-proposal',
+    routeId:
+      | 'renewal-quote'
+      | 'renewal-proposal'
+      | 'revised-proposal'
+      | 'commercial-comparison',
     pdfTitle: string,
     render: (input: {
       customerId: string;
@@ -919,4 +925,6 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
 
   handle('renewal-quote', 'Renewal Quote', generateRenewalQuote);
   handle('renewal-proposal', 'Renewal Proposal', generateRenewalProposal);
+  handle('revised-proposal', 'Revised Proposal', generateRevisedProposal);
+  handle('commercial-comparison', 'Commercial Comparison', generateCommercialComparison);
 }

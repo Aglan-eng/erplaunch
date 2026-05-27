@@ -124,6 +124,8 @@ export async function ensureCustomerDetailColumns(): Promise<void> {
     ['nextStepText', 'TEXT'],
     ['nextStepDueAt', 'TEXT'],
     ['nextStepOwnerUserId', 'TEXT'],
+    ['pricingSnapshotJson', 'TEXT'],
+    ['pricingSnapshotTakenAt', 'TEXT'],
   ];
   for (const [col, type] of adds) {
     try {
