@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('twenty-four generators are wired up: proposal, sow, kickoff-deck, four sales docs (lead+qualified), two discovery docs, four go-live docs, two hypercare docs, two UAT docs, three scoping docs, two build docs, and two SLA docs', () => {
+  it('twenty-six generators are wired up: previous twenty-four plus the two Phase 78.1 renewal docs', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -56,6 +56,8 @@ describe('DOCUMENT_CATALOG', () => {
         'proposal',
         'qualified-capability-statement',
         'qualified-discovery-call-summary',
+        'renewal-proposal',
+        'renewal-quote',
         'requirements-document',
         'scope-document',
         'sla-agreement',

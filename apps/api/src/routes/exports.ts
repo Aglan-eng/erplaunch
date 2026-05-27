@@ -18,6 +18,10 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { authenticate } from '../middleware/auth.js';
 import { renderProposalPdf } from '../services/exporters/templates/proposal/index.js';
+import {
+  generateRenewalProposal,
+  generateRenewalQuote,
+} from '../services/exporters/templates/renewal/index.js';
 import { renderSowPdf } from '../services/exporters/templates/sow/index.js';
 import { RenderQueueFullError } from '../services/exporters/puppeteerBrowser.js';
 import { DOCUMENT_CATALOG } from '../services/exporters/documentCatalog.js';
@@ -168,6 +172,7 @@ export async function exportsRoutes(fastify: FastifyInstance): Promise<void> {
 
   registerSowRoute(fastify);
   registerGeneratorRoutes(fastify);
+  registerRenewalRoutes(fastify);
 
   // Phase 53.2 — per-stage document catalog. The frontend Documents
   // tab reads this to decide which docs belong to the customer's
@@ -836,4 +841,78 @@ function registerSowRoute(fastify: FastifyInstance): void {
       });
     }
   });
+}
+
+// ─── Phase 78.1 — Renewal Quote + Renewal Proposal ──────────────────────────
+
+function registerRenewalRoutes(fastify: FastifyInstance): void {
+  const handle = (
+    routeId: 'renewal-quote' | 'renewal-proposal',
+    pdfTitle: string,
+    render: (input: {
+      customerId: string;
+      firmId: string;
+      preparedByName: string | null;
+    }) => Promise<Buffer>,
+  ) => {
+    fastify.post(`/exports/${routeId}`, async (request, reply) => {
+      const parsed = GeneratorExportBodySchema.safeParse(request.body);
+      if (!parsed.success) {
+        return reply.code(400).send({
+          error: { code: 'VALIDATION_ERROR', message: parsed.error.message },
+        });
+      }
+      const firmId = request.jwtUser.firmId;
+      const customerId = parsed.data.customerId;
+      const ctx = await loadEngagementContext(customerId);
+      if (!ctx) {
+        return reply.code(404).send({
+          error: {
+            code: 'NOT_FOUND',
+            message: 'Customer / engagement not found for that id.',
+          },
+        });
+      }
+      try {
+        const pdf = await withRenderTimeout(() =>
+          render({
+            customerId,
+            firmId,
+            preparedByName: request.jwtUser.name ?? null,
+          }),
+        );
+        const filename = pdfFilename(pdfTitle, ctx.clientName);
+        return reply
+          .type('application/pdf')
+          .header('Content-Length', String(pdf.byteLength))
+          .header('Content-Disposition', contentDispositionForPdf(filename))
+          .send(pdf);
+      } catch (err) {
+        if (err instanceof RenderQueueFullError) {
+          return reply
+            .code(503)
+            .header('Retry-After', '5')
+            .send({ error: { code: 'QUEUE_FULL', message: err.message } });
+        }
+        if (err instanceof PdfRenderTimeoutError) {
+          request.log.error(`[exports.${routeId}] timeout: ${err.message}`);
+          return reply
+            .code(504)
+            .send({ error: { code: 'RENDER_TIMEOUT', message: err.message } });
+        }
+        request.log.error(
+          `[exports.${routeId}] render failed: ${err instanceof Error ? err.stack : String(err)}`,
+        );
+        return reply.code(500).send({
+          error: {
+            code: 'RENDER_FAILED',
+            message: err instanceof Error ? err.message : 'Unknown render error',
+          },
+        });
+      }
+    });
+  };
+
+  handle('renewal-quote', 'Renewal Quote', generateRenewalQuote);
+  handle('renewal-proposal', 'Renewal Proposal', generateRenewalProposal);
 }

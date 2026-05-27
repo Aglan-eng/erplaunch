@@ -293,8 +293,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Pricing for the next renewal term — line items + total.',
     stage: 'RENEWAL_DUE',
     category: 'renewal',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'renewal-quote',
   },
   {
     id: 'renewal-proposal',
@@ -302,8 +302,8 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     description: 'Renewal pitch including new scope items, success highlights, and pricing.',
     stage: 'RENEWAL_DUE',
     category: 'renewal',
-    status: 'coming-soon',
-    exportRoute: null,
+    status: 'available',
+    exportRoute: 'renewal-proposal',
   },
 ];
 
