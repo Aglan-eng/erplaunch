@@ -15,7 +15,7 @@
  *   - Per-row stored documents history (no Document table on
  *     customerId yet — section renders an explicit empty state).
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -40,6 +40,7 @@ import {
   CUSTOMER_STAGES,
   customersApi,
   exportsApi,
+  teamApi,
   type CustomerActivity,
   type CustomerDetail,
   type CustomerPatch,
@@ -685,6 +686,14 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
   const [text, setText] = useState(customer.nextStepText ?? '');
   const [dueAt, setDueAt] = useState(customer.nextStepDueAt ?? '');
   const [ownerId, setOwnerId] = useState(customer.nextStepOwnerUserId ?? '');
+  const saveTextTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const teamQuery = useQuery({
+    queryKey: ['team'],
+    queryFn: () => teamApi.listTeam(),
+    staleTime: 60_000,
+  });
+  const teamMembers = teamQuery.data ?? [];
 
   useEffect(() => {
     setText(customer.nextStepText ?? '');
@@ -700,6 +709,24 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
       queryClient.invalidateQueries({ queryKey: ['inbox'] });
     },
   });
+
+  // Debounced text auto-save (Phase 77.3 fix 2).
+  const scheduleTextSave = (nextValue: string): void => {
+    if (saveTextTimer.current) clearTimeout(saveTextTimer.current);
+    saveTextTimer.current = setTimeout(() => {
+      const trimmed = nextValue.trim();
+      const next = trimmed === '' ? null : trimmed;
+      if (next !== (customer.nextStepText ?? null)) {
+        mutation.mutate({ nextStepText: next });
+      }
+    }, 600);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (saveTextTimer.current) clearTimeout(saveTextTimer.current);
+    };
+  }, []);
 
   const inputCls =
     'w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-60';
@@ -728,20 +755,6 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
     );
   })();
 
-  const handleSave = (): void => {
-    const patch: CustomerPatch = {};
-    const trimmedText = text.trim();
-    const nextText = trimmedText === '' ? null : trimmedText;
-    const nextDue = dueAt === '' ? null : dueAt;
-    const nextOwner = ownerId.trim() === '' ? null : ownerId.trim();
-    if (nextText !== (customer.nextStepText ?? null)) patch.nextStepText = nextText;
-    if (nextDue !== (customer.nextStepDueAt ?? null)) patch.nextStepDueAt = nextDue;
-    if (nextOwner !== (customer.nextStepOwnerUserId ?? null))
-      patch.nextStepOwnerUserId = nextOwner;
-    if (Object.keys(patch).length === 0) return;
-    mutation.mutate(patch);
-  };
-
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-5" data-testid="next-step-card">
       <div className="flex items-center justify-between mb-4">
@@ -764,8 +777,10 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
             value={text}
             placeholder="Call Ahmed re: pricing"
             disabled={mutation.isPending}
-            onChange={(e) => setText(e.target.value)}
-            onBlur={handleSave}
+            onChange={(e) => {
+              setText(e.target.value);
+              scheduleTextSave(e.target.value);
+            }}
             data-testid="next-step-text"
           />
         </label>
@@ -794,18 +809,28 @@ function NextStepCard({ customer }: { customer: CustomerDetail }) {
         </label>
         <label className="block sm:col-span-2">
           <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
-            Owner (userId)
+            Owner
           </span>
-          <input
-            type="text"
+          <select
             className={inputCls}
             value={ownerId}
-            placeholder="u-…"
             disabled={mutation.isPending}
-            onChange={(e) => setOwnerId(e.target.value)}
-            onBlur={handleSave}
+            onChange={(e) => {
+              setOwnerId(e.target.value);
+              const nextOwner = e.target.value === '' ? null : e.target.value;
+              if (nextOwner !== (customer.nextStepOwnerUserId ?? null)) {
+                mutation.mutate({ nextStepOwnerUserId: nextOwner });
+              }
+            }}
             data-testid="next-step-owner"
-          />
+          >
+            <option value="">Unassigned</option>
+            {teamMembers.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name || m.email || m.id}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
     </div>

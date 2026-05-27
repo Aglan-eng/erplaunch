@@ -536,7 +536,11 @@ export async function buildInbox(opts: BuildInboxOptions): Promise<InboxResponse
       // Watching depends on the user's owner relationship to this
       // customer specifically.
       if (opts.isAdmin) firmWide.push(item);
-      if (isActiveOwner) {
+      // Phase 77.3 — NEXT_STEP_OVERDUE is universally urgent: surface
+      // it in "For You" for anyone with any stake in the customer,
+      // even when they're not the active stage owner.
+      const isNextStepOverdue = item.itemType === 'NEXT_STEP_OVERDUE';
+      if (isActiveOwner || (isNextStepOverdue && ownsAnyColumn)) {
         forYou.push(item);
       } else if (ownsAnyColumn) {
         watching.push(item);

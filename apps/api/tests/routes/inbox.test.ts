@@ -400,6 +400,41 @@ describe('GET /api/v1/inbox — item types', () => {
     expect(hit?.summary).toContain('yesterday');
   });
 
+  it('routes NEXT_STEP_OVERDUE into forYou for non-active-stage column owners (Phase 77.3)', async () => {
+    // The user is the project lead on a LEAD-stage customer, where the
+    // active-stage owner is the sales owner (someone else). Without the
+    // Phase 77.3 special-case the overdue next step would land in
+    // watching; with it, it lands in forYou.
+    const salesUser = await seedUser();
+    const projectLead = await seedUser({ firmId: salesUser.firmId });
+    const cid = await seedCustomerWithEngagement({
+      firmId: salesUser.firmId,
+      stage: 'LEAD',
+      salesOwnerUserId: salesUser.userId,
+      projectLeadUserId: projectLead.userId,
+      name: 'Cross-owner Lead',
+    });
+    const db = getDb();
+    const { ensureCustomerDetailColumns } = await import('../../src/db/customerDetail.js');
+    await ensureCustomerDetailColumns();
+    const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    await db.execute({
+      sql: `UPDATE Customer SET nextStepText = ?, nextStepDueAt = ? WHERE id = ?`,
+      args: ['Send pricing deck', yesterday, cid],
+    });
+    const r = await app.inject({
+      method: 'GET',
+      url: '/api/v1/inbox',
+      cookies: { token: projectLead.token },
+    });
+    const body = r.json() as {
+      forYou: Array<{ itemType: string }>;
+      watching: Array<{ itemType: string }>;
+    };
+    expect(body.forYou.some((i) => i.itemType === 'NEXT_STEP_OVERDUE')).toBe(true);
+    expect(body.watching.some((i) => i.itemType === 'NEXT_STEP_OVERDUE')).toBe(false);
+  });
+
   it('does NOT emit NEXT_STEP_OVERDUE when the due date is in the future', async () => {
     const u = await seedUser();
     const cid = await seedCustomerWithEngagement({
