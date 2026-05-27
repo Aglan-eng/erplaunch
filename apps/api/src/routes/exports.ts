@@ -24,6 +24,7 @@ import {
 } from '../services/exporters/templates/renewal/index.js';
 import { generateRevisedProposal } from '../services/exporters/templates/revised-proposal/index.js';
 import { generateCommercialComparison } from '../services/exporters/templates/commercial-comparison/index.js';
+import { generateProposalA4 } from '../services/exporters/templates/proposal-a4/index.js';
 import { getCustomer } from '../db/customer.js';
 import { renderSowPdf } from '../services/exporters/templates/sow/index.js';
 import { RenderQueueFullError } from '../services/exporters/puppeteerBrowser.js';
@@ -854,7 +855,8 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
       | 'renewal-quote'
       | 'renewal-proposal'
       | 'revised-proposal'
-      | 'commercial-comparison',
+      | 'commercial-comparison'
+      | 'proposal-a4',
     pdfTitle: string,
     render: (input: {
       customerId: string;
@@ -927,4 +929,5 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
   handle('renewal-proposal', 'Renewal Proposal', generateRenewalProposal);
   handle('revised-proposal', 'Revised Proposal', generateRevisedProposal);
   handle('commercial-comparison', 'Commercial Comparison', generateCommercialComparison);
+  handle('proposal-a4', 'Technical Proposal (A4)', generateProposalA4);
 }

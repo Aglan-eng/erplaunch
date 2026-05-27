@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>{{{cssText}}}</style>
+</head>
+<body>
+
+<!-- ────────── PAGE 1 — COVER ────────── -->
+<section class="pa-page pa-cover">
+  <div class="pa-cover__topbar">
+    <div class="col">{{firmName}}<br>{{partnerLabel}}</div>
+    <div class="col right">{{firmWebsite}}<br>{{firmEmail}}</div>
+  </div>
+  <div class="pa-cover__logos">
+    {{#if firmLogoUrl}}<img class="firm-logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{else}}<span class="firm-name-fallback">{{firmName}}</span>{{/if}}
+    {{#if partnerLogoUrl}}<img class="partner-logo" src="{{partnerLogoUrl}}" alt="{{partnerLabel}}" />{{/if}}
+  </div>
+  <div class="pa-cover__hero">
+    <div class="num">01</div>
+    <div class="label">Engagement Document</div>
+    <h1>Technical<br/>Proposal</h1>
+    <div class="accent"></div>
+  </div>
+  <div class="pa-cover__meta">
+    <div class="item"><div class="label">Prepared For</div><div class="value">{{customerName}}</div></div>
+    <div class="item"><div class="label">Engagement</div><div class="value">{{engagementName}}</div></div>
+    <div class="item"><div class="label">Date of Issue</div><div class="value">{{issuedOnLabel}}</div></div>
+  </div>
+  <div class="pa-cover__bottombar">
+    <span><span class="dot"></span>Confidential &middot; Prepared exclusively for {{customerName}}</span>
+    <span>{{firmWebsite}}</span>
+  </div>
+</section>
+
+<!-- ────────── PAGE 2 — LETTER OF INTRODUCTION ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">02</span><span class="label">Cover Letter</span></div>
+    <h1 class="pa-title">Letter of Introduction</h1>
+    <div class="pa-letter-card">
+      <div class="item"><div class="label">Date</div><div class="value">{{issuedOnLabel}}</div></div>
+      <div class="item"><div class="label">Addressed To</div><div class="value">{{customerName}}</div></div>
+      <div class="item"><div class="label">Subject</div><div class="value">{{letterSubject}}</div></div>
+      <div class="item"><div class="label">Prepared By</div><div class="value">{{firmName}}</div></div>
+    </div>
+    <div class="pa-letter-body">
+      <p>{{firmName}} is pleased to present this proposal to <strong>{{customerName}}</strong> for the implementation of {{engagementName}}. We thank you for the opportunity to engage with your team and we are committed to building a long-standing business relationship with your organization.</p>
+      <p>This proposal has been carefully scoped against the priorities and operational context shared by {{customerName}}&rsquo;s team during our discovery sessions. The pages that follow detail our understanding of the engagement, the activities {{firmName}} will deliver, the methodology we will follow, the resources required from both sides, and our commercial offer.</p>
+      <p>Our intent is to deliver a deployment that not only meets your current needs but is positioned to support future growth &mdash; a robust, cloud-native ERP backbone that gives management visibility into operations, standardizes processes across functions, and scales with your business.</p>
+      <p>We welcome any inquiries or clarifications on the contents of this document. Please do not hesitate to contact our team for any further assistance.</p>
+    </div>
+    <div class="pa-letter-sign">
+      <div>Sincerely,</div>
+      <div class="name">{{firmName}}</div>
+      <div class="title">{{partnerLabel}}</div>
+    </div>
+  </div>
+  <footer class="pa-footer">
+    <span>{{firmName}} &middot; {{partnerLabel}}</span>
+    <span>2</span>
+  </footer>
+</section>
+
+<!-- ────────── PAGE 3 — TABLE OF CONTENTS ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">03</span><span class="label">Navigation</span></div>
+    <h1 class="pa-title">Table of Contents</h1>
+    <div class="pa-toc">
+      {{#each tocRows}}
+      <div class="pa-toc-row">
+        <span class="num">{{num}}</span>
+        <span class="name">{{name}}</span>
+        <span class="page">{{page}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="pa-footer">
+    <span>{{firmName}} &middot; {{partnerLabel}}</span>
+    <span>3</span>
+  </footer>
+</section>
+
+<!-- ────────── PAGES 4–12 — STUBS ────────── -->
+{{#each stubPages}}
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if ../firmLogoUrl}}<img class="logo" src="{{../firmLogoUrl}}" alt="{{../firmName}}" />{{/if}}
+      <span class="firm-name">{{../firmName}}</span>
+    </div>
+    <div class="partner">{{../partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">{{num}}</span><span class="label">{{label}}</span></div>
+    <h1 class="pa-title">{{name}}</h1>
+    <div class="pa-placeholder">
+      <strong>Coming in Phase 79.C.2</strong>
+      This section will be fully designed in the next round.
+    </div>
+  </div>
+  <footer class="pa-footer">
+    <span>{{../firmName}} &middot; {{../partnerLabel}}</span>
+    <span>{{pageNum}}</span>
+  </footer>
+</section>
+{{/each}}
+
+<!-- ────────── PAGE 13 — ACCEPTANCE & SIGN-OFF ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">10</span><span class="label">Section Ten</span></div>
+    <h1 class="pa-title">Acceptance &amp; Sign-Off</h1>
+    <p class="pa-accept-intro">By signing below, both parties acknowledge acceptance of the scope, methodology, terms, and commercial offer set out in this proposal, and confirm their commitment to the joint-ownership model described herein.</p>
+    <div class="pa-accept-card">
+      <div class="heading-label">Signatories</div>
+      <h3>Authorized Acceptance</h3>
+      <div class="pa-accept-grid">
+        <div class="pa-accept-signblock">
+          <div class="for">For {{firmName}}</div>
+          <div class="sig-line"></div>
+          <div class="firm-name">{{firmName}}</div>
+          <div class="role">{{partnerLabel}}</div>
+          <div class="field"><span class="label">Name:</span> <span class="ph">{Provider Signatory Name}</span></div>
+          <div class="field"><span class="label">Title:</span> <span class="ph">{Provider Signatory Title}</span></div>
+          <div class="field"><span class="label">Date:</span> <span class="ph">{Signature Date}</span></div>
+        </div>
+        <div class="pa-accept-signblock">
+          <div class="for">For Client</div>
+          <div class="sig-line"></div>
+          <div class="firm-name">{{customerName}}</div>
+          <div class="role">Authorized Signatory</div>
+          <div class="field"><span class="label">Name:</span> <span class="ph">{Client Signatory Name}</span></div>
+          <div class="field"><span class="label">Title:</span> <span class="ph">{Client Signatory Title}</span></div>
+          <div class="field"><span class="label">Date:</span> <span class="ph">{Signature Date}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pa-accept-dark">
+      <div class="heading-label">Confidentiality</div>
+      <h3>Document Notice</h3>
+      <p>This proposal is confidential and prepared exclusively for <strong style="color:var(--xl-teal)">{{customerName}}</strong>. The contents &mdash; including pricing, methodology, and scope &mdash; may not be disclosed to third parties without prior written consent from {{firmName}}.</p>
+    </div>
+  </div>
+  <footer class="pa-footer">
+    <span>{{firmName}} &middot; {{partnerLabel}}</span>
+    <span>13</span>
+  </footer>
+</section>
+
+<!-- ────────── PAGE 14 — THANK YOU ────────── -->
+<section class="pa-page pa-thanks">
+  <div class="pa-thanks__inner">
+    <div class="pa-thanks__eyebrow">Presented for {{customerName}}</div>
+    <h1>Thank<br/>You.</h1>
+    <div class="accent"></div>
+    <p class="pa-thanks__copy">We look forward to partnering with <strong>{{customerName}}</strong> on this engagement and to building a long-standing relationship beyond it.</p>
+  </div>
+  <div class="pa-thanks__logos">
+    {{#if firmLogoUrl}}<img class="firm-logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{else}}<span class="firm-name-fallback">{{firmName}}</span>{{/if}}
+    {{#if partnerLogoUrl}}<img class="partner-logo" src="{{partnerLogoUrl}}" alt="{{partnerLabel}}" />{{/if}}
+  </div>
+  <div class="pa-thanks__footer">
+    <div class="item"><div class="label">Web</div><div class="value">{{firmWebsite}}</div></div>
+    <div class="item"><div class="label">Email</div><div class="value">{{firmEmail}}</div></div>
+    <div class="item"><div class="label">Engagement</div><div class="value">{{partnerLabel}}</div></div>
+  </div>
+  <div class="pa-thanks__bottombar">
+    <span>{{firmName}} &middot; {{partnerLabel}}</span>
+    <span>Confidential</span>
+  </div>
+</section>
+
+</body>
+</html>

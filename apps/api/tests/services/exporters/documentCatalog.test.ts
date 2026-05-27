@@ -35,7 +35,7 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('twenty-eight generators are wired up: previous twenty-six plus the two Phase 78.2 negotiation docs', () => {
+  it('twenty-nine generators are wired up: previous twenty-eight plus the Phase 79.C.1 proposal-a4', () => {
     const available = DOCUMENT_CATALOG.filter((d) => d.status === 'available').map((d) => d.id);
     expect(available.sort()).toEqual(
       [
@@ -55,6 +55,7 @@ describe('DOCUMENT_CATALOG', () => {
         'kickoff-deck',
         'monthly-service-report',
         'proposal',
+        'proposal-a4',
         'qualified-capability-statement',
         'qualified-discovery-call-summary',
         'renewal-proposal',
@@ -138,11 +139,16 @@ describe('DOCUMENT_CATALOG', () => {
     }
   });
 
-  it('PROPOSAL has the available proposal generator', () => {
+  it('PROPOSAL has both the slide-deck proposal and the A4 proposal — both available', () => {
     const docs = documentsForStage('PROPOSAL');
-    expect(docs).toHaveLength(1);
-    expect(docs[0].id).toBe('proposal');
-    expect(docs[0].status).toBe('available');
+    expect(docs).toHaveLength(2);
+    const ids = docs.map((d) => d.id);
+    expect(ids).toContain('proposal');
+    expect(ids).toContain('proposal-a4');
+    for (const doc of docs) {
+      expect(doc.status, `${doc.id} should be available`).toBe('available');
+      expect(doc.exportRoute, `${doc.id} should have exportRoute`).toBeTruthy();
+    }
   });
 
   it('WON has both the SOW and the kickoff deck — both wired up', () => {

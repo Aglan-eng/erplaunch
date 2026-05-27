@@ -93,6 +93,16 @@ export const DOCUMENT_CATALOG: ReadonlyArray<DocumentDefinition> = [
     exportRoute: 'proposal',
   },
   {
+    id: 'proposal-a4',
+    name: 'Technical Proposal (A4)',
+    description:
+      'Full 14-page A4 proposal — branded cover, letter, scope, methodology, commercial, sign-off.',
+    stage: 'PROPOSAL',
+    category: 'sales',
+    status: 'available',
+    exportRoute: 'proposal-a4',
+  },
+  {
     id: 'revised-proposal',
     name: 'Revised Proposal',
     description: 'Updated proposal reflecting negotiation feedback.',
