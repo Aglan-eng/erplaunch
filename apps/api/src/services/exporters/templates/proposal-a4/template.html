@@ -97,30 +97,310 @@
   </footer>
 </section>
 
-<!-- ────────── PAGES 4–12 — STUBS ────────── -->
-{{#each stubPages}}
+<!-- ────────── PAGE 4 — EXECUTIVE SUMMARY ────────── -->
 <section class="pa-page">
   <header class="pa-header">
     <div class="brand">
-      {{#if ../firmLogoUrl}}<img class="logo" src="{{../firmLogoUrl}}" alt="{{../firmName}}" />{{/if}}
-      <span class="firm-name">{{../firmName}}</span>
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
     </div>
-    <div class="partner">{{../partnerLabel}}</div>
+    <div class="partner">{{partnerLabel}}</div>
   </header>
   <div class="pa-body">
-    <div class="pa-section-id"><span class="num">{{num}}</span><span class="label">{{label}}</span></div>
-    <h1 class="pa-title">{{name}}</h1>
-    <div class="pa-placeholder">
-      <strong>Coming in Phase 79.C.2</strong>
-      This section will be fully designed in the next round.
+    <div class="pa-section-id"><span class="num">01</span><span class="label">Section One</span></div>
+    <h1 class="pa-title">Executive Summary</h1>
+    <p>{{firmName}} is delighted to submit this proposal to carry out the implementation of {{engagementName}} for <strong style="color:var(--xl-teal)">{{customerName}}</strong>. The information shared by {{customerName}}&rsquo;s team during discovery has been used to develop our estimated effort and tailored approach for this engagement. Accordingly, {{firmName}} has agreed to assume ownership of the {{engagementName}} implementation scoped to {{customerName}}&rsquo;s current activities, providing a foundation for future expansion.</p>
+
+    <div class="pa-stat-bar">
+      <div class="stat"><div class="value">{{exec.totalDays}}</div><div class="label">Days Total Effort</div></div>
+      <div class="stat"><div class="value">{{exec.phases}}</div><div class="label">Project Phases</div></div>
+      <div class="stat"><div class="value">{{exec.modules}}</div><div class="label">Modules Activated</div></div>
+      <div class="stat"><div class="value">{{exec.hypercare}}</div><div class="label">Month Hypercare</div></div>
+    </div>
+
+    <h3 class="pa-section-h2">Why {{firmName}}</h3>
+    <div class="pa-why-grid">
+      {{#each whyCards}}
+      <div class="pa-why-card"><div class="num">{{num}}</div><h3>{{title}}</h3><p>{{body}}</p></div>
+      {{/each}}
     </div>
   </div>
-  <footer class="pa-footer">
-    <span>{{../firmName}} &middot; {{../partnerLabel}}</span>
-    <span>{{pageNum}}</span>
-  </footer>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>4</span></footer>
 </section>
-{{/each}}
+
+<!-- ────────── PAGE 5 — SCOPE OF WORK ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">02</span><span class="label">Section Two</span></div>
+    <h1 class="pa-title">Scope of Work</h1>
+
+    <h3 class="pa-section-h2">Engagement Overview</h3>
+    <p><strong>{{customerName}}</strong> is moving to enhance and optimize its operations and production processes to ensure full traceability and consistency across all functions. The strategic intent is to move away from manual and fragmented practices, maintain the highest quality standards, and improve efficiency across core operational domains.</p>
+    <p>This engagement requires improved visibility into performance metrics, production data, and supply-chain operations to support informed decision-making and sustainable growth. It enables the organization to manage its operations more effectively, strengthen accountability across departments, and deliver premium products and services to its target markets.</p>
+
+    <h3 class="pa-section-h2">Modules in Scope</h3>
+    <p>The scope of work covers the enhancement and activation of the following functional modules:</p>
+    <div class="pa-module-grid">
+      {{#each modulesInScope}}
+      <div class="pa-module-card"><div class="label">{{num}} &middot; {{group}}</div><h3>{{name}}</h3><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>5</span></footer>
+</section>
+
+<!-- ────────── PAGE 6 — IN-SCOPE & OUT-OF-SCOPE ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">03</span><span class="label">Section Three</span></div>
+    <h1 class="pa-title">In-Scope &amp; Out-of-Scope</h1>
+    <p>The table below itemizes the scope per {{engagementName}} functional area, in line with the {{engagementName}} Bill of Materials. Items listed as <strong>Included</strong> will be delivered by {{firmName}} as part of the current engagement. Items listed as <strong>Out-of-Scope</strong> require additional analysis and a separate proposal.</p>
+
+    <div class="pa-scope-grid">
+      <div class="pa-scope-card in">
+        <span class="tag">Included Scope</span>
+        <div class="sub">Delivered by {{firmName}} at no additional cost</div>
+        {{#each scopeIn}}
+        <h4>{{group}}</h4>
+        <ul>{{#each items}}<li>{{this}}</li>{{/each}}</ul>
+        {{/each}}
+      </div>
+      <div class="pa-scope-card out">
+        <span class="tag">Out-of-Scope</span>
+        <div class="sub">Subject to additional cost &amp; separate proposal</div>
+        {{#each scopeOut}}
+        <h4>{{group}}</h4>
+        <ul>{{#each items}}<li>{{this}}</li>{{/each}}</ul>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>6</span></footer>
+</section>
+
+<!-- ────────── PAGE 7 — PROJECT PLAN & DURATION ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">04</span><span class="label">Section Four</span></div>
+    <h1 class="pa-title">Project Plan &amp; Duration</h1>
+    <p>The enhancement project will be executed over <strong style="color:var(--xl-teal)">{{plan.totalDays}} working days</strong> &mdash; approximately <strong style="color:var(--xl-teal)">{{plan.durationMonths}} months</strong> &mdash; as detailed in the attached Project Plan File.</p>
+
+    <h3 class="pa-section-h2">Phased Delivery Approach</h3>
+    <div class="pa-phase-strip">
+      {{#each deliveryPhases}}
+      <div class="pa-phase-card"><div class="num">{{num}}</div><h4>{{name}}</h4><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+
+    <div class="pa-timeline-callout">
+      <div class="label">Project Duration</div>
+      <h3>Estimated Timeline</h3>
+      <p>The estimated duration for this enhancement project is <strong>{{plan.totalDays}} working days</strong> (approximately <strong>{{plan.durationMonths}} months</strong>), excluding official holidays. The duration may vary depending on timely access to <strong>{{customerName}}&rsquo;s</strong> resources, data availability, and decision-making during key project milestones.</p>
+    </div>
+
+    <h3 class="pa-section-h2">Project Team Philosophy</h3>
+    <p>Our experience consistently shows that engagements succeed when <strong>{{firmName}}</strong> and <strong style="color:var(--xl-teal)">{{customerName}}</strong> share responsibility for delivery. This Statement of Work has been prepared on the assumption of joint ownership &mdash; pricing and timeline both reflect this assumption. In the event that <strong>{{customerName}}</strong> is unable to fulfill any of its project obligations, a Change Order will be issued in line with the Change Management process described later in this document.</p>
+    <p>The primary contact from {{firmName}} for the duration of the project will be the assigned Project Manager.</p>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>7</span></footer>
+</section>
+
+<!-- ────────── PAGE 8 — PROJECT TEAM & RESOURCES ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">05</span><span class="label">Section Five</span></div>
+    <h1 class="pa-title">Project Team &amp; Resources</h1>
+
+    <h3 class="pa-section-h2">{{firmName}} Resources</h3>
+    <p>{{firmName}} will work alongside <strong style="color:var(--xl-teal)">{{customerName}}&rsquo;s</strong> team to deliver this implementation. {{firmName}} resources are not dedicated to a single engagement and are shared across the practice.</p>
+    {{#each firmTeamRoles}}
+    <div class="pa-team-row">
+      <div class="pa-team-role"><div class="name">{{name}}</div><div class="org">{{org}}</div></div>
+      <div class="pa-team-desc">{{body}}</div>
+    </div>
+    {{/each}}
+
+    <h3 class="pa-section-h2" style="margin-top:6mm;"><span style="color:var(--xl-teal)">{{customerName}}</span> Resources</h3>
+    <p><strong>{{customerName}}</strong> is responsible for providing and ensuring the committed participation of all required resources during this engagement. The roles below describe responsibilities, not individuals &mdash; depending on organization size, a single individual may take ownership of multiple roles.</p>
+    <div class="pa-client-grid">
+      {{#each clientTeamRoles}}
+      <div class="pa-client-card"><h4>{{title}}</h4><div class="who">{{customerLabel}}</div><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>8</span></footer>
+</section>
+
+<!-- ────────── PAGE 9 — IMPLEMENTATION METHODOLOGY ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">06</span><span class="label">Section Six</span></div>
+    <h1 class="pa-title">Implementation Methodology</h1>
+    <p>{{firmName}}&rsquo;s delivery framework is structured around six well-defined phases. Each phase has formal deliverables and a sign-off gate that must be cleared before progressing.</p>
+    {{#each methodPhases}}
+    <div class="pa-method-card">
+      <div class="left"><div class="ph">Phase</div><div class="num">{{num}}</div></div>
+      <div class="right">
+        <h4>{{name}} &middot; {{subtitle}}</h4>
+        <p>{{body}}</p>
+        {{#if deliverable}}<div class="deliv"><strong>{{deliverableLabel}}:</strong> {{deliverable}}</div>{{/if}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>9</span></footer>
+</section>
+
+<!-- ────────── PAGE 10 — BOUNDARIES & ASSUMPTIONS ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">07</span><span class="label">Section Seven</span></div>
+    <h1 class="pa-title">Boundaries &amp; Assumptions</h1>
+
+    <h3 class="pa-section-h2">Out of Scope</h3>
+    <p>The following items are not included in this engagement and would require a separate scope &amp; commercial agreement:</p>
+    <div class="pa-bound-grid">
+      <ul>{{#each outOfScope.left}}<li>{{this}}</li>{{/each}}</ul>
+      <ul>{{#each outOfScope.right}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+
+    <h3 class="pa-section-h2">Project Assumptions</h3>
+    <div class="pa-assumptions">
+      <ul>{{#each projectAssumptions}}<li>{{{this}}}</li>{{/each}}</ul>
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>10</span></footer>
+</section>
+
+<!-- ────────── PAGE 11 — ESCALATION & CHANGE MANAGEMENT ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">08</span><span class="label">Section Eight</span></div>
+    <h1 class="pa-title">Escalation &amp; Change Management</h1>
+
+    <h3 class="pa-section-h2">Escalation Process</h3>
+    <p>The escalation process within the engagement comprises four sequential steps:</p>
+    <div class="pa-escalation-grid">
+      {{#each escalationSteps}}
+      <div class="pa-escalation-card"><div class="num">{{num}}</div><h4>{{title}}</h4><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+
+    <h3 class="pa-section-h2">Change Management</h3>
+    <p>The Change Control Procedure is to be adopted by {{firmName}} and <strong style="color:var(--xl-teal)">{{customerName}}</strong> when either party wishes to make a change to the project scope. The formal request is referred to as a <strong>Change Request</strong>. Either party may initiate a Change Request &mdash; the procedure applies to changes in services, software, documentation, or customization, but does not apply as a mechanism to amend the broader agreement or general terms.</p>
+    <p>The party receiving a Change Request has the right to accept or reject it. The party issuing the request has the right to refuse or accept counter-proposals. Neither party is obligated to commence work on a change until that change has been agreed in line with the procedure described below.</p>
+
+    <h4 class="pa-section-h2" style="font-size:11pt;">Change Control Procedure</h4>
+    <div class="pa-change">
+      <ul>{{#each changeControl}}<li>{{{this}}}</li>{{/each}}</ul>
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>11</span></footer>
+</section>
+
+<!-- ────────── PAGE 12 — COMMERCIAL SECTION ────────── -->
+<section class="pa-page">
+  <header class="pa-header">
+    <div class="brand">
+      {{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firmName}}" />{{/if}}
+      <span class="firm-name">{{firmName}}</span>
+    </div>
+    <div class="partner">{{partnerLabel}}</div>
+  </header>
+  <div class="pa-body">
+    <div class="pa-section-id"><span class="num">09</span><span class="label">Section Nine</span></div>
+    <h1 class="pa-title">Commercial Section</h1>
+
+    <h3 class="pa-section-h2">Project Professional Services</h3>
+    <table class="pa-commercial-table">
+      <thead><tr><th>Item</th><th>Description</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        {{#each commercialLines}}
+        <tr><td class="label">{{label}}</td><td>{{description}}</td><td class="num">{{totalLabel}}</td></tr>
+        {{/each}}
+      </tbody>
+      <tfoot><tr><td colspan="2" style="text-align:right;">Grand total</td><td class="num">{{grandTotalLabel}}</td></tr></tfoot>
+    </table>
+
+    <h3 class="pa-section-h2">Payment Terms</h3>
+    <div class="pa-payment-grid">
+      <div class="pa-milestone-card">
+        <div class="header">Milestone-Based Payment Schedule</div>
+        {{#each paymentSchedule}}
+        <div class="row"><div class="pct">{{pct}}</div><div class="desc">{{when}}</div></div>
+        {{/each}}
+      </div>
+      <div class="pa-terms-card">
+        <div class="header">Terms &amp; Conditions</div>
+        <div class="body">
+          <ul>{{#each termsConditions}}<li>{{{this}}}</li>{{/each}}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-validity">
+      <span class="label">Proposal Validity:</span>
+      Two weeks from the date of issue &mdash; <span class="ph">{{validUntilLabel}}</span>
+    </div>
+
+    <h3 class="pa-section-h2">What&rsquo;s Included in This Fee</h3>
+    <div class="pa-included-grid">
+      {{#each includedCards}}
+      <div class="pa-included-card"><h4>{{title}}</h4><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="pa-footer"><span>{{firmName}} &middot; {{partnerLabel}}</span><span>12</span></footer>
+</section>
 
 <!-- ────────── PAGE 13 — ACCEPTANCE & SIGN-OFF ────────── -->
 <section class="pa-page">

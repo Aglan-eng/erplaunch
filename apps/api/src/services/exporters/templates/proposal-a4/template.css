@@ -283,3 +283,273 @@ html, body {
   text-align: center; color: var(--xl-muted); font-size: 10.5pt;
 }
 .pa-placeholder strong { color: var(--xl-navy); display: block; margin-bottom: 2mm; font-size: 12pt; }
+
+/* ── Page 4 — Executive Summary stat bar + Why-Firm cards ───────── */
+.pa-stat-bar {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 6mm 8mm; margin: 4mm 0 6mm;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm;
+}
+.pa-stat-bar .stat { text-align: left; }
+.pa-stat-bar .stat .value {
+  font-size: 28pt; font-weight: 800; line-height: 1;
+  color: var(--xl-teal); margin-bottom: 4px;
+}
+.pa-stat-bar .stat .label {
+  font-size: 8pt; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--xl-white); opacity: 0.85;
+}
+.pa-why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm;
+  margin-top: 4mm;
+}
+.pa-why-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-white); border: 1px solid var(--xl-border);
+  border-top-color: var(--xl-teal); border-top-width: 3px;
+  padding: 5mm;
+}
+.pa-why-card .num {
+  font-size: 9pt; font-weight: 700; color: var(--xl-teal);
+  letter-spacing: 0.06em; margin-bottom: 2mm;
+}
+.pa-why-card h3 {
+  font-size: 12pt; font-weight: 700; color: var(--xl-navy); margin: 0 0 2mm;
+}
+.pa-why-card p { font-size: 9.5pt; margin: 0; color: var(--xl-slate); }
+
+/* ── Page 5 — Scope of Work module cards ────────────────────────── */
+.pa-section-h2 {
+  font-size: 13pt; font-weight: 700; color: var(--xl-navy);
+  margin: 4mm 0 3mm;
+}
+.pa-module-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4mm;
+  margin-bottom: 4mm;
+}
+.pa-module-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-white); border: 1px solid var(--xl-border);
+  padding: 5mm;
+}
+.pa-module-card .label {
+  font-size: 8pt; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--xl-teal); margin-bottom: 2mm;
+}
+.pa-module-card h3 {
+  font-size: 12pt; font-weight: 700; color: var(--xl-navy); margin: 0 0 2mm;
+}
+.pa-module-card p { font-size: 9.5pt; margin: 0; color: var(--xl-slate); }
+
+/* ── Page 6 — In/Out scope columns ──────────────────────────────── */
+.pa-scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 5mm; }
+.pa-scope-card { padding: 5mm; border: 1px solid var(--xl-border); }
+.pa-scope-card.in {  border-top: 3px solid var(--xl-teal);  background: #ECFDF5; }
+.pa-scope-card.out { border-top: 3px solid var(--xl-orange); background: #FFF7ED; }
+.pa-scope-card .tag {
+  display: inline-block; padding: 2px 10px; border-radius: 4px;
+  font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--xl-white); margin-bottom: 2mm;
+}
+.pa-scope-card.in  .tag { background: var(--xl-teal); }
+.pa-scope-card.out .tag { background: var(--xl-orange); }
+.pa-scope-card .sub { font-size: 9pt; color: var(--xl-slate); margin-bottom: 3mm; }
+.pa-scope-card h4 { font-size: 10pt; font-weight: 700; color: var(--xl-navy); margin: 3mm 0 1mm; }
+.pa-scope-card ul { margin: 0 0 0 4mm; padding: 0; font-size: 9.5pt; }
+.pa-scope-card li { margin-bottom: 1mm; }
+.pa-scope-card.in  li::marker { color: var(--xl-teal); }
+.pa-scope-card.out li::marker { color: var(--xl-orange); }
+
+/* ── Page 7 — Project Plan phase strip + timeline callout ───────── */
+.pa-phase-strip {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm;
+  margin: 4mm 0 5mm;
+}
+.pa-phase-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-white); border: 1px solid var(--xl-border);
+  padding: 4mm; text-align: left;
+}
+.pa-phase-card .num {
+  font-size: 11pt; font-weight: 700; color: var(--xl-teal); margin-bottom: 1mm;
+}
+.pa-phase-card h4 { font-size: 10pt; font-weight: 700; color: var(--xl-navy); margin: 0 0 2mm; }
+.pa-phase-card p { font-size: 8pt; margin: 0; color: var(--xl-slate); line-height: 1.4; }
+
+.pa-timeline-callout {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 5mm 6mm; margin: 4mm 0 5mm;
+}
+.pa-timeline-callout .label {
+  font-size: 8pt; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--xl-teal); margin-bottom: 1mm;
+}
+.pa-timeline-callout h3 { font-size: 14pt; font-weight: 700; margin: 0 0 3mm; }
+.pa-timeline-callout p { margin: 0; font-size: 10pt; line-height: 1.55; }
+.pa-timeline-callout strong { color: var(--xl-teal); font-weight: 600; }
+
+/* ── Page 8 — Team resources tables ─────────────────────────────── */
+.pa-team-row {
+  display: grid; grid-template-columns: 80mm 1fr; gap: 4mm;
+  margin-bottom: 3mm;
+}
+.pa-team-role {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 4mm 5mm;
+}
+.pa-team-role .name { font-size: 12pt; font-weight: 700; margin-bottom: 1mm; }
+.pa-team-role .org  { font-size: 8pt; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--xl-teal); }
+.pa-team-desc { padding: 4mm 5mm; font-size: 9.5pt; color: var(--xl-navy); }
+
+.pa-client-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4mm;
+  margin-top: 4mm;
+}
+.pa-client-card {
+  background: var(--xl-navy); color: var(--xl-white);
+  border-top: 3px solid var(--xl-teal);
+  padding: 5mm; min-height: 38mm;
+}
+.pa-client-card h4 { font-size: 12pt; font-weight: 700; margin: 0 0 1mm; }
+.pa-client-card .who {
+  font-size: 8pt; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--xl-teal); margin-bottom: 3mm;
+}
+.pa-client-card p { font-size: 9pt; color: var(--xl-white); opacity: 0.85; margin: 0; line-height: 1.5; }
+
+/* ── Page 9 — Methodology 6-phase cards ─────────────────────────── */
+.pa-method-card {
+  display: grid; grid-template-columns: 22mm 1fr;
+  border: 1px solid var(--xl-border); margin-bottom: 3mm;
+}
+.pa-method-card .left {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 5mm; text-align: center;
+}
+.pa-method-card .left .ph { font-size: 8pt; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--xl-teal); margin-bottom: 1mm; }
+.pa-method-card .left .num { font-size: 22pt; font-weight: 800; color: var(--xl-teal); }
+.pa-method-card .right { padding: 5mm; }
+.pa-method-card .right h4 { font-size: 12pt; font-weight: 700; margin: 0 0 2mm; color: var(--xl-navy); }
+.pa-method-card .right p { font-size: 9.5pt; margin: 0 0 2mm; color: var(--xl-navy); line-height: 1.5; }
+.pa-method-card .right .deliv {
+  font-size: 9pt; color: var(--xl-slate); margin-top: 2mm;
+}
+.pa-method-card .right .deliv strong { color: var(--xl-teal); font-weight: 700; }
+
+/* ── Page 10 — Boundaries + Assumptions ─────────────────────────── */
+.pa-bound-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;
+  margin: 3mm 0 5mm;
+}
+.pa-bound-grid ul { margin: 0; padding-left: 4mm; font-size: 9.5pt; }
+.pa-bound-grid li { margin-bottom: 1.5mm; line-height: 1.45; }
+.pa-bound-grid li::marker { color: var(--xl-teal); }
+
+.pa-assumptions {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 5mm 6mm; margin-top: 3mm;
+}
+.pa-assumptions ul { margin: 0; padding-left: 4mm; font-size: 9.5pt; }
+.pa-assumptions li { margin-bottom: 2mm; line-height: 1.5; }
+.pa-assumptions li::marker { color: var(--xl-teal); }
+
+/* ── Page 11 — Escalation process + Change Management ───────────── */
+.pa-escalation-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4mm;
+  margin: 3mm 0 6mm;
+}
+.pa-escalation-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-bg-soft); padding: 4mm 5mm;
+}
+.pa-escalation-card .num {
+  font-size: 9pt; font-weight: 700; color: var(--xl-teal); margin-bottom: 1mm;
+}
+.pa-escalation-card h4 { font-size: 11pt; font-weight: 700; color: var(--xl-navy); margin: 0 0 2mm; }
+.pa-escalation-card p { font-size: 9pt; color: var(--xl-slate); margin: 0; line-height: 1.5; }
+
+.pa-change ul { margin: 2mm 0 0 4mm; padding: 0; font-size: 9.5pt; }
+.pa-change li { margin-bottom: 1.5mm; line-height: 1.5; }
+.pa-change li::marker { color: var(--xl-teal); }
+
+/* ── Page 12 — Commercial Section ──────────────────────────────── */
+.pa-commercial-table {
+  width: 100%; border-collapse: collapse; margin: 3mm 0 5mm;
+}
+.pa-commercial-table thead th {
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 8px 10px; text-align: left;
+  font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+}
+.pa-commercial-table thead th.num { text-align: right; }
+.pa-commercial-table tbody td {
+  padding: 8px 10px; vertical-align: top; font-size: 9.5pt;
+  border-bottom: 1px solid var(--xl-border);
+}
+.pa-commercial-table tbody td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--xl-teal); }
+.pa-commercial-table tbody td.label { font-weight: 700; color: var(--xl-navy); }
+.pa-commercial-table tfoot td {
+  padding: 9px 10px; font-weight: 700;
+  border-top: 2px solid var(--xl-navy);
+}
+.pa-commercial-table tfoot td.num { text-align: right; color: var(--xl-teal); font-variant-numeric: tabular-nums; font-size: 11pt; }
+
+.pa-payment-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4mm;
+  margin: 3mm 0 5mm;
+}
+.pa-milestone-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-white); border: 1px solid var(--xl-border);
+  padding: 0;
+}
+.pa-milestone-card .header {
+  background: var(--xl-navy); color: var(--xl-white); padding: 3mm 4mm;
+  font-size: 10pt; font-weight: 700;
+}
+.pa-milestone-card .row {
+  display: grid; grid-template-columns: 22mm 1fr;
+  align-items: center; padding: 3mm 4mm;
+  border-bottom: 1px solid var(--xl-border);
+}
+.pa-milestone-card .row:last-child { border-bottom: none; }
+.pa-milestone-card .row .pct { font-size: 18pt; font-weight: 700; color: var(--xl-teal); }
+.pa-milestone-card .row .desc { font-size: 9pt; color: var(--xl-navy); }
+
+.pa-terms-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-navy); color: var(--xl-white);
+  padding: 0;
+}
+.pa-terms-card .header {
+  padding: 3mm 4mm;
+  font-size: 10pt; font-weight: 700;
+}
+.pa-terms-card .body { padding: 0 4mm 3mm; }
+.pa-terms-card ul { margin: 0; padding-left: 4mm; font-size: 9pt; }
+.pa-terms-card li { margin-bottom: 1.5mm; line-height: 1.45; }
+.pa-terms-card li::marker { color: var(--xl-teal); }
+.pa-terms-card strong { color: var(--xl-teal); font-weight: 600; }
+
+.pa-validity {
+  background: #ECFDF5; border: 1px solid #BBF7D0;
+  padding: 3mm 5mm; margin: 0 0 5mm;
+  font-size: 9.5pt;
+}
+.pa-validity .label {
+  font-weight: 700; color: var(--xl-teal); margin-right: 6px;
+}
+.pa-validity .ph { color: var(--xl-teal); font-weight: 700; }
+
+.pa-included-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm;
+}
+.pa-included-card {
+  border-top: 3px solid var(--xl-teal);
+  background: var(--xl-white); border: 1px solid var(--xl-border);
+  padding: 4mm;
+}
+.pa-included-card h4 { font-size: 11pt; font-weight: 700; color: var(--xl-navy); margin: 0 0 2mm; }
+.pa-included-card p { font-size: 9pt; color: var(--xl-slate); margin: 0; line-height: 1.5; }
