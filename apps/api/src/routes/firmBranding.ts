@@ -132,4 +132,85 @@ export async function firmBrandingRoutes(fastify: FastifyInstance) {
       return reply.code(201).send({ data: branding });
     },
   );
+
+  /**
+   * Phase 80.1 — POST /firm/branding/company-profile — upload the firm's
+   * static Company Profile PDF. Single canonical file per firm; re-uploads
+   * overwrite. Customer-facing /exports/company-profile streams this file
+   * with the customer's name in the download filename.
+   */
+  const CP_MAX_BYTES = 20 * 1024 * 1024; // 20 MB
+  const CP_ALLOWED_MIMES = new Set<string>(['application/pdf']);
+
+  fastify.post(
+    '/firm/branding/company-profile',
+    { preHandler: authenticate },
+    async (request, reply) => {
+      const file = await request.file();
+      if (!file) {
+        return reply
+          .code(400)
+          .send({ error: { code: 'NO_FILE', message: 'No file uploaded.' } });
+      }
+      if (!CP_ALLOWED_MIMES.has(file.mimetype)) {
+        return reply.code(400).send({
+          error: { code: 'UNSUPPORTED_MIME', message: 'Company Profile must be a PDF.' },
+        });
+      }
+      const chunks: Buffer[] = [];
+      let total = 0;
+      for await (const chunk of file.file) {
+        total += chunk.length;
+        if (total > CP_MAX_BYTES) {
+          return reply.code(413).send({
+            error: {
+              code: 'FILE_TOO_LARGE',
+              message: 'Company Profile must be under 20 MB.',
+            },
+          });
+        }
+        chunks.push(chunk);
+      }
+      const buffer = Buffer.concat(chunks);
+      const { firmId } = request.jwtUser;
+      const firmDir = path.join(__dirname, '..', '..', 'uploads', 'firm-assets', firmId);
+      await fs.mkdir(firmDir, { recursive: true });
+      const stored = path.join(firmDir, 'company-profile.pdf');
+      await fs.writeFile(stored, buffer);
+      const origin =
+        process.env.API_PUBLIC_URL?.replace(/\/$/, '') ??
+        `${request.protocol}://${request.hostname}`;
+      const publicUrl = `${origin}/uploads/firm-assets/${firmId}/company-profile.pdf`;
+      const branding = await db.updateFirmBranding(firmId, {
+        companyProfilePdfUrl: publicUrl,
+      });
+      return reply.code(201).send({ data: branding });
+    },
+  );
+
+  fastify.delete(
+    '/firm/branding/company-profile',
+    { preHandler: authenticate },
+    async (request, reply) => {
+      const { firmId } = request.jwtUser;
+      const filePath = path.join(
+        __dirname,
+        '..',
+        '..',
+        'uploads',
+        'firm-assets',
+        firmId,
+        'company-profile.pdf',
+      );
+      try {
+        await fs.unlink(filePath);
+      } catch {
+        /* ignore if not present */
+      }
+      const branding = await db.updateFirmBranding(firmId, {
+        companyProfilePdfUrl: null,
+      });
+      return reply.send({ data: branding });
+    },
+  );
 }

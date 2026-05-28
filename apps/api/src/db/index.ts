@@ -173,6 +173,8 @@ async function createTables(db: Client) {
   try { await db.execute(`ALTER TABLE Firm ADD COLUMN primaryColor TEXT`); } catch { /* swallow — idempotent migration / parse fallback */ }
   try { await db.execute(`ALTER TABLE Firm ADD COLUMN secondaryColor TEXT`); } catch { /* swallow — idempotent migration / parse fallback */ }
   try { await db.execute(`ALTER TABLE Firm ADD COLUMN supportEmail TEXT`); } catch { /* swallow — idempotent migration / parse fallback */ }
+  // Phase 80.1 — uploaded Company Profile PDF (firm-wide, customer-agnostic).
+  try { await db.execute(`ALTER TABLE Firm ADD COLUMN companyProfilePdfUrl TEXT`); } catch { /* idempotent */ }
 
   // Phase 46.8.6 — sales templates + pricing defaults. All columns
   // are TEXT (markdown / JSON blobs) and optional; the proposal

@@ -163,6 +163,7 @@ interface FirmBranding {
   primaryColor: string;
   secondaryColor: string;
   supportEmail: string | null;
+  companyProfilePdfUrl: string | null;
 }
 
 function FirmTab() {
@@ -320,6 +321,13 @@ function FirmTab() {
           </form>
         </div>
 
+        <CompanyProfileCard
+          companyProfilePdfUrl={branding?.companyProfilePdfUrl ?? null}
+          onChange={(url) =>
+            setBranding((b) => (b ? { ...b, companyProfilePdfUrl: url } : b))
+          }
+        />
+
         <SubSettingsLink
           to="/settings/sales-templates"
           title="Sales Templates"
@@ -353,6 +361,137 @@ function FirmTab() {
           />
         </div>
       </aside>
+    </div>
+  );
+}
+
+// ─── Phase 80.1 — firm Company Profile PDF upload ─────────────────────────
+
+interface CompanyProfileCardProps {
+  companyProfilePdfUrl: string | null;
+  onChange: (next: string | null) => void;
+}
+
+function CompanyProfileCard({ companyProfilePdfUrl, onChange }: CompanyProfileCardProps) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+
+  async function handleUpload(file: File): Promise<void> {
+    if (file.type !== 'application/pdf') {
+      setError('Company Profile must be a PDF.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const { data } = await api.post('/firm/branding/company-profile', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      onChange(data.data.companyProfilePdfUrl ?? null);
+    } catch (err) {
+      const status = (err as { response?: { status?: number } }).response?.status;
+      if (status === 413) setError('Company Profile must be under 20 MB.');
+      else if (status === 400) setError('Only PDF files are accepted.');
+      else setError('Upload failed. Try again.');
+    } finally {
+      setBusy(false);
+      if (inputRef.current) inputRef.current.value = '';
+    }
+  }
+
+  async function handleRemove(): Promise<void> {
+    setBusy(true);
+    setError(null);
+    try {
+      await api.delete('/firm/branding/company-profile');
+      onChange(null);
+    } catch {
+      setError('Could not remove the file. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div
+      className="bg-white rounded-2xl border border-slate-200 p-6"
+      data-testid="settings-company-profile"
+    >
+      <div className="mb-4">
+        <h2 className="text-base font-semibold text-slate-900">Company Profile</h2>
+        <p className="text-sm text-slate-500 mt-1">
+          Upload the PDF you want clients to receive as your firm&rsquo;s Company Profile. This is the
+          same file for every customer &mdash; keep it generic.
+        </p>
+      </div>
+      {companyProfilePdfUrl ? (
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-slate-900">Uploaded</p>
+            <a
+              href={companyProfilePdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-brand-600 hover:underline truncate block"
+              data-testid="settings-company-profile-link"
+            >
+              View current file
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={busy}
+              data-testid="settings-company-profile-replace"
+              className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+            >
+              Replace
+            </button>
+            <button
+              type="button"
+              onClick={handleRemove}
+              disabled={busy}
+              data-testid="settings-company-profile-remove"
+              className="rounded-md border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          disabled={busy}
+          data-testid="settings-company-profile-upload"
+          className="rounded-lg bg-brand-600 text-white text-sm font-medium px-5 py-2 hover:bg-brand-700 disabled:opacity-50"
+        >
+          {busy ? 'Uploading…' : 'Upload PDF'}
+        </button>
+      )}
+      <input
+        ref={inputRef}
+        type="file"
+        accept="application/pdf"
+        className="hidden"
+        data-testid="settings-company-profile-input"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) void handleUpload(file);
+        }}
+      />
+      {error && (
+        <p
+          className="mt-3 text-xs text-rose-600"
+          data-testid="settings-company-profile-error"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 }

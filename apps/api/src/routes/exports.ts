@@ -26,6 +26,12 @@ import { generateRevisedProposal } from '../services/exporters/templates/revised
 import { generateCommercialComparison } from '../services/exporters/templates/commercial-comparison/index.js';
 import { generateProposalA4 } from '../services/exporters/templates/proposal-a4/index.js';
 import { getCustomer } from '../db/customer.js';
+import { getFirmBranding } from '../db/firmBranding.js';
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __exportsRouteDir = path.dirname(fileURLToPath(import.meta.url));
 import { renderSowPdf } from '../services/exporters/templates/sow/index.js';
 import { RenderQueueFullError } from '../services/exporters/puppeteerBrowser.js';
 import { DOCUMENT_CATALOG } from '../services/exporters/documentCatalog.js';
@@ -930,4 +936,57 @@ function registerRenewalRoutes(fastify: FastifyInstance): void {
   handle('revised-proposal', 'Revised Proposal', generateRevisedProposal);
   handle('commercial-comparison', 'Commercial Comparison', generateCommercialComparison);
   handle('proposal-a4', 'Technical Proposal (A4)', generateProposalA4);
+
+  // ── Phase 80.1 — Company Profile static-PDF passthrough ─────────────
+  fastify.post('/exports/company-profile', async (request, reply) => {
+    const parsed = GeneratorExportBodySchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.code(400).send({
+        error: { code: 'VALIDATION_ERROR', message: parsed.error.message },
+      });
+    }
+    const { firmId } = request.jwtUser;
+    const customerId = parsed.data.customerId;
+    const customer = await getCustomer(customerId, firmId);
+    if (!customer) {
+      return reply.code(404).send({
+        error: { code: 'CUSTOMER_NOT_FOUND', message: 'Customer not found.' },
+      });
+    }
+    const branding = await getFirmBranding(firmId);
+    if (!branding?.companyProfilePdfUrl) {
+      return reply.code(404).send({
+        error: {
+          code: 'COMPANY_PROFILE_NOT_SET',
+          message:
+            'No Company Profile uploaded for this firm. Upload one under Settings → Brand Pack.',
+        },
+      });
+    }
+    const filePath = path.join(
+      __exportsRouteDir,
+      '..',
+      '..',
+      'uploads',
+      'firm-assets',
+      firmId,
+      'company-profile.pdf',
+    );
+    try {
+      const buffer = await fs.readFile(filePath);
+      const filename = pdfFilename('Company Profile', customer.name);
+      return reply
+        .type('application/pdf')
+        .header('Content-Length', String(buffer.byteLength))
+        .header('Content-Disposition', contentDispositionForPdf(filename))
+        .send(buffer);
+    } catch {
+      return reply.code(404).send({
+        error: {
+          code: 'FILE_MISSING',
+          message: 'Company Profile file is missing on disk. Please re-upload.',
+        },
+      });
+    }
+  });
 }

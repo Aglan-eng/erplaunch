@@ -6,6 +6,11 @@ export interface FirmBranding {
   primaryColor: string;
   secondaryColor: string;
   supportEmail: string | null;
+  /** Phase 80.1 — public URL of the uploaded firm Company Profile PDF.
+   *  Optional so existing exporter fixtures + getFirmBrandingForExport
+   *  paths don't need to thread it through. Missing/null both mean
+   *  "no Company Profile uploaded for this firm". */
+  companyProfilePdfUrl?: string | null;
 }
 
 /**
@@ -18,6 +23,7 @@ export const DEFAULT_BRANDING: FirmBranding = {
   primaryColor: '#4f46e5',
   secondaryColor: '#818cf8',
   supportEmail: null,
+  companyProfilePdfUrl: null,
 };
 
 type Row = Record<string, unknown>;
@@ -30,6 +36,7 @@ function coalesceBranding(row: Row | null): FirmBranding {
   const primaryColor = (row.primaryColor as string | null) ?? DEFAULT_BRANDING.primaryColor;
   const secondaryColor = (row.secondaryColor as string | null) ?? DEFAULT_BRANDING.secondaryColor;
   const supportEmail = (row.supportEmail as string | null) ?? null;
+  const companyProfilePdfUrl = (row.companyProfilePdfUrl as string | null) ?? null;
 
   return {
     displayName: displayName ?? DEFAULT_BRANDING.displayName,
@@ -37,13 +44,14 @@ function coalesceBranding(row: Row | null): FirmBranding {
     primaryColor,
     secondaryColor,
     supportEmail,
+    companyProfilePdfUrl,
   };
 }
 
 export async function getFirmBranding(firmId: string): Promise<FirmBranding> {
   const db = getDb();
   const r = await db.execute({
-    sql: `SELECT name, displayName, logoUrl, primaryColor, secondaryColor, supportEmail
+    sql: `SELECT name, displayName, logoUrl, primaryColor, secondaryColor, supportEmail, companyProfilePdfUrl
           FROM Firm WHERE id = ?`,
     args: [firmId],
   });
@@ -62,6 +70,7 @@ export async function updateFirmBranding(
     primaryColor: string | null;
     secondaryColor: string | null;
     supportEmail: string | null;
+    companyProfilePdfUrl: string | null;
   }>,
 ): Promise<FirmBranding> {
   const db = getDb();
